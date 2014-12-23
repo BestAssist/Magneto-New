@@ -21,7 +21,7 @@ interface WriteServiceInterface
      * virtual products.
      * @throws \Magento\Framework\Exception\CouldNotSaveException The specified gift message could not be saved.
      * @deprecated
-     * @see \Magento\GiftMessage\Api\GiftMessageRepositoryInterface::assignToQuote
+     * @see \Magento\GiftMessage\Api\GiftMessageManagementInterface::assignToQuote
      */
     public function setForQuote($cartId, \Magento\GiftMessage\Service\V1\Data\Message $giftMessage);
 
@@ -38,7 +38,7 @@ interface WriteServiceInterface
      * virtual products.
      * @throws \Magento\Framework\Exception\CouldNotSaveException The specified gift message could not be saved.
      * @deprecated
-     * @see \Magento\GiftMessage\Api\GiftMessageRepositoryInterface::assignToItem
+     * @see \Magento\GiftMessage\Api\GiftMessageManagementInterface::assignToItem
      */
     public function setForItem($cartId, \Magento\GiftMessage\Service\V1\Data\Message $giftMessage, $itemId);
 }
