@@ -20,6 +20,8 @@ interface WriteServiceInterface
      * @throws \Magento\Framework\Exception\State\InvalidTransitionException You cannot add gift messages to
      * virtual products.
      * @throws \Magento\Framework\Exception\CouldNotSaveException The specified gift message could not be saved.
+     * @deprecated
+     * @see \Magento\GiftMessage\Api\GiftMessageRepositoryInterface::assignToQuote
      */
     public function setForQuote($cartId, \Magento\GiftMessage\Service\V1\Data\Message $giftMessage);
 
@@ -35,6 +37,8 @@ interface WriteServiceInterface
      * @throws \Magento\Framework\Exception\State\InvalidTransitionException You cannot add gift messages to
      * virtual products.
      * @throws \Magento\Framework\Exception\CouldNotSaveException The specified gift message could not be saved.
+     * @deprecated
+     * @see \Magento\GiftMessage\Api\GiftMessageRepositoryInterface::assignToItem
      */
     public function setForItem($cartId, \Magento\GiftMessage\Service\V1\Data\Message $giftMessage, $itemId);
 }
