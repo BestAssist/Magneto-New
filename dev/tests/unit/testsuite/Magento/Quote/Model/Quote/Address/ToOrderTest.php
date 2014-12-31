@@ -10,7 +10,7 @@ namespace Magento\Quote\Model\Quote\Address;
 use Magento\TestFramework\Helper\ObjectManager;
 
 /**
- * Tests Address convert to order
+ * Tests Address convert to order address
  */
 class ToOrderTest extends \PHPUnit_Framework_TestCase
 {
@@ -53,10 +53,13 @@ class ToOrderTest extends \PHPUnit_Framework_TestCase
     {
         $orderData = ['test' => 'test1'];
         $data = ['test' => 'beer'];
-        /**
-         * @var \Magento\Quote\Model\Quote\Address $object
-         */
+        $quoteId = 1;
+        $storeId = 777;
         $object = $this->getMock('Magento\Quote\Model\Quote\Address', [], [], '', false);
+        $quote = $this->getMock('Magento\Quote\Model\Quote', [], [], '', false);
+        $object->expects($this->exactly(2))->method('getQuote')->willReturn($quote);
+        $quote->expects($this->once())->method('getId')->willReturn($quoteId);
+        $quote->expects($this->once())->method('getStoreId')->willReturn($storeId);
         $this->objectCopyMock->expects($this->once())->method('getDataFromFieldset')->with(
             'quote_convert_address',
             'to_order',
@@ -65,6 +68,8 @@ class ToOrderTest extends \PHPUnit_Framework_TestCase
         $this->orderDataBuilderMock->expects($this->once())->method('populateWithArray')
             ->with(['test' => 'beer'])
             ->willReturnSelf();
+        $this->orderDataBuilderMock->expects($this->once())->method('setStoreId')->with($storeId)->willReturnSelf();
+        $this->orderDataBuilderMock->expects($this->once())->method('setQuoteId')->with($quoteId)->willReturnSelf();
         $this->orderDataBuilderMock->expects($this->once())->method('create')->willReturn($this->orderInterfaceMock);
         $this->assertSame($this->orderInterfaceMock, $this->converter->convert($object, $data));
     }
