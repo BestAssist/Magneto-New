@@ -43,7 +43,7 @@ class ExportTest extends \PHPUnit_Framework_TestCase
             'getUrl'
         )->with(
             '*/PageCache/exportVarnishConfig',
-            ['website' => 1]
+            ['website' => 1, 'varnish' => 0]
         )->will(
             $this->returnValue('/PageCache/exportVarnishConfig/')
         );
