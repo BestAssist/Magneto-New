@@ -8,21 +8,23 @@ namespace Magento\Framework\App\View\Asset\Publisher;
 
 use Magento\Framework\Filesystem\Directory\WriteInterface;
 
-use Magento\Framework\App\View\Asset;
-
-class Symlink extends Asset\Publisher
+class Symlink implements PublisherInterface
 {
     /**
      * Publish file
      *
      * @param WriteInterface $rootDir
-     * @param string $source
-     * @param string $destination
-     * @param WriteInterface $dir
+     * @param WriteInterface $targetDir
+     * @param $sourcePath
+     * @param $destinationPath
      * @return bool
      */
-    protected function publishFile($rootDir, $source, $destination, $dir)
-    {
-        return $rootDir->createSymlink($source, $destination, $dir);
+    public function publishFile(
+        WriteInterface $rootDir,
+        WriteInterface $targetDir,
+        $sourcePath,
+        $destinationPath
+    ) {
+        return $rootDir->createSymlink($sourcePath, $destinationPath, $targetDir);
     }
 }
