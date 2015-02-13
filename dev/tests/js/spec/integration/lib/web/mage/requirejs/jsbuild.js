@@ -1,10 +1,13 @@
-/* global describe, it, expect, spyOn */
 define([
+    'tests/assets/jsbuild/config',
     'jsbuild'
-], function () {
+], function (config) {
     'use strict';
 
-    describe('Test jsbuild module', function () {
+    var local = config.local,
+        external = config.external;
+
+    describe('jsbuild module', function () {
 
         it('caches original load method', function () {
             expect(require._load).toBeDefined();
@@ -13,8 +16,11 @@ define([
         it('loads external files', function (done) {
             spyOn(require, '_load').and.callThrough();
 
-            require(['tests/assets/jsbuild/external'], function () {
+            require([
+                external.path
+            ], function (data) {
                 expect(require._load).toHaveBeenCalled();
+                expect(data).toEqual(external.result);
 
                 done();
             });
@@ -23,8 +29,11 @@ define([
         it('loads internal files', function (done) {
             spyOn(require, '_load').and.callThrough();
 
-            require(['tests/assets/jsbuild/local'], function () {
+            require([
+                local.path
+            ], function (data) {
                 expect(require._load).not.toHaveBeenCalled();
+                expect(data).toEqual(local.result);
 
                 done();
             });
