@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 
-namespace Magento\Framework\View\Asset;
+namespace Magento\Framework\View\Asset\Bundle;
 
 use Magento\Framework\App;
 use Magento\Framework\View;
@@ -16,7 +16,7 @@ use Magento\Framework\View\Design\Theme\ListInterface;
 /**
  * BundleService model
  */
-class BundleService
+class Service
 {
 
     /**
@@ -30,7 +30,7 @@ class BundleService
     protected $bundles = [];
 
     /**
-     * @var BundleFactory
+     * @var Asset\BundleFactory
      */
     protected $bundleFactory;
 
@@ -40,7 +40,12 @@ class BundleService
     protected $viewConfig;
 
     /**
-     * @var LocalInterface
+     * @var Asset\ConfigInterface
+     */
+    protected $bundleConfig;
+
+    /**
+     * @var Asset\LocalInterface
      */
     protected $asset;
 
@@ -55,35 +60,46 @@ class BundleService
     protected $themeList;
 
     /**
+     * @var array
+     */
+    protected $excluded = [];
+
+    /**
      * @param Filesystem $filesystem
-     * @param BundleFactory $bundleFactory
+     * @param Asset\BundleFactory $bundleFactory
      * @param View\ConfigInterface $config
      * @param ListInterface $themeList
+     * @param Asset\ConfigInterface $bundleConfig
+     * @param App\State $appState
      */
     public function __construct(
         Filesystem $filesystem,
-        BundleFactory $bundleFactory,
+        Asset\BundleFactory $bundleFactory,
         View\ConfigInterface $config,
-        ListInterface $themeList
+        ListInterface $themeList,
+        Asset\ConfigInterface $bundleConfig,
+        App\State $appState
     ) {
         $this->filesystem = $filesystem;
         $this->bundleFactory = $bundleFactory;
         $this->viewConfig = $config;
         $this->themeList = $themeList;
+        $this->bundleConfig = $bundleConfig;
+        $this->appState = $appState;
     }
 
     /**
-     * @param LocalInterface $asset
+     * @param Asset\LocalInterface $asset
      * @return $this
      */
-    protected function setAsset(LocalInterface $asset)
+    protected function setAsset(Asset\LocalInterface $asset)
     {
         $this->asset = $asset;
         return $this;
     }
 
     /**
-     * @return LocalInterface
+     * @return Asset\LocalInterface
      */
     protected function getAsset()
     {
@@ -91,7 +107,7 @@ class BundleService
     }
 
     /**
-     * @return ContextInterface
+     * @return Asset\ContextInterface
      */
     protected function getContext()
     {
@@ -105,7 +121,8 @@ class BundleService
      */
     protected function isExcluded()
     {
-        if (in_array($this->getAsset()->getFilePath(), $this->getConfig()->getExcludedFiles())) {
+        $excludedFiles = array_merge($this->getConfig()->getExcludedFiles(), $this->excluded);
+        if (in_array($this->getAsset()->getFilePath(), $excludedFiles)) {
             return true;
         }
 
@@ -123,10 +140,10 @@ class BundleService
     /**
      * Collect bundle
      *
-     * @param LocalInterface $asset
+     * @param Asset\LocalInterface $asset
      * @return bool
      */
-    public function collect(LocalInterface $asset)
+    public function collect(Asset\LocalInterface $asset)
     {
         $this->setAsset($asset);
         if (!($this->isValidAsset())) {
@@ -140,18 +157,50 @@ class BundleService
     /**
      * @return bool
      */
-    protected function isValidAsset()
+    protected function isMinAssetExists()
     {
-        if (Bundle::isValidType($this->getAsset()->getContentType()) && !$this->isExcluded()) {
+        $sourceFile = $this->getAsset()->getSourceFile();
+        if (strpos($sourceFile, '.min.') !== false) {
+            $this->excluded[] = str_replace('.min.', '', $this->getAsset()->getFilePath());
+            return false;
+        }
+        $extension =  pathinfo($sourceFile, PATHINFO_EXTENSION);
+        $minAbsolutePath = str_replace($extension, "min.{$extension}", $sourceFile);
+        if (file_exists($minAbsolutePath)) {
             return true;
         }
         return false;
     }
 
     /**
+     * @return bool
+     */
+    protected function isValidAsset()
+    {
+        if (
+            $this->isProductionMode()
+            && $this->bundleConfig->isMergeJsFiles()
+            && Asset\Bundle::isValid($this->getAsset())
+            && !$this->isMinAssetExists()
+            && !$this->isExcluded()
+        ) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * @return bool
+     */
+    protected function isProductionMode()
+    {
+        return $this->appState->getMode() == App\State::MODE_PRODUCTION;
+    }
+
+    /**
      * Return bundle
      *
-     * @return Bundle
+     * @return Asset\Bundle
      */
     protected function getBundle()
     {
@@ -162,14 +211,13 @@ class BundleService
     /**
      * Create bundle
      *
-     * @return Bundle
+     * @return Asset\Bundle
      */
     protected function createBundle()
     {
         $bundlePath = $this->getBundlePath();
         $bundle = $this->bundleFactory->create();
         $bundle->setPath($bundlePath);
-        $bundle->setType($this->getAsset()->getContentType());
         $this->bundles[$bundlePath] = $bundle;
         return $bundle;
     }
@@ -181,17 +229,7 @@ class BundleService
      */
     protected function getBundlePath()
     {
-        $path = $this->getContext()->getPath();
-        if ($this->getAsset()->getModule() != '') {
-            $bundleName = 'bundle';
-            if ($this->getAsset()->getContentType() == 'html') {
-                $bundleName = 'bundle-html';
-            }
-        } else {
-            $bundleName = 'lib-bundle';
-        }
-        $path .= '/' . $bundleName;
-        return $path;
+        return $this->getContext()->getPath() . '/js/bundle/bundle';
     }
 
     /**
@@ -204,7 +242,7 @@ class BundleService
         $dir = $this->filesystem->getDirectoryWrite(DirectoryList::STATIC_VIEW);
 
         foreach ($this->bundles as $bundle) {
-            /** @var Bundle $bundle */
+            /** @var Asset\Bundle $bundle */
             foreach ($bundle->getContent() as $index => $part) {
                 $dir->writeFile($bundle->getPath() . "$index.js", $part);
             }
@@ -224,6 +262,5 @@ class BundleService
                 $this->getContext()->getAreaCode() . '/' . $this->getContext()->getThemePath()
             )
         ]);
-
     }
 }
