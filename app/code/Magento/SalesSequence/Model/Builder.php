@@ -177,22 +177,19 @@ class Builder
     }
 
     /**
-     * Validate sequence before save
+     * Returns sequence table name
      *
-     * @throws \Magento\Framework\Exception\AlreadyExistsException
-     * @return void
+     * @return string
      */
-    protected function validate()
+    protected function getSequenceName()
     {
-        $metadata = $this->resourceMetadata->loadByEntityTypeAndStore(
-            $this->data['entity_type'],
-            $this->data['store_id']
+        return $this->appResource->getTableName(
+            sprintf(
+                'sequence_%s_%s',
+                $this->data['entity_type'],
+                $this->data['store_id']
+            )
         );
-        if ($metadata->getId()) {
-            throw new \Magento\Framework\Exception\AlreadyExistsException(
-                __('Sequence with this metadata already exists')
-            );
-        }
     }
 
     /**
@@ -204,11 +201,19 @@ class Builder
      */
     public function create()
     {
-        $this->validate();
-        $this->data['sequence_table'] = sprintf(
-            'sequence_%s_%s',
+        $metadata = $this->resourceMetadata->loadByEntityTypeAndStore(
             $this->data['entity_type'],
             $this->data['store_id']
+        );
+        if ($metadata->getSequenceTable() == $this->getSequenceName()) {
+            return;
+        }
+        $this->data['sequence_table'] = $this->appResource->getTableName(
+            sprintf(
+                'sequence_%s_%s',
+                $this->data['entity_type'],
+                $this->data['store_id']
+            )
         );
         $this->data['is_active'] = 1;
         $profile = $this->profileFactory->create(
