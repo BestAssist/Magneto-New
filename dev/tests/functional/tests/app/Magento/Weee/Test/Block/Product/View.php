@@ -6,13 +6,10 @@
 
 namespace Magento\Weee\Test\Block\Product;
 
-use Magento\Mtf\Block\Block;
-use Magento\Weee\Test\Block\Price;
-
 /**
  * Product view block on the product page.
  */
-class View extends Block
+class View extends \Magento\Catalog\Test\Block\Category\View
 {
     /**
      * Price block.
@@ -29,7 +26,7 @@ class View extends Block
     public function getPriceBlock()
     {
         return $this->blockFactory->create(
-            'Magento\Weee\Test\Block\Price',
+            'Magento\Weee\Test\Block\Product\Price',
             ['element' => $this->_rootElement->find($this->priceBox)]
         );
     }
