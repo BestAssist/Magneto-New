@@ -12,7 +12,7 @@ define(
         "use strict";
         return Component.extend({
             defaults: {
-                template: 'Magento_Checkout/review/columns',
+                template: 'Magento_Checkout/review/iterator',
                 displayArea: 'columns'
             }
         });
