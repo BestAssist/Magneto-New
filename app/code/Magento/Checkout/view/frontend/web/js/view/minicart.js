@@ -10,14 +10,14 @@ define([
 
     return Component.extend({
         itemTemplates: [],
-
+        isPossibleCheckout: true,
+        isAllowCartLink: true,
+        cartUrl: 'cart',
         initialize: function () {
             this._super();
-
             this.cart = customerData.get('cart');
         },
 
-        // TODO: MAGETWO-34824
         getItemTemplate: function (type) {
 
         }
