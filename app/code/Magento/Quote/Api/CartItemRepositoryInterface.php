@@ -28,7 +28,7 @@ interface CartItemRepositoryInterface
     public function save(\Magento\Quote\Api\Data\CartItemInterface $cartItem);
 
     /**
-     * Remove bundle option
+     * Delete cart item
      *
      * @param \Magento\Quote\Api\Data\CartItemInterface $cartItem
      * @return void
