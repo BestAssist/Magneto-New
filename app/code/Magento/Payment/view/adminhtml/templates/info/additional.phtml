@@ -1,0 +1,26 @@
+<?php
+/**
+ * Copyright © 2015 Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+?>
+<?php
+/**
+ * @see \Magento\Payment\Block\Info
+ */
+?>
+
+<?php if ($additional_info = $block->getAdditionalInfo()):?>
+<table class="data-table" cellspacing="0">
+<?php foreach ($additional_info as $label => $value):?>
+    <tr>
+        <th><?php echo $block->escapeHtml($label)?>:&nbsp;</th>
+        <td><?php echo nl2br(implode("\n", $block->getValueAsArray($value, true)))?></td>
+    </tr>
+<?php endforeach; ?>
+</table>
+<?php endif;?>
+
+<?php echo $block->getChildHtml()?>
