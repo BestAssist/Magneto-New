@@ -16,36 +16,12 @@ use Magento\Framework\View\Element\UiComponentInterface;
 class Render extends AbstractAction
 {
     /**
-     * @var \Magento\Ui\Model\BookmarkFactory
-     */
-    protected $bookmarkFactory;
-
-    /**
-     * Constructor
-     *
-     * @param Context $context
-     * @param UiComponentFactory $factory
-     * @param \Magento\Ui\Model\BookmarkFactory $bookmarkFactory
-     */
-    public function __construct(
-        Context $context,
-        UiComponentFactory $factory,
-        \Magento\Ui\Model\BookmarkFactory $bookmarkFactory
-    ) {
-        parent::__construct($context, $factory);
-        $this->bookmarkFactory = $bookmarkFactory;
-    }
-
-    /**
      * Action for AJAX request
      *
      * @return void
      */
     public function execute()
     {
-        $bookmark = $this->bookmarkFactory->create();
-        /** @var $bookmark \Magento\Ui\Model\Bookmark */
-        $bookmark->saveState($this->_request->getParams());
         $component = $this->factory->create($this->_request->getParam('namespace'));
         $this->prepareComponent($component);
         $this->_response->appendBody((string) $component->render());
@@ -59,11 +35,8 @@ class Render extends AbstractAction
      */
     protected function prepareComponent(UiComponentInterface $component)
     {
-        $childComponents = $component->getChildComponents();
-        if (!empty($childComponents)) {
-            foreach ($childComponents as $child) {
-                $this->prepareComponent($child);
-            }
+        foreach ($component->getChildComponents() as $child) {
+            $this->prepareComponent($child);
         }
         $component->prepare();
     }
