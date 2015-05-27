@@ -5,6 +5,7 @@
  */
 namespace Magento\Framework\View\TemplateEngine\Xhtml;
 
+use Magento\Framework\Phrase;
 use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\Exception\LocalizedException;
 
@@ -51,7 +52,7 @@ class CompilerFactory
         $object = $this->objectManager->create($this->instanceName, $arguments);
 
         if (!($object instanceof CompilerInterface)) {
-            throw new LocalizedException(__('This class must implement the "CompilerInterface"'));
+            throw new LocalizedException(new Phrase('This class must implement the "CompilerInterface"'));
         }
 
         return $object;
