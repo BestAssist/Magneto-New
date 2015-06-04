@@ -36,6 +36,12 @@ define([], function() {
             saveInAddressBook: addressData.save_in_address_book,
             getAddressInline: function() {
                 return addressData.inline;
+            },
+            getType: function() {
+                return 'customer-address'
+            },
+            getKey: function() {
+                return this.getType() + this.customerAddressId;
             }
         }
     }
