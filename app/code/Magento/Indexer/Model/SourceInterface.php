@@ -7,5 +7,5 @@ namespace Magento\Indexer\Model;
 
 interface SourceInterface
 {
-
+    public function prepareData($data);
 }

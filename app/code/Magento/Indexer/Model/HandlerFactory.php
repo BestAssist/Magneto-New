@@ -33,7 +33,7 @@ class HandlerFactory
         $handler = $this->objectManager->create($handlerClass, $arguments);
         if (!$handler instanceof HandlerInterface) {
             throw new \InvalidArgumentException(
-                $handlerClass . ' doesn\'t implement \Magento\Indexer\Model\Fields\HandlerInterface'
+                $handlerClass . ' doesn\'t implement \Magento\Indexer\Model\HandlerInterface'
             );
         }
 
