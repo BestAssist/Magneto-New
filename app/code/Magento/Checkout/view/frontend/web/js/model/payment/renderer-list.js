@@ -8,7 +8,7 @@ define(
         'ko'
     ],
     function(ko) {
-        "use strict";
+        'use strict';
         return ko.observableArray([]);
     }
 );
