@@ -30,7 +30,7 @@ class IndexStructure
     private $flatScopeResolver;
 
     /**
-     * @param Resource|Resource $resource
+     * @param Resource $resource
      * @param IndexScopeResolver $indexScopeResolver
      * @param FlatScopeResolver $flatScopeResolver
      */
@@ -75,8 +75,17 @@ class IndexStructure
     protected function createFulltextIndex($tableName)
     {
         $adapter = $this->getAdapter();
-        $table = $adapter->newTable($tableName)
-            ->addColumn(
+        $table = $this->configureFulltextTable($adapter->newTable($tableName));
+        $adapter->createTable($table);
+    }
+
+    /**
+     * @param Table $table
+     * @return mixed
+     */
+    protected function configureFulltextTable(Table $table)
+    {
+        $table->addColumn(
                 'entity_id',
                 Table::TYPE_INTEGER,
                 10,
@@ -102,7 +111,7 @@ class IndexStructure
                 ['data_index'],
                 ['type' => AdapterInterface::INDEX_TYPE_FULLTEXT]
             );
-        $adapter->createTable($table);
+        return $table;
     }
 
     /**
@@ -122,7 +131,6 @@ class IndexStructure
         }
         $adapter->createTable($table);
     }
-
 
     /**
      * @return false|AdapterInterface
