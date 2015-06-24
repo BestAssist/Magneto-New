@@ -5,34 +5,39 @@
  */
 namespace Magento\Catalog\Ui\Component;
 
-use \Magento\Framework\Exception\LocalizedException;
-
 class ColumnFactory
 {
     /**
-     * Column class name
+     * @var \Magento\Framework\View\Element\UiComponentFactory
      */
-    const COLUMN_CLASS = 'Magento\Ui\Component\Listing\Columns\Column';
-
-    /**
-     * @var \Magento\Framework\ObjectManagerInterface
-     */
-    protected $objectManager;
+    protected $componentFactory;
 
     /**
      * @var array
      */
-    private $jsComponentMap = [
+    protected $jsComponentMap = [
         'text' => 'Magento_Ui/js/grid/columns/sortable',
         'select' => 'Magento_Ui/js/grid/columns/select',
+        'date' => 'Magento_Ui/js/grid/columns/date',
     ];
 
     /**
-     * @param \Magento\Framework\ObjectManagerInterface $objectManager
+     * @var array
      */
-    public function __construct(\Magento\Framework\ObjectManagerInterface $objectManager)
+    protected $dataTypeMap = [
+        'default' => 'text',
+        'text' => 'text',
+        'select' => 'select',
+        'multiselect' => 'select',
+        'date' => 'date',
+    ];
+
+    /**
+     * @param \Magento\Framework\View\Element\UiComponentFactory $componentFactory
+     */
+    public function __construct(\Magento\Framework\View\Element\UiComponentFactory $componentFactory)
     {
-        $this->objectManager = $objectManager;
+        $this->componentFactory = $componentFactory;
     }
 
     /**
@@ -45,28 +50,44 @@ class ColumnFactory
         $columnName = $attribute->getAttributeCode();
         $config = [
             'label' => __($attribute->getDefaultFrontendLabel()),
-            'dataType' => 'text',
+            'dataType' => $this->getDataType($attribute),
             'sorting' => 'asc',
             'align' => 'left',
             'add_field' => true,
         ];
+
         if ($attribute->usesSource()) {
-            $options = $attribute->getSource()->getAllOptions();
-            $config['dataType'] = 'select';
-            $config['options'] = $options;
+            $config['options'] = $attribute->getSource()->getAllOptions();
         }
         $arguments = [
             'data' => [
-                'state_prefix' => 'columns',
                 'js_config' => [
-                    'component' => $this->jsComponentMap[$config['dataType']],
+                    'component' => $this->getJsComponent($config['dataType']),
                 ],
                 'config' => $config,
-                'name' => $columnName
             ],
-            'components' => [],
             'context' => $context,
         ];
-        return $this->objectManager->create(self::COLUMN_CLASS, $arguments);
+        return $this->componentFactory->create($columnName, 'column', $arguments);
+    }
+
+    /**
+     * @param string $dataType
+     * @return string
+     */
+    protected function getJsComponent($dataType)
+    {
+        return $this->jsComponentMap[$dataType];
+    }
+
+    /**
+     * @param \Magento\Catalog\Api\Data\ProductAttributeInterface $attribute
+     * @return string
+     */
+    protected function getDataType($attribute)
+    {
+        return isset($this->dataTypeMap[$attribute->getFrontendInput()])
+            ? $this->dataTypeMap[$attribute->getFrontendInput()]
+            : $this->dataTypeMap['default'];
     }
 }
