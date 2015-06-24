@@ -16,6 +16,14 @@ use \Magento\Framework\TestFramework\Unit\Helper\ObjectManager;
 class IndexStructureTest extends \PHPUnit_Framework_TestCase
 {
     /**
+     * @var \Magento\Search\Model\ScopeResolver\IndexScopeResolver|\PHPUnit_Framework_MockObject_MockObject
+     */
+    private $indexScopeResolver;
+    /**
+     * @var \Magento\Search\Model\ScopeResolver\FlatScopeResolver|\PHPUnit_Framework_MockObject_MockObject
+     */
+    private $flatScopeResolver;
+    /**
      * @var \Magento\Framework\App\Resource|\PHPUnit_Framework_MockObject_MockObject
      */
     private $resource;
@@ -42,6 +50,14 @@ class IndexStructureTest extends \PHPUnit_Framework_TestCase
             ->method('getConnection')
             ->with('write')
             ->willReturn($this->adapter);
+        $this->indexScopeResolver = $this->getMockBuilder('\Magento\Search\Model\ScopeResolver\IndexScopeResolver')
+            ->setMethods(['resolve'])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->flatScopeResolver = $this->getMockBuilder('\Magento\Search\Model\ScopeResolver\FlatScopeResolver')
+            ->setMethods(['resolve'])
+            ->disableOriginalConstructor()
+            ->getMock();
 
         $objectManager = new ObjectManager($this);
 
@@ -49,6 +65,8 @@ class IndexStructureTest extends \PHPUnit_Framework_TestCase
             '\Magento\Indexer\Model\IndexStructure',
             [
                 'resource' => $this->resource,
+                'indexScopeResolver' => $this->indexScopeResolver,
+                'flatScopeResolver' => $this->flatScopeResolver
             ]
         );
     }
@@ -60,19 +78,67 @@ class IndexStructureTest extends \PHPUnit_Framework_TestCase
      */
     public function testDelete()
     {
-        $tableName = 'index_table_name';
+        $index = 'index_name';
         $dimensions = [
-            'index_table_name_scope_3' => $this->createDimensionMock('scope', 3),
-            'index_table_name_scope_5' => $this->createDimensionMock('scope', 5),
-            'index_table_name_scope_1' => $this->createDimensionMock('scope', 1),
+            'index_name_scope_3' => $this->createDimensionMock('scope', 3),
+            'index_name_scope_5' => $this->createDimensionMock('scope', 5),
+            'index_name_scope_1' => $this->createDimensionMock('scope', 1),
+        ];
+        $expectedTable = 'index_name_scope3_scope5_scope1';
+        $this->indexScopeResolver->expects($this->once())
+            ->method('resolve')
+            ->with($index, $dimensions)
+            ->willReturn($expectedTable);
+        $this->flatScopeResolver->expects($this->once())
+            ->method('resolve')
+            ->with($index, $dimensions)
+            ->willReturn($index . '_flat');
+        $position = 0;
+        $position = $this->mockDropTable($position, $expectedTable, true);
+        $position = $this->mockDropTable($position, $index . '_flat', true);
+
+        $this->target->delete($index, $dimensions);
+    }
+
+    public function testCreateWithEmptyFields()
+    {
+        $fields = [
+            [
+                'name' => 'fieldName1',
+                'type' => 'fieldType1',
+                'size' => 'fieldSize1',
+            ],
+            [
+                'name' => 'fieldName2',
+                'type' => 'fieldType2',
+                'size' => 'fieldSize2',
+            ],
+            [
+                'name' => 'fieldName3',
+                'type' => 'fieldType3',
+                'size' => 'fieldSize3',
+            ]
+        ];
+        $index = 'index_name';
+        $expectedTable = 'index_name_scope3_scope5_scope1';
+        $dimensions = [
+            'index_name_scope_3' => $this->createDimensionMock('scope', 3),
+            'index_name_scope_5' => $this->createDimensionMock('scope', 5),
+            'index_name_scope_1' => $this->createDimensionMock('scope', 1),
         ];
         $position = 0;
-        foreach ($dimensions as $table => $dimension) {
-            $position = $this->mockDropTable($position, $table, true);
-            $position = $this->mockDropTable($position, $table . '_fulltext', true);
-        }
+        $this->indexScopeResolver->expects($this->once())
+            ->method('resolve')
+            ->with($index, $dimensions)
+            ->willReturn($expectedTable);
+        $this->flatScopeResolver->expects($this->once())
+            ->method('resolve')
+            ->with($index, $dimensions)
+            ->willReturn($index . '_flat');
+        $position = $this->mockFulltextTable($position, $expectedTable, true);
+        $position = $this->mockFlatTable($position, $index . '_flat', $fields);
 
-        $this->target->delete($tableName, $dimensions);
+        $this->target->create($index, $fields, $dimensions);
     }
 
     /**
@@ -102,54 +168,11 @@ class IndexStructureTest extends \PHPUnit_Framework_TestCase
             ->willReturn($isTableExist);
         if ($isTableExist) {
             $this->adapter->expects($this->at($callNumber++))
-            ->method('dropTable')
-            ->with($tableName)
-            ->willReturn(true);
+                ->method('dropTable')
+                ->with($tableName)
+                ->willReturn(true);
         }
         return $callNumber;
-    }
-
-    public function testCreateWithEmptyFields()
-    {
-        $fields = [
-            [
-                'name' => 'fieldName1',
-                'type' => 'fieldType1',
-                'size' => 'fieldSize1',
-            ],
-            [
-                'name' => 'fieldName2',
-                'type' => 'fieldType2',
-                'size' => 'fieldSize2',
-            ],
-            [
-                'name' => 'fieldName3',
-                'type' => 'fieldType3',
-                'size' => 'fieldSize3',
-            ]
-        ];
-        $tableName = 'index_table_name';
-        $dimensions = [
-            'index_table_name_scope_3' => $this->createDimensionMock('scope', 3),
-            'index_table_name_scope_5' => $this->createDimensionMock('scope', 5),
-            'index_table_name_scope_1' => $this->createDimensionMock('scope', 1),
-        ];
-        $position = 0;
-        foreach ($dimensions as $table => $dimension) {
-//            $position = $this->mockDropTable($position, $table, true);
-//            $position = $this->mockDropTable($position, $table . '_fulltext', true);
-            $position = $this->mockFulltextTable($position, $table . '_fulltext', true);
-            $position = $this->mockFlatTable($position, $table, $fields);
-        }
-//        $position = 0;
-//        foreach ($dimensions as $dimension) {
-//            $tableName = $table . $dimension;
-//            $fulltextTableName = $tableName . '_fulltext';
-//            $position = $this->mockFulltextTable($position, $fulltextTableName, true);
-//            $position = $this->mockFlatTable($position, $tableName, $fields);
-//        }
-
-        $this->target->create($tableName, $fields, $dimensions);
     }
 
     private function mockFlatTable($callNumber, $tableName, array $fields)
@@ -200,10 +223,11 @@ class IndexStructureTest extends \PHPUnit_Framework_TestCase
             ->method('addColumn')
             ->with(
                 'attribute_id',
-                Table::TYPE_INTEGER,
-                10,
-                ['unsigned' => true, 'nullable' => false]
+                Table::TYPE_TEXT,
+                255,
+                ['unsigned' => true, 'nullable' => true]
             )->willReturnSelf();
+
         $table->expects($this->at(2))
             ->method('addColumn')
             ->with(
