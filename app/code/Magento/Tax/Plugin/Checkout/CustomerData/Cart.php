@@ -58,7 +58,6 @@ class Cart
      */
     public function afterGetSectionData(\Magento\Checkout\CustomerData\Cart $subject, $result)
     {
-
         $result['subtotal_incl_tax'] = $this->checkoutHelper->formatPrice($this->getSubtotalInclTax());
         $result['subtotal_excl_tax'] = $this->checkoutHelper->formatPrice($this->getSubtotalExclTax());
 
@@ -68,8 +67,9 @@ class Cart
         $items =$this->getQuote()->getAllVisibleItems();
         if (is_array($items)) {
             foreach ($items as $key => $item) {
+                /** @var $item \Magento\Quote\Model\Quote\Item */
                 $this->itemPriceRenderer->setItem($item);
-                $this->itemPriceRenderer->setTemplate('item/price/unit.phtml');
+                $this->itemPriceRenderer->setTemplate('checkout/cart/item/price/sidebar.phtml');
                 $result['items'][$key]['product_price']=$this->itemPriceRenderer->toHtml();
             }
         }
