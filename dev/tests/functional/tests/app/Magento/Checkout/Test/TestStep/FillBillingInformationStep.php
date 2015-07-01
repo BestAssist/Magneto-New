@@ -45,8 +45,8 @@ class FillBillingInformationStep implements TestStepInterface
      */
     public function __construct(
         CheckoutOnepage $checkoutOnepage,
-        Address $billingAddress,
-        $checkoutMethod
+        $checkoutMethod,
+        Address $billingAddress = null
     ) {
         $this->checkoutOnepage = $checkoutOnepage;
         $this->billingAddress = $billingAddress;
@@ -61,6 +61,5 @@ class FillBillingInformationStep implements TestStepInterface
     public function run()
     {
         $this->checkoutOnepage->getBillingBlock()->fillBilling($this->billingAddress);
-        $this->checkoutOnepage->getBillingBlock()->clickContinue();
     }
 }
