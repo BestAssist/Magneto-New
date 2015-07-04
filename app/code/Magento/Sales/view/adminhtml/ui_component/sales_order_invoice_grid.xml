@@ -15,7 +15,7 @@
     </argument>
     <dataSource name="sales_order_invoice_grid_data_source">
         <argument name="dataProvider" xsi:type="configurableObject">
-            <argument name="class" xsi:type="string">Magento\Sales\Model\Order\Invoice\DataProvider</argument>
+            <argument name="class" xsi:type="string">InvoiceGridDataProvider</argument>
             <argument name="name" xsi:type="string">sales_order_invoice_grid_data_source</argument>
             <argument name="primaryFieldName" xsi:type="string">increment_id</argument>
             <argument name="requestFieldName" xsi:type="string">id</argument>
@@ -80,6 +80,18 @@
                 </item>
             </argument>
         </exportButton>
+        <filterSearch name="fulltext">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="provider" xsi:type="string">sales_order_invoice_grid.sales_order_invoice_grid_data_source</item>
+                    <item name="chipsProvider" xsi:type="string">sales_order_invoice_grid.sales_order_invoice_grid.listing_top.listing_filters_chips</item>
+                    <item name="storageConfig" xsi:type="array">
+                        <item name="provider" xsi:type="string">sales_order_invoice_grid.sales_order_invoice_grid.listing_top.bookmarks</item>
+                        <item name="namespace" xsi:type="string">current.search</item>
+                    </item>
+                </item>
+            </argument>
+        </filterSearch>
         <filters name="listing_filters">
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
