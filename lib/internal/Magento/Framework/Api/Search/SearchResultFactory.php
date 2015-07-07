@@ -37,7 +37,7 @@ class SearchResultFactory
      * Create class instance with specified parameters
      *
      * @param array $data
-     * @return DataInterface
+     * @return SearchResultInterface
      */
     public function create(array $data = [])
     {
