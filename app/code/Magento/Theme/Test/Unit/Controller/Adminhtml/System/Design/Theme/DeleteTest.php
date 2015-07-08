@@ -149,4 +149,112 @@ class DeleteTest extends \PHPUnit_Framework_TestCase
 
         $this->assertInstanceOf('Magento\Framework\Controller\Result\Redirect', $this->controller->execute());
     }
+
+    /**
+     * @return array
+     */
+    public function invalidArgumentDataProvider()
+    {
+        return [
+            'themeId'   => [null, true],
+            'isVirtual' => [1, false],
+        ];
+    }
+
+    /**
+     * @param int|null $themeIdInModel
+     * @param bool $isVirtual
+     * @test
+     * @return void
+     * @dataProvider invalidArgumentDataProvider
+     */
+    public function testExecuteInvalidArgument($themeIdInModel, $isVirtual)
+    {
+        $path = 'adminhtml/*/';
+        $themeId = 1;
+        $theme = $this->getMockBuilder('Magento\Framework\View\Design\ThemeInterface')
+            ->setMethods(['load', 'getId', 'isVirtual'])
+            ->getMockForAbstractClass();
+        $this->request->expects($this->any())
+            ->method('getParam')
+            ->willReturnMap(
+                [
+                    ['id', null, $themeId],
+                    ['back', false, false],
+                ]
+            );
+        $logger = $this->getMockBuilder('Psr\Log\LoggerInterface')->getMock();
+        $redirect = $this->getMockBuilder('Magento\Framework\Controller\Result\Redirect')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->objectManager->expects($this->once())
+            ->method('create')
+            ->with('Magento\Framework\View\Design\ThemeInterface')
+            ->willReturn($theme);
+        $theme->expects($this->once())
+            ->method('load')
+            ->with($themeId)
+            ->willReturnSelf();
+        $theme->expects($this->once())
+            ->method('getId')
+            ->willReturn($themeIdInModel);
+        $theme->expects($this->any())
+            ->method('isVirtual')
+            ->willReturn($isVirtual);
+        $this->resultFactory->expects($this->once())
+            ->method('create')
+            ->with(ResultFactory::TYPE_REDIRECT)
+            ->willReturn($redirect);
+        $redirect->expects($this->once())
+            ->method('setPath')
+            ->with($path)
+            ->willReturnSelf();
+        $this->messageManager->expects($this->once())
+            ->method('addException');
+        $this->objectManager->expects($this->once())
+            ->method('get')
+            ->with('Psr\Log\LoggerInterface')
+            ->willReturn($logger);
+        $logger->expects($this->once())
+            ->method('critical');
+
+        $this->controller->execute();
+    }
+
+    /**
+     * @test
+     * @return void
+     */
+    public function testExecuteLocalizedException()
+    {
+        $path = 'adminhtml/*/';
+        $themeId = 1;
+        $this->request->expects($this->any())
+            ->method('getParam')
+            ->willReturnMap(
+                [
+                    ['id', null, $themeId],
+                    ['back', false, false],
+                ]
+            );
+        $redirect = $this->getMockBuilder('Magento\Framework\Controller\Result\Redirect')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->objectManager->expects($this->once())
+            ->method('create')
+            ->with('Magento\Framework\View\Design\ThemeInterface')
+            ->willThrowException(new \Magento\Framework\Exception\LocalizedException(__('localized exception')));
+        $this->resultFactory->expects($this->once())
+            ->method('create')
+            ->with(ResultFactory::TYPE_REDIRECT)
+            ->willReturn($redirect);
+        $redirect->expects($this->once())
+            ->method('setPath')
+            ->with($path)
+            ->willReturnSelf();
+        $this->messageManager->expects($this->once())
+            ->method('addError');
+
+        $this->assertInstanceOf('Magento\Framework\Controller\Result\Redirect', $this->controller->execute());
+    }
 }
