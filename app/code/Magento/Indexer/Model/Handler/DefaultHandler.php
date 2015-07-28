@@ -12,15 +12,13 @@ class DefaultHandler implements HandlerInterface
 {
     /**
      * @param SourceProviderInterface $source
+     * @param string $alias
      * @param array $fieldInfo
      * @return void
      */
-    public function prepareSql(SourceProviderInterface $source, $fieldInfo)
+    public function prepareSql(SourceProviderInterface $source, $alias, $fieldInfo)
     {
-        $source->addFieldToSelect(
-            isset($fieldInfo['origin']) ? $fieldInfo['origin'] :  $fieldInfo['name'],
-            $fieldInfo['name']
-        );
+        $source->getSelect()->columns($fieldInfo['name'], $alias);
     }
 
     /**
