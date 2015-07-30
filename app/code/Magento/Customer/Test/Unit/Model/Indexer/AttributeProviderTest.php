@@ -33,23 +33,24 @@ class AttributeProviderTest extends \PHPUnit_Framework_TestCase
         $this->collection = $this->getMockBuilder('Magento\Customer\Model\Resource\Attribute\Collection')
             ->disableOriginalConstructor()
             ->getMock();
-        $collectionFactory = $this->getMockBuilder('Magento\Customer\Model\Resource\Attribute\CollectionFactory')
-            ->disableOriginalConstructor()
-            ->setMethods(['create'])
-            ->getMock();
-        $collectionFactory->expects($this->any())
-            ->method('create')
-            ->willReturn($this->collection);
-        /** @var \Magento\Customer\Model\Resource\Attribute\CollectionFactory $collectionFactory */
         $this->object = new AttributeProvider(
             $this->eavConfig,
-            $collectionFactory
+            $this->collection
         );
     }
 
     public function testAddDynamicData()
     {
-        $data = ['fields' => []];
+        $existentName = 'field';
+        $existentField = [
+            'name' => $existentName,
+            'handler' => 'handler',
+            'origin' => $existentName,
+            'type' => 'type',
+            'filters' => ['filter'],
+            'dataType' => 'data_type',
+        ];
+        $data = ['fields' => [$existentName => $existentField]];
         $attrName = 'attrName';
         $attrBackendType = 'b_type';
 
@@ -64,7 +65,7 @@ class AttributeProviderTest extends \PHPUnit_Framework_TestCase
             ->getMock();
         $this->collection->expects($this->once())
             ->method('addFieldToFilter')
-            ->with('is_used_on_grid', true)
+            ->with('is_used_in_grid', true)
             ->willReturnSelf();
         $this->collection->expects($this->once())
             ->method('getItems')
@@ -80,21 +81,168 @@ class AttributeProviderTest extends \PHPUnit_Framework_TestCase
             ->method('setEntity')
             ->with($entity)
             ->willReturnSelf();
-        $attribute->expects($this->once())
+        $attribute->expects($this->exactly(2))
             ->method('getName')
             ->willReturn($attrName);
-        $attribute->expects($this->once())
+        $attribute->expects($this->exactly(2))
             ->method('getBackendType')
             ->willReturn($attrBackendType);
 
         $this->assertEquals(
             ['fields' =>
                 [
+                    $existentName => $existentField,
                     $attrName => [
                         'name' => $attrName,
-                        'dataType' => $attrBackendType,
+                        'handler' => null,
+                        'origin' => $attrName,
                         'type' => 'virtual',
-                        'filters' => []
+                        'filters' => [],
+                        'dataType' => $attrBackendType,
+                    ]
+                ]
+            ],
+            $this->object->addDynamicData($data)
+        );
+    }
+
+    public function testAddDynamicDataWithStaticAndSearchable()
+    {
+        $existentName = 'field';
+        $existentField = [
+            'name' => $existentName,
+            'handler' => 'handler',
+            'origin' => $existentName,
+            'type' => 'type',
+            'filters' => ['filter'],
+            'dataType' => 'data_type',
+        ];
+        $data = ['fields' => [$existentName => $existentField]];
+        $attrName = $existentName;
+        $attrBackendType = 'static';
+
+        $entityType = $this->getMockBuilder('Magento\Eav\Model\Entity\Type')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $entity = $this->getMockBuilder('Magento\Customer\Model\Resource\Customer')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $attribute = $this->getMockBuilder('Magento\Eav\Model\Entity\Attribute')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->collection->expects($this->once())
+            ->method('addFieldToFilter')
+            ->with('is_used_in_grid', true)
+            ->willReturnSelf();
+        $this->collection->expects($this->once())
+            ->method('getItems')
+            ->willReturn([$attribute]);
+        $this->eavConfig->expects($this->once())
+            ->method('getEntityType')
+            ->with(Customer::ENTITY)
+            ->willReturn($entityType);
+        $entityType->expects($this->once())
+            ->method('getEntity')
+            ->willReturn($entity);
+        $attribute->expects($this->once())
+            ->method('setEntity')
+            ->with($entity)
+            ->willReturnSelf();
+        $attribute->expects($this->exactly(2))
+            ->method('getName')
+            ->willReturn($attrName);
+        $attribute->expects($this->once())
+            ->method('getBackendType')
+            ->willReturn($attrBackendType);
+        $attribute->expects($this->once())
+            ->method('getData')
+            ->with('is_searchable_in_grid')
+            ->willReturn(true);
+
+        $this->assertEquals(
+            ['fields' =>
+                [
+                    $attrName => [
+                        'name' => $attrName,
+                        'handler' => null,
+                        'origin' => $attrName,
+                        'type' => 'searchable',
+                        'filters' => [],
+                        'dataType' => 'data_type',
+                    ]
+                ]
+            ],
+            $this->object->addDynamicData($data)
+        );
+    }
+
+    public function testAddDynamicDataWithStaticAndFilterable()
+    {
+        $existentName = 'field';
+        $existentField = [
+            'name' => $existentName,
+            'handler' => 'handler',
+            'origin' => $existentName,
+            'type' => 'type',
+            'filters' => ['filter'],
+            'dataType' => 'data_type',
+        ];
+        $data = ['fields' => [$existentName => $existentField]];
+        $attrName = $existentName;
+        $attrBackendType = 'varchar';
+
+        $entityType = $this->getMockBuilder('Magento\Eav\Model\Entity\Type')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $entity = $this->getMockBuilder('Magento\Customer\Model\Resource\Customer')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $attribute = $this->getMockBuilder('Magento\Eav\Model\Entity\Attribute')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->collection->expects($this->once())
+            ->method('addFieldToFilter')
+            ->with('is_used_in_grid', true)
+            ->willReturnSelf();
+        $this->collection->expects($this->once())
+            ->method('getItems')
+            ->willReturn([$attribute]);
+        $this->eavConfig->expects($this->once())
+            ->method('getEntityType')
+            ->with(Customer::ENTITY)
+            ->willReturn($entityType);
+        $entityType->expects($this->once())
+            ->method('getEntity')
+            ->willReturn($entity);
+        $attribute->expects($this->once())
+            ->method('setEntity')
+            ->with($entity)
+            ->willReturnSelf();
+        $attribute->expects($this->exactly(2))
+            ->method('getName')
+            ->willReturn($attrName);
+        $attribute->expects($this->exactly(2))
+            ->method('getBackendType')
+            ->willReturn($attrBackendType);
+        $attribute->expects($this->exactly(2))
+            ->method('getData')
+            ->willReturnMap(
+                [
+                    ['is_searchable_in_grid', null, false],
+                    ['is_filterable_in_grid', null, true],
+                ]
+            );
+
+        $this->assertEquals(
+            ['fields' =>
+                [
+                    $attrName => [
+                        'name' => $attrName,
+                        'handler' => null,
+                        'origin' => $attrName,
+                        'type' => 'filterable',
+                        'filters' => [],
+                        'dataType' => 'varchar',
                     ]
                 ]
             ],
