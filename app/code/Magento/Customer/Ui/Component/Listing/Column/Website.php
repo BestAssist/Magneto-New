@@ -43,8 +43,10 @@ class Website extends Column
     {
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {
-                $item[$this->getData('name')] = $this->websiteFactory->create()->load($item[$this->getData('name')])
-                    ->getName();
+                if (isset($item[$this->getData('name')])) {
+                    $item[$this->getData('name')] = $this->websiteFactory->create()->load($item[$this->getData('name')])
+                        ->getName();
+                }
             }
         }
     }
