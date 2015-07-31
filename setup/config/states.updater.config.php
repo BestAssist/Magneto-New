@@ -7,100 +7,10 @@
 $base = basename($_SERVER['SCRIPT_FILENAME']);
 
 return [
+    'navUpdaterTitles' => [
+        'su'    => 'System Upgrade',
+    ],
     'navUpdater' => [
-        [
-            'id'          => 'root',
-            'step'        => 0,
-            'views'       => ['root' => []],
-        ],
-        [
-            'id'          => 'root.home',
-            'url'         => 'home',
-            'templateUrl' => "$base/home",
-            'title'       => 'Home',
-            'header'      => 'Home',
-            'nav'         => false,
-            'default'     => true,
-            'noMenu'      => true,
-            'order'       => -1,
-        ],
-        [
-            'id'          => 'root.cm',
-            'url'         => 'component-grid',
-            'templateUrl' => "$base/component-grid",
-            'title'       => "Component Grid",
-            'controller'  => 'componentGridController',
-            'nav'         => false,
-            'noMenu'      => true,
-            'order'       => 1,
-            'type'        => 'cm'
-        ],
-        [
-            'id'          => 'root.su',
-            'url'         => 'select-version',
-            'templateUrl' => "$base/select-version",
-            'title'       => 'Select Version',
-            'controller'  => 'selectVersionController',
-            'header'      => 'Step 1: Select Version',
-            'order'       => 1,
-            'nav'         => true,
-            'type'        => 'su'
-        ],
-        [
-            'id'          => 'root.readiness-check-cm',
-            'url'         => 'readiness-check-updater',
-            'templateUrl' => "{$base}/readiness-check-updater",
-            'title'       => "Readiness \n Check",
-            'header'      => 'Step 1: Readiness Check',
-            'nav'         => true,
-            'order'       => 2,
-            'type'        => 'cm'
-        ],
-        [
-            'id'          => 'root.readiness-check-cm.progress',
-            'url'         => 'readiness-check-updater/progress',
-            'templateUrl' => "$base/readiness-check-updater/progress",
-            'title'       => 'Readiness Check',
-            'header'      => 'Step 1: Readiness Check',
-            'controller'  => 'readinessCheckController',
-            'nav'         => false,
-            'order'       => 3,
-            'type'        => 'cm'
-        ],
-        [
-            'id'          => 'root.create-backup-cm',
-            'url'         => 'create-backup',
-            'templateUrl' => "$base/create-backup",
-            'title'       => "Create \n Backup",
-            'header'      => 'Step 2: Create Backup',
-            'controller'  => 'createBackupController',
-            'nav'         => true,
-            'validate'    => true,
-            'order'       => 4,
-            'type'        => 'cm'
-        ],
-        [
-            'id'          => 'root.create-backup-cm.progress',
-            'url'         => 'create-backup/progress',
-            'templateUrl' => "$base/complete-backup/progress",
-            'title'       => "Create \n Backup",
-            'header'      => 'Step 2: Create Backup',
-            'controller'  => 'completeBackupController',
-            'nav'         => false,
-            'order'       => 5,
-            'type'        => 'cm'
-        ],
-        [
-            'id'          => 'root.start-updater-cm',
-            'url'         => 'start-updater',
-            'templateUrl' => "$base/start-updater",
-            'controller'  => 'startUpdaterController',
-            'title'       => "Component \n Update",
-            'header'      => 'Step 3: Component Update',
-            'nav'         => true,
-            'order'       => 6,
-            'type'        => 'cm'
-        ],
         [
             'id'          => 'root.readiness-check-su',
             'url'         => 'readiness-check-updater',
