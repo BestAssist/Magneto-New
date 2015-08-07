@@ -6,6 +6,7 @@
  */
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:include schemaLocation="queue_base.xsd" />
     <xs:element name="config">
         <xs:complexType>
             <xs:sequence>
@@ -27,35 +28,5 @@
             <xs:selector xpath="publisher"/>
             <xs:field xpath="@name"/>
         </xs:key>
-        <xs:keyref name="publisher-ref" refer="publisher-name">
-            <xs:selector xpath="topic"/>
-            <xs:field xpath="@publisher"/>
-        </xs:keyref>
-        <xs:keyref name="topic-ref" refer="topic-unique-name">
-            <xs:selector xpath="bind"/>
-            <xs:field xpath="@topic"/>
-        </xs:keyref>
     </xs:element>
-    <xs:complexType name="publisherType">
-        <xs:attribute type="xs:string" name="name" use="required"/>
-        <xs:attribute type="xs:string" name="connection" use="required"/>
-        <xs:attribute type="xs:string" name="exchange" use="required"/>
-    </xs:complexType>
-    <xs:complexType name="topicType">
-        <xs:attribute type="xs:string" name="name" use="required"/>
-        <xs:attribute type="xs:string" name="schema" use="required"/>
-        <xs:attribute type="xs:string" name="publisher" use="required"/>
-    </xs:complexType>
-    <xs:complexType name="consumerType">
-        <xs:attribute type="xs:string" name="name" use="required"/>
-        <xs:attribute type="xs:string" name="queue" use="required"/>
-        <xs:attribute type="xs:string" name="connection" use="required"/>
-        <xs:attribute type="xs:string" name="class" use="required"/>
-        <xs:attribute type="xs:string" name="method" use="required"/>
-    </xs:complexType>
-    <xs:complexType name="bindType">
-        <xs:attribute type="xs:string" name="queue" use="required"/>
-        <xs:attribute type="xs:string" name="exchange" use="required"/>
-        <xs:attribute type="xs:string" name="topic" use="required"/>
-    </xs:complexType>
 </xs:schema>
