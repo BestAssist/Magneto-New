@@ -6,23 +6,18 @@
 namespace Magento\Checkout\Block\Checkout;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Checkout\Model\Layout\AbstractTotalsProcessor;
+use Magento\Checkout\Block\Checkout\LayoutProcessorInterface;
 
-class TotalsProcessor implements \Magento\Checkout\Block\Checkout\LayoutProcessorInterface
+class TotalsProcessor extends AbstractTotalsProcessor implements LayoutProcessorInterface
 {
-    /**
-     * Core store config
-     *
-     * @var ScopeConfigInterface
-     */
-    protected $scopeConfig;
-
     /**
      * @param ScopeConfigInterface $scopeConfig
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig
     ) {
-        $this->scopeConfig = $scopeConfig;
+        parent::__construct($scopeConfig);
     }
 
     /**
@@ -30,19 +25,10 @@ class TotalsProcessor implements \Magento\Checkout\Block\Checkout\LayoutProcesso
      */
     public function process($jsLayout)
     {
-        $configData = $this->scopeConfig->getValue('sales/totals_sort');
-        $totals =  $jsLayout['components']['checkout']['children']['sidebar']['children']['summary']
-                ['children']['totals']['children'];
-        foreach ($totals as $code => &$total) {
-            //convert JS naming style to config naming style
-            $code = str_replace('-', '_', $code);
-            if (array_key_exists($code, $configData)) {
-                $total['sortOrder'] = $configData[$code];
-            }
-        }
+        $totals = $jsLayout['components']['checkout']['children']['sidebar']['children']['summary']
+        ['children']['totals']['children'];
         $jsLayout['components']['checkout']['children']['sidebar']['children']['summary']
-                ['children']['totals']['children'] = $totals;
-
+        ['children']['totals']['children'] = $this->sortTotals($totals);
         return $jsLayout;
     }
 }
