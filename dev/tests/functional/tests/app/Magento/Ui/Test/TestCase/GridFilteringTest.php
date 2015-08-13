@@ -89,7 +89,6 @@ class GridFilteringTest extends Injectable
         $gridBlock = $page->$gridRetriever();
         $gridBlock->resetFilter();
 
-        //$filtersArray = $this->getFiltersArray($filters);
         $filterResults = [];
         foreach ($filters as $index => $itemFilters) {
             foreach ($itemFilters as $itemFiltersName => $itemFilterValue) {
