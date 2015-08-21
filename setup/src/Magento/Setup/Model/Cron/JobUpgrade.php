@@ -71,8 +71,10 @@ class JobUpgrade extends AbstractJob
             $this->command->run(new ArrayInput($this->params), $this->output);
             $this->status->add('Cleaning generated files...');
             $this->cleanupFiles->clearCodeGeneratedFiles();
+            $this->status->add('complete!');
             $this->status->add('Clearing cache...');
             $this->cache->clean();
+            $this->status->add('complete!');
         } catch (\Exception $e) {
             $this->status->toggleUpdateError(true);
             throw new \RuntimeException(sprintf('Could not complete %s successfully: %s', $this, $e->getMessage()));
