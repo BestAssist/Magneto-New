@@ -12,15 +12,20 @@ define([
 ], function ($) {
 
     $.widget('mage.productGallery',
+
         $.mage.productGallery,
         {
+
+
+
+
             _create: function() {
                 this._bind();
-                jQuery('#media_gallery_content').on('openDialog', $.proxy(this._onOpenDialog, this));
             },
 
             _bind: function() {
                 $(this.element).on('click', this.showModal.bind(this));
+                $('.gallery.ui-sortable').on('openDialog', $.proxy(this._onOpenDialog, this));
             },
 
             _onOpenDialog: function(e, imageData)  {
