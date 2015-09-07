@@ -15,7 +15,6 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\ArrayInputFactory;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Filesystem;
-use Composer\Command\RequireCommand;
 use Composer\Console\Application;
 use Composer\Console\ApplicationFactory;
 
@@ -35,7 +34,7 @@ class SampleDataDeployCommand extends Command
     private $sampleDataDependency;
 
     /**
-     * @var RequireCommand
+     * @var ArrayInputFactory
      */
     private $arrayInputFactory;
 
@@ -78,19 +77,26 @@ class SampleDataDeployCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        $installExtensions = $this->sampleDataDependency->getSampleDataPackages();
-        if (!empty($installExtensions)) {
+        $sampleDataPackages = $this->sampleDataDependency->getSampleDataPackages();
+        if (!empty($sampleDataPackages)) {
             $baseDir = $this->filesystem->getDirectoryRead(DirectoryList::ROOT)->getAbsolutePath();
-            $requireArgs = ['command' => 'require', '-n', '-d' => $baseDir, '--no-progress' => 1, '--no-update' => 1];
-            foreach ($installExtensions as $name => $version) {
-                $requireArgs['packages'][] = "$name:$version";
+            $commonArgs = ['--working-dir' => $baseDir, '--no-interaction' => 1, '--no-progress' => 1];
+            $packages = [];
+            foreach ($sampleDataPackages as $name => $version) {
+                $packages[] = "$name:$version";
             }
+            $commonArgs = array_merge(['packages' => $packages], $commonArgs);
+            $arguments = array_merge(['command' => 'require'], $commonArgs);
             /** @var ArrayInput $commandInput */
-            $commandInput = $this->arrayInputFactory->create(['parameters' => $requireArgs]);
+            $commandInput = $this->arrayInputFactory->create(['parameters' => $arguments]);
+
             /** @var Application $application */
             $application = $this->applicationFactory->create();
             $application->setAutoExit(false);
-            $application->run($commandInput, $output);
+            $result = $application->run($commandInput, $output);
+            if ($result !== 0) {
+                $output->writeln('<info>' . 'There is an error during sample data deployment.' . '</info>');
+            }
         } else {
             $output->writeln('<info>' . 'There is no sample data for current set of modules.' . '</info>');
         }
