@@ -6,14 +6,19 @@
  */
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:element name="view">
-        <xs:complexType>
-            <xs:choice maxOccurs="unbounded">
-                <xs:element name="images" minOccurs="0" type="imagesType"/>
-            </xs:choice>
+    <xs:redefine schemaLocation="../../../../../lib/internal/Magento/Framework/Config/etc/view.xsd">
+        <xs:complexType name="mediaType" mixed="true">
+            <xs:complexContent>
+                <xs:extension base="mediaType">
+                    <xs:sequence>
+                        <xs:element name="images" type="imageType" minOccurs="1"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
         </xs:complexType>
-    </xs:element>
-    <xs:complexType name="imagesType">
+    </xs:redefine>
+
+    <xs:complexType name="imageType">
         <xs:sequence>
             <xs:element name="image" maxOccurs="unbounded">
                 <xs:complexType>
@@ -33,7 +38,7 @@
                         </xs:element>
                     </xs:sequence>
                     <xs:attribute name="id" type="xs:string" use="required"/>
-                    <xs:attribute name="type" use="required">
+                    <xs:attribute name="type">
                         <xs:simpleType>
                             <xs:restriction base="xs:string">
                                 <xs:enumeration value="thumbnail"/>
