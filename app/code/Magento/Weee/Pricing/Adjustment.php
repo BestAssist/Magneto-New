@@ -155,6 +155,6 @@ class Adjustment implements AdjustmentInterface
      */
     public function getSortOrder()
     {
-        return $this->weeeHelper->isTaxable() ? $this->sortOrder : -1;
+        return $this->sortOrder;
     }
 }
