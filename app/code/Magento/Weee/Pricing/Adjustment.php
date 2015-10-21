@@ -99,6 +99,7 @@ class Adjustment implements AdjustmentInterface
      * @param SaleableInterface $saleableItem
      * @param null|array $context
      * @return float
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function extractAdjustment($amount, SaleableInterface $saleableItem, $context = [])
     {
@@ -155,6 +156,6 @@ class Adjustment implements AdjustmentInterface
      */
     public function getSortOrder()
     {
-        return $this->weeeHelper->isTaxable() ? $this->sortOrder : -1;
+        return $this->sortOrder;
     }
 }
