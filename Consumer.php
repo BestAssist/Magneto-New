@@ -4,16 +4,11 @@
  * See COPYING.txt for license details.
  */
 
-// @codingStandardsIgnoreFile
-
 namespace Magento\Framework\MessageQueue;
 
-use Magento\Framework\MessageQueue\Config\Data as MessageQueueConfig;
-use Magento\Framework\Exception\LocalizedException;
-use Magento\Framework\MessageQueue\ConnectionLostException;
-use Magento\Framework\Phrase;
 use Magento\Framework\MessageQueue\Config\Converter as MessageQueueConfigConverter;
 use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\Exception\LocalizedException;
 
 /**
  * A MessageQueue Consumer to handle receiving a message.
@@ -22,24 +17,9 @@ use Magento\Framework\App\ResourceConnection;
 class Consumer implements ConsumerInterface
 {
     /**
-     * @var MessageQueueConfig
-     */
-    private $messageQueueConfig;
-
-    /**
-     * @var MessageEncoder
-     */
-    private $messageEncoder;
-
-    /**
      * @var ConsumerConfigurationInterface
      */
     private $configuration;
-
-    /**
-     * @var QueueRepository
-     */
-    private $queueRepository;
 
     /**
      * @var ResourceConnection
@@ -47,30 +27,32 @@ class Consumer implements ConsumerInterface
     private $resource;
 
     /**
-     * Initialize dependencies.
-     *
-     * @param MessageQueueConfig $messageQueueConfig
-     * @param MessageEncoder $messageEncoder
-     * @param QueueRepository $queueRepository
-     * @param ResourceConnection $resource
+     * @var MessageEncoder
      */
-    public function __construct(
-        MessageQueueConfig $messageQueueConfig,
-        MessageEncoder $messageEncoder,
-        QueueRepository $queueRepository,
-        ResourceConnection $resource
-    ) {
-        $this->messageQueueConfig = $messageQueueConfig;
-        $this->messageEncoder = $messageEncoder;
-        $this->queueRepository = $queueRepository;
-        $this->resource = $resource;
-    }
+    private $messageEncoder;
 
     /**
-     * {@inheritdoc}
+     * @var CallbackInvoker
      */
-    public function configure(ConsumerConfigurationInterface $configuration)
-    {
+    private $invoker;
+
+    /**
+     * Initialize dependencies.
+     *
+     * @param CallbackInvoker $invoker
+     * @param MessageEncoder $messageEncoder
+     * @param ResourceConnection $resource
+     * @param ConsumerConfigurationInterface $configuration
+     */
+    public function __construct(
+        CallbackInvoker $invoker,
+        MessageEncoder $messageEncoder,
+        ResourceConnection $resource,
+        ConsumerConfigurationInterface $configuration
+    ) {
+        $this->invoker = $invoker;
+        $this->messageEncoder = $messageEncoder;
+        $this->resource = $resource;
         $this->configuration = $configuration;
     }
 
@@ -79,12 +61,12 @@ class Consumer implements ConsumerInterface
      */
     public function process($maxNumberOfMessages = null)
     {
-        $queue = $this->getQueue();
+        $queue = $this->configuration->getQueue();
 
         if (!isset($maxNumberOfMessages)) {
-            $this->runDaemonMode($queue);
+            $queue->subscribe($this->getTransactionCallback($queue));
         } else {
-            $this->run($queue, $maxNumberOfMessages);
+            $this->invoker->invoke($queue, $maxNumberOfMessages, $this->getTransactionCallback($queue));
         }
     }
 
@@ -99,68 +81,22 @@ class Consumer implements ConsumerInterface
     {
         $properties = $message->getProperties();
         $topicName = $properties['topic_name'];
-        $callback = $this->configuration->getCallback();
+        $handlers = $this->configuration->getHandlers();
 
         $decodedMessage = $this->messageEncoder->decode($topicName, $message->getBody());
 
         if (isset($decodedMessage)) {
-            $messageSchemaType = $this->messageQueueConfig->getMessageSchemaType($topicName);
+            $messageSchemaType = $this->configuration->getMessageSchemaType($topicName);
             if ($messageSchemaType == MessageQueueConfigConverter::TOPIC_SCHEMA_TYPE_METHOD) {
-                call_user_func_array($callback, $decodedMessage);
+                foreach ($handlers as $callback) {
+                    call_user_func_array($callback, $decodedMessage);
+                }
             } else {
-                call_user_func($callback, $decodedMessage);
+                foreach ($handlers as $callback) {
+                    call_user_func($callback, $decodedMessage);
+                }
             }
         }
-    }
-
-    /**
-     * Run short running process
-     *
-     * @param QueueInterface $queue
-     * @param int $maxNumberOfMessages
-     * @return void
-     */
-    private function run(QueueInterface $queue, $maxNumberOfMessages)
-    {
-        $count = $maxNumberOfMessages
-            ? $maxNumberOfMessages
-            : $this->configuration->getMaxMessages() ?: 1;
-
-        $transactionCallback = $this->getTransactionCallback($queue);
-        for ($i = $count; $i > 0; $i--) {
-            $message = $queue->dequeue();
-            if ($message === null) {
-                break;
-            }
-            $transactionCallback($message);
-        }
-    }
-
-    /**
-     * Run process in the daemon mode
-     *
-     * @param QueueInterface $queue
-     * @return void
-     */
-    private function runDaemonMode(QueueInterface $queue)
-    {
-        $callback = $this->getTransactionCallback($queue);
-
-        $queue->subscribe($callback);
-    }
-
-    /**
-     * @return QueueInterface
-     * @throws LocalizedException
-     */
-    private function getQueue()
-    {
-        $queueName = $this->configuration->getQueueName();
-        $consumerName = $this->configuration->getConsumerName();
-        $connectionName = $this->messageQueueConfig->getConnectionByConsumer($consumerName);
-        $queue = $this->queueRepository->get($connectionName, $queueName);
-
-        return $queue;
     }
 
     /**
@@ -175,7 +111,7 @@ class Consumer implements ConsumerInterface
                 $this->dispatchMessage($message);
                 $queue->acknowledge($message);
                 $this->resource->getConnection()->commit();
-            } catch (ConnectionLostException $e) {
+            } catch (\Magento\Framework\MessageQueue\ConnectionLostException $e) {
                 $this->resource->getConnection()->rollBack();
             } catch (\Exception $e) {
                 $this->resource->getConnection()->rollBack();

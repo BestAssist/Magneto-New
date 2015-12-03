@@ -9,7 +9,7 @@ use Magento\Framework\MessageQueue\EnvelopeFactory;
 use Magento\Framework\MessageQueue\ExchangeRepository;
 use Magento\Framework\MessageQueue\PublisherInterface;
 use Magento\Framework\Phrase;
-use Magento\Framework\MessageQueue\Config\Data as MessageQueueConfig;
+use Magento\Framework\MessageQueue\ConfigInterface as MessageQueueConfig;
 
 /**
  * A MessageQueue Publisher to handle publishing a message.
@@ -58,5 +58,6 @@ class Publisher implements PublisherInterface
         $connectionName = $this->messageQueueConfig->getConnectionByTopic($topicName);
         $exchange = $this->exchangeRepository->getByConnectionName($connectionName);
         $exchange->enqueue($topicName, $envelope);
+        return null;
     }
 }

@@ -5,7 +5,7 @@
  */
 namespace Magento\Framework\MessageQueue;
 
-use Magento\Framework\MessageQueue\Config\Data as QueueConfig;
+use Magento\Framework\MessageQueue\ConfigInterface as QueueConfig;
 use Magento\Framework\MessageQueue\Config\Converter as QueueConfigConverter;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Phrase;
@@ -111,13 +111,13 @@ class PublisherFactory
      */
     private function getPublisherConfigForName($publisherName)
     {
-        $queueConfig = $this->queueConfig->get();
-        if (isset($queueConfig[QueueConfigConverter::PUBLISHERS][$publisherName])) {
-            return $queueConfig[QueueConfigConverter::PUBLISHERS][$publisherName];
+        $publisherConfig = $this->queueConfig->getPublisher($publisherName);
+        if (is_null($publisherConfig)) {
+            throw new LocalizedException(
+                new Phrase('Specified publisher "%publisher" is not declared.', ['publisher' => $publisherName])
+            );
         }
-        throw new LocalizedException(
-            new Phrase('Specified publisher "%publisher" is not declared.', ['publisher' => $publisherName])
-        );
+        return $publisherConfig;
     }
 
     /**
@@ -129,10 +129,13 @@ class PublisherFactory
      */
     private function getPublisherNameForTopic($topicName)
     {
-        $queueConfig = $this->queueConfig->get();
-        if (isset($queueConfig[QueueConfigConverter::TOPICS][$topicName])) {
-            return $queueConfig[QueueConfigConverter::TOPICS][$topicName][QueueConfigConverter::TOPIC_PUBLISHER];
+        $topicConfig = $this->queueConfig->getTopic($topicName);
+        if (is_null($topicConfig)) {
+            throw new LocalizedException(
+                new Phrase('Specified topic "%topic" is not declared.', ['topic' => $topicName])
+            );
         }
-        throw new LocalizedException(new Phrase('Specified topic "%topic" is not declared.', ['topic' => $topicName]));
+        return $topicConfig[QueueConfigConverter::TOPIC_PUBLISHER];
+
     }
 }

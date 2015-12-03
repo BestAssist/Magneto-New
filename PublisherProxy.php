@@ -35,16 +35,12 @@ class PublisherProxy implements PublisherInterface
     }
 
     /**
-     * Publishes a message on a topic.
-     *
-     * @param string $topicName
-     * @param array|object $data
-     * @return void
+     * {@inheritdoc}
      */
     public function publish($topicName, $data)
     {
         $publisher = $this->publisherFactory->create($topicName);
         $message = $this->messageEncoder->encode($topicName, $data);
-        $publisher->publish($topicName, $message);
+        return $publisher->publish($topicName, $message);
     }
 }
