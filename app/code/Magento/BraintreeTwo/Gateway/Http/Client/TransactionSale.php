@@ -19,25 +19,25 @@ class TransactionSale implements ClientInterface
     /**
      * @var Logger
      */
-    private $logger;
+    protected $logger;
 
     /**
      * @var BraintreeTransaction
      */
-    private $braintreeTransaction;
+    protected $transaction;
 
     /**
      * Constructor
      *
      * @param Logger $logger
-     * @param BraintreeTransaction $braintreeTransaction
+     * @param BraintreeTransaction $transaction
      */
     public function __construct(
         Logger $logger,
-        BraintreeTransaction $braintreeTransaction
+        BraintreeTransaction $transaction
     ) {
         $this->logger = $logger;
-        $this->braintreeTransaction = $braintreeTransaction;
+        $this->transaction = $transaction;
     }
 
     /**
@@ -53,7 +53,7 @@ class TransactionSale implements ClientInterface
         $response['object'] = [];
 
         try {
-            $response['object'] = $this->braintreeTransaction->sale($data);
+            $response['object'] = $this->transaction->sale($data);
         } catch (\Exception $e) {
             throw new ClientException(__(
                 $e->getMessage() ?: 'Sorry, but something went wrong'
