@@ -73,28 +73,6 @@ class PaymentDetailsHandlerTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * @covers \Magento\BraintreeTwo\Gateway\Response\PaymentDetailsHandler::process3DSecure
-     */
-    public function testProcess3DSecure()
-    {
-        $paymentData = $this->getPaymentDataObjectMock();
-        $subject['payment'] = $paymentData;
-
-        $response = [
-            'object' => $this->getBraintreeTransaction()
-        ];
-
-        $this->payment->expects(static::at(4))
-            ->method('setAdditionalInformation')
-            ->with('liabilityShifted', true);
-        $this->payment->expects(static::at(5))
-            ->method('setAdditionalInformation')
-            ->with('liabilityShiftPossible', true);
-
-        $this->paymentHandler->handle($subject, $response);
-    }
-
-    /**
      * Create mock for payment data object and order payment
      * @return MockObject
      */
@@ -125,8 +103,7 @@ class PaymentDetailsHandlerTest extends \PHPUnit_Framework_TestCase
             'cvvResponseCode' => 'M',
             'processorAuthorizationCode' => 'W1V8XK',
             'processorResponseCode' => '1000',
-            'processorResponseText' => 'Approved',
-            'threeDSecureInfo' => $this->getThreeDSecureInfo()
+            'processorResponseText' => 'Approved'
         ];
 
         $transaction = \Braintree\Transaction::factory($attributes);
@@ -142,18 +119,5 @@ class PaymentDetailsHandlerTest extends \PHPUnit_Framework_TestCase
             ->willReturn($transaction);
 
         return $mock;
-    }
-
-    /**
-     * Get 3d secure details
-     * @return array
-     */
-    private function getThreeDSecureInfo()
-    {
-        $attributes = [
-            'liabilityShifted' => true,
-            'liabilityShiftPossible' => true
-        ];
-        return $attributes;
     }
 }
