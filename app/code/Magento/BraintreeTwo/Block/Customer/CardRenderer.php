@@ -7,38 +7,11 @@ namespace Magento\BraintreeTwo\Block\Customer;
 
 use Magento\BraintreeTwo\Model\Ui\ConfigProvider;
 use Magento\Framework\View\Element\Template;
-use Magento\Payment\Model\CcConfigProvider;
 use Magento\Vault\Api\Data\PaymentTokenInterface;
-use Magento\Vault\Block\TokenRendererInterface;
+use Magento\Vault\Block\AbstractCardRenderer;
 
-class CardRenderer extends Template implements TokenRendererInterface
+class CardRenderer extends AbstractCardRenderer
 {
-    /**
-     * @var PaymentTokenInterface|null
-     */
-    private $token;
-
-    /**
-     * @var CcConfigProvider
-     */
-    private $iconsProvider;
-
-    /**
-     * Constructor
-     *
-     * @param Template\Context $context
-     * @param CcConfigProvider $iconsProvider
-     * @param array $data
-     */
-    public function __construct(
-        Template\Context $context,
-        CcConfigProvider $iconsProvider,
-        array $data = []
-    ) {
-        parent::__construct($context, $data);
-        $this->iconsProvider = $iconsProvider;
-    }
-
     /**
      * Can render specified token
      *
@@ -51,46 +24,42 @@ class CardRenderer extends Template implements TokenRendererInterface
     }
 
     /**
-     * Renders specified token
-     *
-     * @param PaymentTokenInterface $token
      * @return string
      */
-    public function render(PaymentTokenInterface $token)
+    public function getNumberLast4Digits()
     {
-        $this->token = $token;
-        $result = $this->toHtml();
-        $this->token = null;
-
-        return $result;
+        return $this->getTokenDetails()['maskedCC'];
     }
 
     /**
-     * @return PaymentTokenInterface|null
+     * @return string
      */
-    public function getToken()
+    public function getExpDate()
     {
-        return $this->token;
+        return $this->getTokenDetails()['expirationDate'];
     }
 
     /**
-     * @return mixed
+     * @return string
      */
-    public function getTokenDetails()
+    public function getIconUrl()
     {
-        return json_decode($this->getToken()->getTokenDetails() ?: '{}', true);
+        return $this->getIconForType($this->getTokenDetails()['type'])['url'];
     }
 
     /**
-     * @param string $type
-     * @return array|null
+     * @return int
      */
-    public function getIconForType($type)
+    public function getIconHeight()
     {
-        if (isset($this->iconsProvider->getIcons()[$type])) {
-            return $this->iconsProvider->getIcons()[$type];
-        }
+        return $this->getIconForType($this->getTokenDetails()['type'])['height'];
+    }
 
-        return null;
+    /**
+     * @return int
+     */
+    public function getIconWidth()
+    {
+        return $this->getIconForType($this->getTokenDetails()['type'])['width'];
     }
 }
