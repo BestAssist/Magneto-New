@@ -26,7 +26,7 @@ use Magento\Mtf\TestCase\Scenario;
  * 12. Perform assertions.
  *
  * @group Braintree_(CS)
- * @ZephyrId MAGETWO-39359
+ * @ZephyrId MAGETWO-39363
  */
 class CheckoutWithBraintreePaypalCartTest extends Scenario
 {
