@@ -30,14 +30,11 @@ class SchemaLocatorTest extends \PHPUnit_Framework_TestCase
 
     public function testGetSchema()
     {
-        $this->assertEquals($this->moduleDir . '/integration/integration.xsd', $this->schemaLocator->getSchema());
+        $this->assertEquals($this->moduleDir . '/integration/config.xsd', $this->schemaLocator->getSchema());
     }
 
     public function testGetPerFileSchema()
     {
-        $this->assertEquals(
-            $this->moduleDir . '/integration/integration_file.xsd',
-            $this->schemaLocator->getPerFileSchema()
-        );
+        $this->assertNull($this->schemaLocator->getPerFileSchema());
     }
 }

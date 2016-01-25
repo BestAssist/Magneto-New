@@ -9,6 +9,8 @@ use Magento\Framework\Module\Dir;
 
 /**
  * Integration config schema locator.
+ *
+ * @deprecated
  */
 class SchemaLocator implements \Magento\Framework\Config\SchemaLocatorInterface
 {
@@ -31,9 +33,8 @@ class SchemaLocator implements \Magento\Framework\Config\SchemaLocatorInterface
      */
     public function __construct(\Magento\Framework\Module\Dir\Reader $moduleReader)
     {
-        $etcDir = $moduleReader->getModuleDir(Dir::MODULE_ETC_DIR, 'Magento_Integration');
-        $this->_schema = $etcDir . '/integration/integration.xsd';
-        $this->_perFileSchema = $etcDir . '/integration/integration_file.xsd';
+        $this->_schema = $moduleReader->getModuleDir(Dir::MODULE_ETC_DIR, 'Magento_Integration')
+            . '/integration/config.xsd';
     }
 
     /**
