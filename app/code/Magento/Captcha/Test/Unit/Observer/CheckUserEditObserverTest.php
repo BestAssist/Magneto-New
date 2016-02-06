@@ -37,6 +37,10 @@ class CheckUserEditObserverTest extends \PHPUnit_Framework_TestCase
     /** @var \Magento\Captcha\Observer\CheckUserEditObserver */
     protected $observer;
 
+    /**
+     * Init mocks for tests
+     * @return void
+     */
     protected function setUp()
     {
         $this->helperMock = $this->getMock('\Magento\Captcha\Helper\Data', [], [], '', false);
@@ -108,6 +112,9 @@ class CheckUserEditObserverTest extends \PHPUnit_Framework_TestCase
         );
     }
 
+    /**
+     * @return void
+     */
     public function testExecute()
     {
         $customerId = 7;
