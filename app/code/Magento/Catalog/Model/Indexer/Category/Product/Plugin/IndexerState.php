@@ -22,7 +22,7 @@ class IndexerState
     /**
      * Related indexers IDs
      *
-     * @var int[]
+     * @var string[]
      */
     protected $indexerIds = [
         Category::INDEXER_ID,
