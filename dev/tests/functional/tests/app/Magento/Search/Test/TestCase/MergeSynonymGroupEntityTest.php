@@ -74,7 +74,7 @@ class MergeSynonymGroupEntityTest extends Injectable
     }
 
     /**
-     * Create Synonym Group.
+     * Merge Synonym Group.
      *
      * @param SynonymGroup $initialSynonymGroup
      * @param SynonymGroup $synonymGroup
