@@ -33,7 +33,8 @@ define([
          */
         configureDataScope: function () {
             var recordId,
-                prefixName;
+                prefixName,
+                suffixName;
 
             // Get recordId
             recordId = this.parentName.split('.').last();
@@ -41,8 +42,17 @@ define([
             prefixName = this.dataScopeToHtmlArray(this.prefixName);
             this.elementName = this.prefixElementName + recordId;
 
-            this.inputName = prefixName + '[' + this.elementName + ']' + '[' + this.suffixName + ']';
-            this.dataScope = 'data.' + this.prefixName + '.' + this.elementName + '.' + this.suffixName;
+            suffixName = '';
+            if (!_.isEmpty(this.suffixName) || _.isNumber(this.suffixName)) {
+                suffixName = '[' + this.suffixName + ']';
+            }
+            this.inputName = prefixName + '[' + this.elementName + ']' + suffixName;
+
+            suffixName = '';
+            if (!_.isEmpty(this.suffixName) || _.isNumber(this.suffixName)) {
+                suffixName = '.' + this.suffixName;
+            }
+            this.dataScope = 'data.' + this.prefixName + '.' + this.elementName + this.suffixName;
 
             this.links.value = this.provider + ':' + this.dataScope;
         },
