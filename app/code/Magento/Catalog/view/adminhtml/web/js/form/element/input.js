@@ -3,9 +3,8 @@
  * See COPYING.txt for license details.
  */
 define([
-    'Magento_Ui/js/form/element/abstract',
-    'uiRegistry'
-], function (Acstract, rg) {
+    'Magento_Ui/js/form/element/abstract'
+], function (Acstract) {
     'use strict';
 
     return Acstract.extend({
@@ -33,7 +32,8 @@ define([
          */
         configureDataScope: function () {
             var recordId,
-                prefixName;
+                prefixName,
+                suffixName;
 
             // Get recordId
             recordId = this.parentName.split('.').last();
@@ -41,8 +41,17 @@ define([
             prefixName = this.dataScopeToHtmlArray(this.prefixName);
             this.elementName = this.prefixElementName + recordId;
 
-            this.inputName = prefixName + '[' + this.elementName + ']' + '[' + this.suffixName + ']';
-            this.dataScope = 'data.' + this.prefixName + '.' + this.elementName + '.' + this.suffixName;
+            suffixName = '';
+            if (!_.isEmpty(this.suffixName) || _.isNumber(this.suffixName)) {
+                suffixName = '[' + this.suffixName + ']';
+            }
+            this.inputName = prefixName + '[' + this.elementName + ']' + suffixName;
+
+            suffixName = '';
+            if (!_.isEmpty(this.suffixName) || _.isNumber(this.suffixName)) {
+                suffixName = '.' + this.suffixName;
+            }
+            this.dataScope = 'data.' + this.prefixName + '.' + this.elementName + suffixName;
 
             this.links.value = this.provider + ':' + this.dataScope;
         },
@@ -56,6 +65,13 @@ define([
         dataScopeToHtmlArray: function (dataScopeString) {
             var dataScopeArray, dataScope, reduceFunction;
 
+            /**
+             * Add new level of nesting.
+             *
+             * @param {String} prev
+             * @param {String} curr
+             * @returns {String}
+             */
             reduceFunction = function (prev, curr) {
                 return prev + '[' + curr + ']';
             };
