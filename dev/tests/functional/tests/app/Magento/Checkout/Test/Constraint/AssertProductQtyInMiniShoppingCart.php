@@ -14,13 +14,12 @@ use Magento\Mtf\Constraint\AbstractAssertForm;
 use Magento\Mtf\Fixture\FixtureInterface;
 
 /**
- * Class AssertProductQtyInMiniShoppingCart
- * Assert that product quantity in the mini shopping cart is equals to expected quantity from data set
+ * Assert that product quantity in  mini shopping cart is equal to expected quantity from data set.
  */
 class AssertProductQtyInMiniShoppingCart extends AbstractAssertForm
 {
     /**
-     * Assert that product quantity in the mini shopping cart is equals to expected quantity from data set
+     * Assert that product quantity in mini shopping cart is equal to expected quantity from data set.
      *
      * @param CmsIndex $cmsIndex
      * @param Cart $cart
@@ -62,6 +61,6 @@ class AssertProductQtyInMiniShoppingCart extends AbstractAssertForm
      */
     public function toString()
     {
-        return 'Quantity in the mini shopping cart equals to expected quantity from data set.';
+        return 'Quantity in mini shopping cart equals to expected quantity from data set.';
     }
 }
