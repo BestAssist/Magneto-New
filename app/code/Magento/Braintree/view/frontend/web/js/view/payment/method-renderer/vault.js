@@ -6,11 +6,10 @@
 /*global define*/
 define([
     'jquery',
-    'Magento_Braintree/js/view/payment/method-renderer/cc-form',
     'Magento_Vault/js/view/payment/method-renderer/vault',
     'Magento_Ui/js/model/messageList',
     'Magento_Checkout/js/model/full-screen-loader'
-], function ($, Component, VaultComponent, globalMessageList, fullScreenLoader) {
+], function ($, VaultComponent, globalMessageList, fullScreenLoader) {
     'use strict';
 
     return VaultComponent.extend({
