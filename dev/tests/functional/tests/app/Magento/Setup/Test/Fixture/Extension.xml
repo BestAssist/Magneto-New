@@ -10,16 +10,10 @@
              module="Magento_Setup"
              type="virtual"
              entity_type="extension"
-             handler_interface="Magento\Setup\Test\Handler\Extension\ExtensionInterface"
-             class="Magento\Setup\Test\Fixture\Extension">
-        <field name="needAuthentication" />
-        <field name="publicKey" />
-        <field name="privateKey" />
+             class="Magento\Setup\Test\Fixture\Extension"
+             repository_class="Magento\Setup\Test\Repository\Extension">
         <field name="extensionName" />
         <field name="version" />
         <field name="versionToUpdate" />
-        <field name="optionsCode" />
-        <field name="optionsMedia" />
-        <field name="optionsDb" />
     </fixture>
 </config>
