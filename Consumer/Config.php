@@ -7,7 +7,6 @@ namespace Magento\Framework\MessageQueue\Consumer;
 
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\MessageQueue\Consumer\Config\ConsumerConfigItem\Iterator;
-use Magento\Framework\MessageQueue\Consumer\Config\ConsumerConfigItem\IteratorFactory;
 use Magento\Framework\Phrase;
 
 /**
@@ -16,6 +15,8 @@ use Magento\Framework\Phrase;
 class Config implements ConfigInterface
 {
     /**
+     * Item iterator.
+     *
      * @var Iterator
      */
     private $iterator;
@@ -23,11 +24,11 @@ class Config implements ConfigInterface
     /**
      * Initialize dependencies.
      *
-     * @param IteratorFactory $iteratorFactory
+     * @param Iterator $iterator
      */
-    public function __construct(IteratorFactory $iteratorFactory)
+    public function __construct(Iterator $iterator)
     {
-        $this->iterator = $iteratorFactory->create();
+        $this->iterator = $iterator;
     }
 
     /**
