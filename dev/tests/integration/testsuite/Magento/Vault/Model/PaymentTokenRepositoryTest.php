@@ -28,7 +28,7 @@ class PaymentTokenRepositoryTest extends \PHPUnit_Framework_TestCase
     /** @var SearchCriteriaBuilder */
     private $searchCriteriaBuilder;
 
-    protected function setUp()
+    public function setUp()
     {
         $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
         $this->repository = $objectManager->create(PaymentTokenRepository::class);
