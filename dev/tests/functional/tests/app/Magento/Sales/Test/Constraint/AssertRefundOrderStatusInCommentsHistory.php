@@ -16,11 +16,6 @@ use Magento\Sales\Test\Fixture\OrderInjectable;
 class AssertRefundOrderStatusInCommentsHistory extends AbstractConstraint
 {
     /**
-     * Message about refunded amount in order.
-     */
-    const REFUNDED_AMOUNT = 'We refunded $';
-
-    /**
      * Assert that comment about refunded amount exist in Comments History section on order page in Admin.
      *
      * @param SalesOrderView $salesOrderView
@@ -48,6 +43,6 @@ class AssertRefundOrderStatusInCommentsHistory extends AbstractConstraint
      */
     public function toString()
     {
-        return "Message about refunded amount is available in Comments History section.";
+        return "Message with appropriate order status is available in Comments History section.";
     }
 }
