@@ -138,7 +138,6 @@ class InvoiceRefundCreatetionArgumentsTest extends \PHPUnit_Framework_TestCase
             null,
             $this->creditmemoCreationArgumentsMock
         );
-
     }
 
     public function dataProvider()
