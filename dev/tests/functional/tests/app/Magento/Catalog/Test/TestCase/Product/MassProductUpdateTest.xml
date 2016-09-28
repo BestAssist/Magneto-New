@@ -16,15 +16,5 @@
             <constraint name="Magento\Catalog\Test\Constraint\AssertMassProductUpdateSuccessMessage" />
             <constraint name="Magento\Catalog\Test\Constraint\AssertProductInGrid" />
         </variation>
-        <variation name="MassProductUpdateTestVariation2" summary="Update stock data for simple and configurable">
-            <data name="configData" xsi:type="string">product_flat</data>
-            <data name="initialProducts/1" xsi:type="string">configurableProduct::out_of_stock</data>
-            <data name="initialProducts/0" xsi:type="string">catalogProductSimple::out_of_stock</data>
-            <data name="productsCount" xsi:type="number">3</data>
-            <data name="product/data/stock_data" xsi:type="string">In Stock</data>
-            <constraint name="Magento\Catalog\Test\Constraint\AssertMassProductUpdateSuccessMessage" />
-            <constraint name="Magento\Catalog\Test\Constraint\AssertProductInGrid" />
-            <constraint name="Magento\Catalog\Test\Constraint\AssertProductsInStock" />
-        </variation>
     </testCase>
 </config>
