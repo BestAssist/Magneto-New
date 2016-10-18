@@ -14,21 +14,20 @@ use Magento\Mtf\TestCase\Scenario;
  * 2. Create configurable product with this attribute
  * 3. Open it on catalog page
  * 4. Click on 'Add to Cart' button
- * 5. Create sales rule according to dataset.
  *
  * Steps:
  * 1. Go to Frontend.
  * 2. Open category page with created product
  * 3. Click on 'Add to Cart' button
- * 4. Check that product appear cart without redirects to product page
+ * 4. Perform asserts
  *
  * @group Configurable_Product
- * @ZephyrId
+ * @ZephyrId TODO: add zephyr id
  */
 class AddConfigurableProductWithSwatchToShopingCartTest extends Scenario
 {
     /**
-     * Runs one page checkout test.
+     * Runs add configurable product with swatches attributes test.
      *
      * @return void
      */
