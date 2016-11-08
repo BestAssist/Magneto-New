@@ -31,10 +31,20 @@ class AssertCurrencyRateAppliedOnProductPage extends AbstractConstraint
         $basePrice
     ) {
         $browser->open($_ENV['app_frontend_url'] . $product->getUrlKey() . '.html');
+        $this->assertPrice($view, $basePrice);
+    }
 
+    /**
+     * Assert price.
+     *
+     * @param CatalogProductView $view
+     * @param string $price
+     * @param string $currency [optional]
+     */
+    public function assertPrice(CatalogProductView $view, $price, $currency = '') {
         \PHPUnit_Framework_Assert::assertEquals(
-            $basePrice,
-            $view->getViewBlock()->getPriceBlock()->getPrice(''),
+            $price,
+            $view->getViewBlock()->getPriceBlock()->getPrice($currency),
             'Wrong price is displayed on Product page.'
         );
     }
