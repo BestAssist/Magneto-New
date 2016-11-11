@@ -16,8 +16,6 @@ $productRepository
     ->setSpecialPrice(50)
     ->save();
 
-$productRepository->save($product);
-
 $productRepository
     ->get('simple2')
     ->setSpecialPrice(2.5)
