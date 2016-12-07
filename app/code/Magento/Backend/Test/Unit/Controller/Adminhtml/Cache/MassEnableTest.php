@@ -13,6 +13,9 @@ use Magento\Backend\App\Action\Context;
 use Magento\Framework\Message\ManagerInterface as MessageManager;
 use Magento\Framework\Controller\ResultFactory;
 use Magento\Backend\Model\View\Result\Redirect;
+use Magento\Framework\App\RequestInterface as Request;
+use Magento\Framework\App\Cache\TypeListInterface as CacheTypeList;
+use Magento\Framework\App\Cache\StateInterface as CacheState;
 
 class MassEnableTest extends \PHPUnit_Framework_TestCase
 {
@@ -36,6 +39,21 @@ class MassEnableTest extends \PHPUnit_Framework_TestCase
      */
     private $redirectMock;
 
+    /**
+     * @var Request|MockObject
+     */
+    private $requestMock;
+
+    /**
+     * @var CacheTypeList|MockObject
+     */
+    private $cacheTypeListMock;
+
+    /**
+     * @var CacheState|MockObject
+     */
+    private $cacheStateMock;
+
     protected function setUp()
     {
         $objectManagerHelper = new ObjectManagerHelper($this);
@@ -46,6 +64,15 @@ class MassEnableTest extends \PHPUnit_Framework_TestCase
             ->getMock();
 
         $this->messageManagerMock = $this->getMockBuilder(MessageManager::class)
+            ->getMockForAbstractClass();
+
+        $this->requestMock = $this->getMockBuilder(Request::class)
+            ->getMockForAbstractClass();
+
+        $this->cacheTypeListMock = $this->getMockBuilder(CacheTypeList::class)
+            ->getMockForAbstractClass();
+
+        $this->cacheStateMock = $this->getMockBuilder(CacheState::class)
             ->getMockForAbstractClass();
 
         $this->redirectMock = $this->getMockBuilder(Redirect::class)
@@ -75,10 +102,17 @@ class MassEnableTest extends \PHPUnit_Framework_TestCase
         $contextMock->expects($this->once())
             ->method('getResultFactory')
             ->willReturn($resultFactoryMock);
+        $contextMock->expects($this->once())
+            ->method('getRequest')
+            ->willReturn($this->requestMock);
 
         $this->controller = $objectManagerHelper->getObject(
             MassEnable::class,
-            ['context' => $contextMock]
+            [
+                'context' => $contextMock,
+                'cacheTypeList' => $this->cacheTypeListMock,
+                'cacheState' => $this->cacheStateMock
+            ]
         );
         $objectManagerHelper->setBackwardCompatibleProperty($this->controller, 'state', $this->stateMock);
     }
@@ -97,5 +131,88 @@ class MassEnableTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($this->redirectMock, $this->controller->execute());
     }
 
-    //public function testExecute
+    public function testExecuteInvalidTypeCache() {
+        $this->stateMock->expects($this->once())
+            ->method('getMode')
+            ->willReturn(State::MODE_DEVELOPER);
+
+        $this->cacheTypeListMock->expects($this->once())
+            ->method('getTypes')
+            ->willReturn([
+                'pageCache' => [
+                    'id' => 'pageCache',
+                    'label' => 'Cache of Page'
+                ]
+            ]);
+
+        $this->requestMock->expects($this->once())
+            ->method('getParam')
+            ->with('types')
+            ->willReturn(['someCache']);
+
+        $this->messageManagerMock->expects($this->once())
+            ->method('addError')
+            ->with('Specified cache type(s) don\'t exist: someCache')
+            ->willReturnSelf();
+
+        $this->assertSame($this->redirectMock, $this->controller->execute());
+    }
+
+    public function testExecuteWithException() {
+        $exception = new \Exception();
+
+        $this->stateMock->expects($this->once())
+            ->method('getMode')
+            ->willReturn(State::MODE_DEVELOPER);
+
+        $this->requestMock->expects($this->once())
+            ->method('getParam')
+            ->willThrowException($exception);
+
+        $this->messageManagerMock->expects($this->once())
+            ->method('addException')
+            ->with($exception, 'An error occurred while enabling cache.')
+            ->willReturnSelf();
+
+        $this->assertSame($this->redirectMock, $this->controller->execute());
+    }
+
+    public function testExecuteSuccess() {
+        $cacheType = 'pageCache';
+
+        $this->stateMock->expects($this->once())
+            ->method('getMode')
+            ->willReturn(State::MODE_DEVELOPER);
+
+        $this->cacheTypeListMock->expects($this->once())
+            ->method('getTypes')
+            ->willReturn([
+                'pageCache' => [
+                    'id' => 'pageCache',
+                    'label' => 'Cache of Page'
+                ]
+            ]);
+
+        $this->requestMock->expects($this->once())
+            ->method('getParam')
+            ->with('types')
+            ->willReturn([$cacheType]);
+
+        $this->cacheStateMock->expects($this->once())
+            ->method('isEnabled')
+            ->with($cacheType)
+            ->willReturn(false);
+        $this->cacheStateMock->expects($this->once())
+            ->method('setEnabled')
+            ->with($cacheType, true);
+        $this->cacheStateMock->expects($this->once())
+            ->method('persist');
+
+        $this->messageManagerMock->expects($this->once())
+            ->method('addSuccess')
+            ->with('1 cache type(s) enabled.')
+            ->willReturnSelf();
+
+        $this->assertSame($this->redirectMock, $this->controller->execute());
+    }
 }
