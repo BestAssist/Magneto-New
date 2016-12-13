@@ -98,8 +98,12 @@ class WebsiteIds extends DataSource
                 $this->websites[] = $website;
                 $this->stores[] = $dataset;
             }
+            if (isset($dataset['websites'])) {
+                foreach ($dataset['websites'] as $website) {
+                    $this->websites[] = $website;
+                }
+            }
         }
-
         return parent::getData($key);
     }
 
