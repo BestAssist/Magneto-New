@@ -8,6 +8,7 @@ namespace Magento\MessageQueue\Setup;
 use Magento\Framework\Setup\InstallSchemaInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
 use Magento\Framework\Setup\SchemaSetupInterface;
+use Magento\MessageQueue\Model\ResourceModel\Lock;
 
 /**
  * Initializes lock table to lock messages that were processed already.
@@ -28,7 +29,7 @@ class InstallSchema implements InstallSchemaInterface
          * Create table 'queue_lock'
          */
         $table = $installer->getConnection()->newTable(
-            $installer->getTable('queue_lock')
+            $installer->getTable(Lock::QUEUE_LOCK_TABLE)
         )->addColumn(
             'id',
             \Magento\Framework\DB\Ddl\Table::TYPE_INTEGER,
