@@ -8,7 +8,7 @@ namespace Magento\Analytics\Controller\Adminhtml\Subscription;
 
 
 use Magento\Analytics\Model\Subscription;
-use \Magento\Framework\App\Action\Action;
+use Magento\Framework\App\Action\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\ResultFactory;
@@ -34,8 +34,11 @@ class Activate extends Action
      * @param Subscription $subscription
      * @param LoggerInterface $logger
      */
-    public function __construct(Context $context, Subscription $subscription, LoggerInterface $logger)
-    {
+    public function __construct(
+        Context $context,
+        Subscription $subscription,
+        LoggerInterface $logger
+    ) {
         $this->subscription = $subscription;
         $this->logger = $logger;
         parent::__construct($context);
