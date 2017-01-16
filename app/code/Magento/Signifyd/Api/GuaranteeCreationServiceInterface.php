@@ -16,7 +16,7 @@ namespace Magento\Signifyd\Api;
 interface GuaranteeCreationServiceInterface
 {
     /**
-     * Request Signifyd guaranty for order
+     * Request Signifyd guarantee for order
      *
      * @param int $orderId
      * @return bool
