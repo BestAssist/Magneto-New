@@ -6,14 +6,9 @@
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Analytics:etc/analytics.xsd">
-    <file name="orders">
+    <file name="modules">
         <providers>
-            <reportProvider class="Magento\Analytics\ReportXml\ReportProvider" name="orders" />
-        </providers>
-    </file>
-    <file name="customers">
-        <providers>
-            <reportProvider class="Magento\Analytics\ReportXml\ReportProvider" name="customers" />
+            <reportProvider class="Magento\Analytics\ReportXml\ReportProvider" name="modules" />
         </providers>
     </file>
 </config>
