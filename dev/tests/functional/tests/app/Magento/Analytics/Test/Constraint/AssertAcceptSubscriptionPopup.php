@@ -9,12 +9,12 @@ use Magento\Backend\Test\Page\Adminhtml\Dashboard;
 use Magento\Mtf\Constraint\AbstractConstraint;
 
 /**
- * Verify that admin user accept analytics pop-up
+ * Verify that admin user accepted analytics pop-up
  */
 class AssertAcceptSubscriptionPopup extends AbstractConstraint
 {
     /**
-     * Verify whether customer has logged in to the Backend.
+     * Verify that admin user accepted analytics pop-up
      *
      * @param Dashboard $dashboard
      * @return void
