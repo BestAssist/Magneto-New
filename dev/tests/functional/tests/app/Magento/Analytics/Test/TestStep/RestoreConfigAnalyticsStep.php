@@ -5,8 +5,10 @@
  */
 namespace Magento\Analytics\Test\TestStep;
 
-use Magento\Analytics\Test\Page\Adminhtml\ConfigAnalytics;
+use Magento\Backend\Test\Page\Adminhtml\Dashboard;
 use Magento\Mtf\TestStep\TestStepInterface;
+use Magento\Backend\Test\Page\Adminhtml\SystemConfigEdit;
+use Magento\Analytics\Test\Page\Adminhtml\ConfigAnalytics;
 
 /**
  * Navigate to menu Stores > Configuration > General > Analytics > General
@@ -22,12 +24,27 @@ class RestoreConfigAnalyticsStep implements TestStepInterface
     private $configAnalytics;
 
     /**
-     * @param ConfigAnalytics $configAnalytics
+     * Dashboard page.
+     *
+     * @var Dashboard
      */
-    public function __construct(
-        ConfigAnalytics $configAnalytics
-    ) {
-        $this->configAnalytics = $configAnalytics;
+    private $dashboard;
+
+    /**
+     * System Config page.
+     *
+     * @var SystemConfigEdit
+     */
+    private $systemConfigPage;
+
+    /**
+     * @param Dashboard $dashboard
+     * @param SystemConfigEdit $systemConfigPage
+     */
+    public function __construct(Dashboard $dashboard, SystemConfigEdit $systemConfigPage)
+    {
+        $this->dashboard = $dashboard;
+        $this->systemConfigPage = $systemConfigPage;
     }
 
     /**
@@ -37,8 +54,11 @@ class RestoreConfigAnalyticsStep implements TestStepInterface
      */
     public function run()
     {
-        $this->configAnalytics->open();
+        $this->dashboard->open();
+        $this->dashboard->getMenuBlock()->navigate('Stores > Configuration');
+        $this->systemConfigPage->getForm()->getGroup('analytics', 'general');
         $this->configAnalytics->getAnalyticsForm()->enableAnalytics();
         $this->configAnalytics->getAnalyticsForm()->saveConfig();
+        $this->dashboard->getMessagesBlock()->assertSuccessMessage();
     }
 }

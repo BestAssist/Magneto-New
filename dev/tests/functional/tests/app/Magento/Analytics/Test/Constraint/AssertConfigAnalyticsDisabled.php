@@ -18,25 +18,28 @@ class AssertConfigAnalyticsDisabled extends AbstractConstraint
     /**
      * Assert Analytics is disabled in Stores > Configuration > General > Analytics menu.
      *
+     * @param ConfigAnalytics $configAnalytics
      * @param Dashboard $dashboard
      * @param SystemConfigEdit $systemConfigPage
-     * @param ConfigAnalytics $configAnalytics
      * @return void
      */
     public function processAssert(
+        ConfigAnalytics $configAnalytics,
         Dashboard $dashboard,
-        SystemConfigEdit $systemConfigPage,
-        ConfigAnalytics $configAnalytics
+        SystemConfigEdit $systemConfigPage
     ) {
-        $dashboard->open();
-        $dashboard->getMenuBlock()->navigate('Stores > Configuration');
-        $systemConfigPage->getForm()->getGroup('analytics', 'general');
+        $this->objectManager->create(
+            \Magento\Analytics\Test\TestStep\OpenAnalyticsConfigStep::class,
+            [
+                'dashboard' => $dashboard,
+                'systemConfigPage' => $systemConfigPage
+            ]
+        )->run();
 
         \PHPUnit_Framework_Assert::assertFalse(
             (bool)$configAnalytics->getAnalyticsForm()->isAnalyticsEnabled(),
             'Magento Analytics is not disabled'
         );
-
         \PHPUnit_Framework_Assert::assertEquals(
             $configAnalytics->getAnalyticsForm()->getAnalyticsStatus(),
             'Subscription status: Disabled',
@@ -51,6 +54,7 @@ class AssertConfigAnalyticsDisabled extends AbstractConstraint
      */
     public function toString()
     {
-        return 'Magento Analytics is disabled in Stores > Configuration > General > Analytics > General menu.';
+        return 'Magento Analytics is disabled in Stores > Configuration > General > Analytics > General menu
+        and has disabled status';
     }
 }
