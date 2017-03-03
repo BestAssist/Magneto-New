@@ -50,10 +50,6 @@ class PaymentAdapterTest extends \PHPUnit_Framework_TestCase
             ->disableOriginalConstructor()
             ->getMockForAbstractClass();
 
-        $this->refundOperationMock = $this->getMockBuilder(\Magento\Sales\Model\Order\Creditmemo\RefundOperation::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
         $this->invoiceMock = $this->getMockBuilder(\Magento\Sales\Api\Data\InvoiceInterface::class)
             ->disableOriginalConstructor()
             ->getMockForAbstractClass();
@@ -63,21 +59,7 @@ class PaymentAdapterTest extends \PHPUnit_Framework_TestCase
             ->getMock();
 
         $this->subject = new \Magento\Sales\Model\Order\PaymentAdapter(
-            $this->refundOperationMock,
             $this->payOperationMock
-        );
-    }
-
-    public function testRefund()
-    {
-        $isOnline = true;
-        $this->refundOperationMock->expects($this->once())
-            ->method('execute')
-            ->with($this->creditmemoMock, $this->orderMock, $isOnline)
-            ->willReturn($this->orderMock);
-        $this->assertEquals(
-            $this->orderMock,
-            $this->subject->refund($this->creditmemoMock, $this->orderMock, $isOnline)
         );
     }
 
