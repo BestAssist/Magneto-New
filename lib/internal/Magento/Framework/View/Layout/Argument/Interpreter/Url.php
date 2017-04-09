@@ -7,7 +7,6 @@ namespace Magento\Framework\View\Layout\Argument\Interpreter;
 
 use Magento\Framework\Data\Argument\InterpreterInterface;
 use Magento\Framework\UrlInterface;
-use Magento\Framework\UrlFactory;
 
 /**
  * Interpreter that builds URL by input path and optional parameters
@@ -25,12 +24,12 @@ class Url implements InterpreterInterface
     private $paramsInterpreter;
 
     /**
-     * @param UrlFactory $urlResolverFactory
+     * @param UrlInterface $urlResolver
      * @param NamedParams $paramsInterpreter
      */
-    public function __construct(UrlFactory $urlResolverFactory, NamedParams $paramsInterpreter)
+    public function __construct(UrlInterface $urlResolver, NamedParams $paramsInterpreter)
     {
-        $this->urlResolver = $urlResolverFactory->create();
+        $this->urlResolver = $urlResolver;
         $this->paramsInterpreter = $paramsInterpreter;
     }
 
