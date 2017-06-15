@@ -18,6 +18,8 @@ use Magento\Store\Model\StoreResolver;
 /**
  * Backend model for design/search_engine_robots/custom_instructions configuration value.
  * Required to implement Page Cache functionality.
+ *
+ * @api
  */
 class Value extends ConfigValue implements IdentityInterface
 {
