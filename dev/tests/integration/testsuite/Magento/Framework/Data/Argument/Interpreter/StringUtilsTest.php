@@ -5,6 +5,12 @@
  */
 namespace Magento\Framework\Data\Argument\Interpreter;
 
+use Magento\Framework\Phrase\RendererInterface;
+use Magento\Framework\Stdlib\BooleanUtils;
+
+/**
+ * @covers StringUtils.
+ */
 class StringUtilsTest extends \PHPUnit_Framework_TestCase
 {
     /**
@@ -13,13 +19,13 @@ class StringUtilsTest extends \PHPUnit_Framework_TestCase
     protected $_model;
 
     /**
-     * @var \PHPUnit_Framework_MockObject_MockObject
+     * @var BooleanUtils|\PHPUnit_Framework_MockObject_MockObject
      */
     protected $_booleanUtils;
 
     protected function setUp()
     {
-        $this->_booleanUtils = $this->getMock(\Magento\Framework\Stdlib\BooleanUtils::class);
+        $this->_booleanUtils = $this->getMock(BooleanUtils::class);
         $this->_booleanUtils->expects(
             $this->any()
         )->method(
@@ -28,18 +34,15 @@ class StringUtilsTest extends \PHPUnit_Framework_TestCase
             $this->returnValueMap([['true', true], ['false', false]])
         );
         $this->_model = new StringUtils($this->_booleanUtils);
-        $translateRenderer = $this->getMockForAbstractClass(\Magento\Framework\Phrase\RendererInterface::class);
-        $translateRenderer->expects($this->any())->method('render')->will(
-            $this->returnCallback(
-                function ($input) {
-                    return end($input) . ' (translated)';
-                }
-            )
-        );
+        /** @var RendererInterface|\PHPUnit_Framework_MockObject_MockObject $translateRenderer */
+        $translateRenderer = $this->getMockForAbstractClass(RendererInterface::class);
+        $translateRenderer->expects(self::never())->method('render');
         \Magento\Framework\Phrase::setRenderer($translateRenderer);
     }
 
     /**
+     * Check StringUtils::evaluate() won't translate incoming $input['value'].
+     *
      * @param array $input
      * @param bool $expected
      *
@@ -51,6 +54,11 @@ class StringUtilsTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expected, (string)$actual);
     }
 
+    /**
+     * Provide test data and expected results for testEavaluate().
+     *
+     * @return array
+     */
     public function evaluateDataProvider()
     {
         return [
@@ -58,13 +66,15 @@ class StringUtilsTest extends \PHPUnit_Framework_TestCase
             'with value' => [['value' => 'some value'], 'some value'],
             'translation required' => [
                 ['value' => 'some value', 'translate' => 'true'],
-                'some value (translated)',
+                'some value',
             ],
             'translation not required' => [['value' => 'some value', 'translate' => 'false'], 'some value']
         ];
     }
 
     /**
+     * Check StringUtils::evaluate() trows exception in case $input['value'] not a string.
+     *
      * @param array $input
      *
      * @dataProvider evaluateExceptionDataProvider
@@ -76,6 +86,11 @@ class StringUtilsTest extends \PHPUnit_Framework_TestCase
         $this->_model->evaluate($input);
     }
 
+    /**
+     * Provide test data for testEvaluateException.
+     *
+     * @return array
+     */
     public function evaluateExceptionDataProvider()
     {
         return ['not a string' => [['value' => 123]]];
