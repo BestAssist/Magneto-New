@@ -37,7 +37,6 @@ class CategoryBasedProductRewriteGenerator
      * @param \Magento\Catalog\Model\Category $category
      * @param int|null $rootCategoryId
      * @return \Magento\UrlRewrite\Service\V1\Data\UrlRewrite[]
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function generate(Product $product, Category $category, $rootCategoryId = null)
     {
@@ -47,19 +46,11 @@ class CategoryBasedProductRewriteGenerator
 
         $storeId = $product->getStoreId();
 
-        $productCategories = $product->getCategoryCollection()
-            ->addAttributeToSelect('url_key')
-            ->addAttributeToSelect('url_path');
-
         $urls = $this->productScopeRewriteGenerator->isGlobalScope($storeId)
-            ? $this->productScopeRewriteGenerator->generateForGlobalScope(
-                $productCategories,
-                $product,
-                $rootCategoryId
-            )
+            ? $this->productScopeRewriteGenerator->generateForGlobalScope([$category], $product, $rootCategoryId)
             : $this->productScopeRewriteGenerator->generateForSpecificStoreView(
                 $storeId,
-                $productCategories,
+                [$category],
                 $product,
                 $rootCategoryId
             );
