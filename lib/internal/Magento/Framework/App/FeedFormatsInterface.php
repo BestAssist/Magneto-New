@@ -7,5 +7,5 @@ namespace Magento\Framework\App;
 
 interface FeedFormatsInterface
 {
-    const DEFAULT_FORMAT = 'atom';
+    const DEFAULT_FORMAT = 'rss';
 }
