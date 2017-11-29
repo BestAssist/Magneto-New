@@ -10,7 +10,7 @@ define([
 
     return _.extend({
         directiveTemplate: '{{config path="%s"}}',
-        
+
         processConfig: function (path) {
             return this.directiveTemplate.replace("%s", path);
         }
