@@ -7,7 +7,7 @@
 namespace Magento\Framework\GraphQl\Type\Definition;
 
 /**
- * Interface for GraphQl Type
+ * Marker interface for GraphQl Type
  */
 interface TypeInterface
 {
