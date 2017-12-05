@@ -6,7 +6,7 @@
 
 namespace Magento\GraphQl\Model\Type\Handler;
 
-use Magento\GraphQl\Model\Type\Helper\ServiceContract\TypeGenerator;
+use Magento\GraphQl\Model\Type\ServiceContract\TypeGenerator;
 use Magento\GraphQl\Model\Type\HandlerInterface;
 use Magento\Framework\GraphQl\Type\TypeFactory;
 
@@ -16,9 +16,9 @@ use Magento\Framework\GraphQl\Type\TypeFactory;
 class SearchResultPageInfo implements HandlerInterface
 {
     /**
-     * @var TypeGenerator
+     * @var Pool
      */
-    private $typeGenerator;
+    private $pool;
 
     /**
      * @var TypeFactory
@@ -26,12 +26,12 @@ class SearchResultPageInfo implements HandlerInterface
     private $typeFactory;
 
     /**
-     * @param TypeGenerator $typeGenerator
+     * @param Pool $pool
      * @param TypeFactory $typeFactory
      */
-    public function __construct(TypeGenerator $typeGenerator, TypeFactory $typeFactory)
+    public function __construct(Pool $pool, TypeFactory $typeFactory)
     {
-        $this->typeGenerator = $typeGenerator;
+        $this->pool = $pool;
         $this->typeFactory = $typeFactory;
     }
 
@@ -56,15 +56,12 @@ class SearchResultPageInfo implements HandlerInterface
      */
     private function getFields()
     {
-        $reflector = new \ReflectionClass($this);
-        $className = $reflector->getShortName();
+        $intType = $this->pool->getType('Int');
         $result = [
-            'page_size' => 'Int',
-            'current_page' => 'Int'
+            'page_size' => $intType,
+            'current_page' => $intType
         ];
-        $resolvedTypes = $this->typeGenerator->generate($className, $result);
-        $fields = $resolvedTypes->config['fields'];
 
-        return $fields;
+        return $result;
     }
 }
