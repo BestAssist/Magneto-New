@@ -97,7 +97,7 @@ class Product implements HandlerInterface
     private function getFields(string $typeName)
     {
         $result = [];
-        $attributes = $this->management->getAttributes('catalog_product', 4);
+        $attributes = $this->management->getAttributes(\Magento\Catalog\Model\Product::ENTITY, 4);
         foreach ($attributes as $attribute) {
             $result[$attribute->getAttributeCode()] = 'string';
         }
