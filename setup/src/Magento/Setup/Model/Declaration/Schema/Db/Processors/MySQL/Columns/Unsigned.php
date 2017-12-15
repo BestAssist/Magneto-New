@@ -7,6 +7,7 @@
 namespace Magento\Setup\Model\Declaration\Schema\Db\Processors\MySQL\Columns;
 
 use Magento\Setup\Model\Declaration\Schema\Db\Processors\DbSchemaProcessorInterface;
+use Magento\Setup\Model\Declaration\Schema\Dto\Columns\ColumnUnsignedAwareInterface;
 use Magento\Setup\Model\Declaration\Schema\Dto\ElementInterface;
 
 /**
@@ -17,17 +18,26 @@ use Magento\Setup\Model\Declaration\Schema\Dto\ElementInterface;
 class Unsigned implements DbSchemaProcessorInterface
 {
     /**
-     * MyMySQL flag, that says that we need to use unsigned numbers.
+     * MySQL flag, that says that we need to use unsigned numbers.
      * Can be applicable only for number types
      */
     const UNSIGNED_FLAG = 'unsigned';
 
     /**
+     * @param ColumnUnsignedAwareInterface $element
      * @inheritdoc
      */
     public function toDefinition(ElementInterface $element)
     {
-        return '';
+        return $element->isUnsigned() ? 'UNSIGNED' : '';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function canBeApplied(ElementInterface $element)
+    {
+        return false;
     }
 
     /**

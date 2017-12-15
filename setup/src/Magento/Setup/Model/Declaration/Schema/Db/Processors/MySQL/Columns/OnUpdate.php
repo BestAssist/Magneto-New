@@ -17,11 +17,21 @@ use Magento\Setup\Model\Declaration\Schema\Dto\ElementInterface;
 class OnUpdate implements DbSchemaProcessorInterface
 {
     /**
+     * @param \Magento\Setup\Model\Declaration\Schema\Dto\Columns\Timestamp $element
      * @inheritdoc
      */
     public function toDefinition(ElementInterface $element)
     {
-        return '';
+        return $element->getOnUpdate() ?
+            'ON UPDATE CURRENT_TIMESTAMP' : '';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function canBeApplied(ElementInterface $element)
+    {
+        return false;
     }
 
     /**
