@@ -64,7 +64,7 @@ class DropElement implements OperationInterface
          */
         $element = $elementHistory->getNew();
 
-        $this->dbSchemaWriter->dropElement(
+        return $this->dbSchemaWriter->dropElement(
             $element->getTable()->getResource(),
             $element->getName(),
             $element->getTable()->getName(),
