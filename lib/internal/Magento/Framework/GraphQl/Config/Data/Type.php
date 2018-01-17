@@ -17,12 +17,12 @@ class Type implements StructureInterface
     private $name;
 
     /**
-     * @var array
+     * @var Field[]
      */
     private $fields;
 
     /**
-     * @var array
+     * @var string[]
      */
     private $interfaces;
 
@@ -33,8 +33,8 @@ class Type implements StructureInterface
 
     /**
      * @param string $name
-     * @param array $fields
-     * @param array $interfaces
+     * @param Field[] $fields
+     * @param string[] $interfaces
      * @param string $description
      */
     public function __construct(
@@ -72,7 +72,7 @@ class Type implements StructureInterface
     /**
      * Get interfaces the type implements, if any. Return an empty array if none are configured.
      *
-     * @return array
+     * @return string[]
      */
     public function getInterfaces() : array
     {
