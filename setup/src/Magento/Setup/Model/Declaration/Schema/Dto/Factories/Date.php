@@ -44,9 +44,6 @@ class Date implements FactoryInterface
      */
     public function create(array $data)
     {
-        unset($data['nullable']);
-        unset($data['default']);
-
         return $this->objectManager->create($this->className, $data);
     }
 }
