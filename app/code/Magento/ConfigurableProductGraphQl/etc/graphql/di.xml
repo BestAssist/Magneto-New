@@ -16,7 +16,7 @@
     <type name="Magento\CatalogGraphQl\Model\TypeResolverComposite">
         <arguments>
             <argument name="productTypeNameResolvers" xsi:type="array">
-                <item name="configurableProducttypeResolver" xsi:type="object">Magento\ConfigurableProductGraphQl\Model\ConcreteTypeResolver</item>
+                <item name="configurable_product_type_resolver" xsi:type="object">Magento\ConfigurableProductGraphQl\Model\ConcreteTypeResolver</item>
             </argument>
         </arguments>
     </type>

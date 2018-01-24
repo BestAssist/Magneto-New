@@ -67,9 +67,11 @@ class ConfigurableProductPostProcessor implements \Magento\Framework\GraphQl\Que
         foreach ($resultData as $key => $product) {
             if ($product['type_id'] === Configurable::TYPE_CODE) {
                 $formattedChildIds = [];
-                foreach ($product['configurable_product_links'] as $childId) {
-                    $childrenIds[] = (int)$childId;
-                    $formattedChildIds[$childId] = null;
+                if (isset($product['configurable_product_links'])) {
+                    foreach ($product['configurable_product_links'] as $childId) {
+                        $childrenIds[] = (int)$childId;
+                        $formattedChildIds[$childId] = null;
+                    }
                 }
                 $resultData[$key]['configurable_product_links'] = $formattedChildIds;
             }
