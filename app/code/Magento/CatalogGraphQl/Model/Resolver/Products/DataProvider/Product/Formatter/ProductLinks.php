@@ -16,6 +16,11 @@ use Magento\CatalogGraphQl\Model\Resolver\Products\DataProvider\Product\Formatte
 class ProductLinks implements FormatterInterface
 {
     /**
+     * @var string[]
+     */
+    private $linkTypes = ['related', 'upsell', 'crosssell'];
+
+    /**
      * Format product links data to conform to GraphQL schema
      *
      * {@inheritdoc}
@@ -25,8 +30,10 @@ class ProductLinks implements FormatterInterface
         $productLinks = $product->getProductLinks();
         if ($productLinks) {
             /** @var Link $productLink */
-            foreach ($productLinks as $productLink) {
-                $productData['product_links'][] = $productLink->getData();
+            foreach ($productLinks as $productLinkKey => $productLink) {
+                if (in_array($productLink->getLinkType(), $this->linkTypes)) {
+                    $productData['product_links'][$productLinkKey] = $productLink->getData();
+                }
             }
         } else {
             $productData['product_links'] = null;
