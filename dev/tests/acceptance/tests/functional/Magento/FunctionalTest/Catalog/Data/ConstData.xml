@@ -12,7 +12,5 @@
     <entity name="CONST" type="CONST">
         <data key="one">1</data>
         <data key="two">2</data>
-        <data key="apiSimpleProduct">Api Simple Product</data>
-        <data key="nonexistentProductName">NonexistentProductName</data>
     </entity>
 </entities>
