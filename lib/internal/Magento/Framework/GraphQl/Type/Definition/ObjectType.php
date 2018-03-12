@@ -9,7 +9,7 @@ namespace Magento\Framework\GraphQl\Type\Definition;
 /**
  * Wrapper for GraphQl ObjectType
  */
-class ObjectType extends \GraphQL\Type\Definition\ObjectType implements TypeInterface
+class ObjectType extends \GraphQL\Type\Definition\ObjectType implements OutputType
 {
 
 }
