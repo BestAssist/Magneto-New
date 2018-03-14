@@ -10,7 +10,7 @@ namespace Magento\Framework\GraphQl\Type\Definition;
 /**
  * Wrapper for GraphQl NonNull
  */
-class NonNull extends \GraphQL\Type\Definition\NonNull implements InputType, OutputType
+class NonNull extends \GraphQL\Type\Definition\NonNull implements WrappedTypeInterface, InputType, OutputType
 {
 
 }
