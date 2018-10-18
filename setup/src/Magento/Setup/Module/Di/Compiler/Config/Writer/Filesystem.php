@@ -10,6 +10,10 @@ namespace Magento\Setup\Module\Di\Compiler\Config\Writer;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Setup\Module\Di\Compiler\Config\WriterInterface;
 
+/**
+ * @deprecated Moved to Framework to allow broader reuse
+ * @see \Magento\Framework\App\ObjectManager\ConfigWriter\Filesystem
+ */
 class Filesystem implements WriterInterface
 {
     /**
