@@ -12,7 +12,7 @@
         <annotations>
             <stories value="Set customer default billing address"/>
             <title value="Admin should be able to set customer default billing address"/>
-            <description value="Admin should be able to set customer default billing address"/>
+            <description value="Admin should be able to set customer default billing address from customer addresses grid row actions"/>
             <severity value="CRITICAL"/>
             <testCaseId value="MAGETWO-94952"/>
             <group value="customer"/>
@@ -43,15 +43,15 @@
         <seeNumberOfElements userInput="1" selector="{{AdminCustomerAddressesGridSection.rowsInGrid}}" stepKey="seeOnlyOneCustomerAddressesInGrid"/>
         <!--Step4. Click *Select* link in *Actions* column for target additional address-->
         <click selector="{{AdminCustomerAddressesGridSection.firstRowSelectLink}}" stepKey="clickSelectElementFromRow" />
-        <!--Step4. Click *Set as default shipping*-->
+        <!--Step4. Click *Set as default billing*-->
         <click selector="{{AdminCustomerAddressesGridSection.firstRowSetAsDefaultBillingLink}}" stepKey="clickOnSetAddressAsDefaultBilling"/>
         <!--Step5. Press *Ok* button on the pop-up-->
         <click selector="{{AdminConfirmationModalSection.ok}}" stepKey="confirmSetAddressAsDefaultBilling"/>
         <seeElement selector="{{AdminCustomerAddressesDefaultBillingSection.addressDetails}}" stepKey="seeDefaultBillingAddressSection"/>
-        <see userInput="{{US_Address_NY_Not_Default_Address.street[0]}}" selector="{{AdminCustomerAddressesDefaultBillingSection.addressDetails}}" stepKey="assertDefaultBillingIsSet"/>
+        <see userInput="{{US_Address_NY_Not_Default_Address.street[0]}}" selector="{{AdminCustomerAddressesDefaultBillingSection.addressDetails}}" stepKey="assertDefaultBillingAddressIsSet"/>
         <click selector="{{AdminCustomerAddressesDefaultBillingSection.editButton}}" stepKey="clickEditDefaultBillingAddress"/>
-        <waitForPageLoad stepKey="waitForCustomerAddressModalLoad"/>
-        <assertElementContainsAttribute selector="{{AdminCustomerAddressesSection.defaultBillingAddress}}" attribute="value" expectedValue="1" stepKey="assertDefaultBillingSwitcherIsEnabledOnCustomerAddressModal"/>
+        <waitForPageLoad stepKey="waitForCustomerAddressAddUpdateFormLoad"/>
+        <assertElementContainsAttribute selector="{{AdminCustomerAddressesSection.defaultBillingAddressCheckBox}}" attribute="value" expectedValue="1" stepKey="assertDefaultBillingCheckboxIsCheckedOnCustomerAddressAddUpdateForm"/>
     </test>
 </tests>
 
