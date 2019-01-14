@@ -14,7 +14,7 @@ use Magento\Payment\Gateway\Response\HandlerInterface;
 use Magento\Sales\Model\Order\Payment;
 
 /**
- * Processes payment information from a response
+ * Processes payment information from a void transaction response
  */
 class VoidResponseHandler implements HandlerInterface
 {
@@ -46,10 +46,12 @@ class VoidResponseHandler implements HandlerInterface
     {
         $paymentDO = $this->subjectReader->readPayment($handlingSubject);
         $payment = $paymentDO->getPayment();
+        $transactionId = $response['transactionResponse']['transId'];
 
         if ($payment instanceof Payment) {
             $payment->setIsTransactionClosed(true);
             $payment->setShouldCloseParentTransaction(true);
+            $payment->setTransactionAdditionalInfo(PaymentResponseHandler::REAL_TRANSACTION_ID, $transactionId);
         }
     }
 }

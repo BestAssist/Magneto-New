@@ -46,10 +46,7 @@ class PaymentResponseHandler implements HandlerInterface
      */
     public function handle(array $handlingSubject, array $response)
     {
-        $storeId = $this->subjectReader->readStoreId($handlingSubject);
-        $action = $this->config->getPaymentAction($storeId);
         $paymentDO = $this->subjectReader->readPayment($handlingSubject);
-        $paymentDO->getPayment()->setAdditionalInformation('payment_type', $action);
         $payment = $paymentDO->getPayment();
         $transactionResponse = $response['transactionResponse'];
 
@@ -71,17 +68,6 @@ class PaymentResponseHandler implements HandlerInterface
                 $payment->setIsTransactionPending(true)
                     ->setIsFraudDetected(true);
             }
-
-            // TODO set any available cc info like last 4
         }
-
-        $additionalInformationKeys = $this->config->getAdditionalInfoKeys($storeId);
-        $rawDetails = [];
-        foreach ($additionalInformationKeys as $paymentInfoKey) {
-            if (isset($transactionResponse[$paymentInfoKey])) {
-                $rawDetails[$paymentInfoKey] = $transactionResponse[$paymentInfoKey];
-            }
-        }
-        $payment->setTransactionAdditionalInfo(Payment\Transaction::RAW_DETAILS, $rawDetails);
     }
 }
