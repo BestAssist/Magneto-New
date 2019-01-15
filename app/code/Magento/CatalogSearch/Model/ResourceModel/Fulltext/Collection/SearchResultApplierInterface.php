@@ -12,6 +12,8 @@ namespace Magento\CatalogSearch\Model\ResourceModel\Fulltext\Collection;
 interface SearchResultApplierInterface
 {
     /**
+     * Apply search results to collection.
+     *
      * @return void
      */
     public function apply();

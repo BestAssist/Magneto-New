@@ -38,14 +38,15 @@ class ItemCollectionProvider implements ItemCollectionProviderInterface
     }
 
     /**
-     * @param \Magento\Catalog\Model\Category $category
-     * @return \Magento\Catalog\Model\ResourceModel\Product\Collection
+     * @inheritdoc
      */
     public function getCollection(\Magento\Catalog\Model\Category $category)
     {
         if (!isset($this->factories[$this->engineResolver->getCurrentSearchEngine()])) {
             throw new \DomainException('Undefined factory ' . $this->engineResolver->getCurrentSearchEngine());
         }
-        return $this->factories[$this->engineResolver->getCurrentSearchEngine()]->create();
+        $collection = $this->factories[$this->engineResolver->getCurrentSearchEngine()]->create();
+
+        return $collection;
     }
 }
