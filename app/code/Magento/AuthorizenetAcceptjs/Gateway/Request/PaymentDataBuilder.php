@@ -57,6 +57,10 @@ class PaymentDataBuilder implements BuilderInterface
                 ];
             }
 
+            // Set the information on the payment as well because it won't be available in the handler post-request
+            $payment->setAdditionalInformation('opaqueDataDescriptor', 'abc123');
+            $payment->setAdditionalInformation('opaqueDataValue', '321cba');
+
             $data['transactionRequest']['payment'] = [
                 'creditCard' => [
                     'cardNumber' => '4111111111111111',
