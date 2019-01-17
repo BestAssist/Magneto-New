@@ -73,10 +73,10 @@ class TypeFactory implements ConfigElementFactoryInterface
     }
 
     /**
-     * Create type object based off array of configured GraphQL Output/InputType data.
+     * Create type object based off array of configured GraphQL Type data.
      *
      * Type data must contain name and the type's fields. Optional data includes 'implements' (i.e. the interfaces
-     * implemented by the types), and description. An InputType cannot implement an interface.
+     * implemented by the types), and description.
      *
      * @param array $typeData
      * @param array $fields
@@ -92,7 +92,6 @@ class TypeFactory implements ConfigElementFactoryInterface
                 'name' => $typeData['name'],
                 'fields' => $fields,
                 'interfaces' => isset($typeData['implements']) ? $typeData['implements'] : [],
-                'type' => isset($typeData['type']) ? $typeData['type'] : '',
                 'description' => isset($typeData['description']) ? $typeData['description'] : ''
             ]
         );
