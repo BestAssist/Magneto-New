@@ -4,6 +4,8 @@
  * See COPYING.txt for license details.
  */
 
+declare(strict_types=1);
+
 namespace Magento\AuthorizenetAcceptjs\Test\Unit\Gateway\Request;
 
 use Magento\AuthorizenetAcceptjs\Gateway\Request\StoreConfigBuilder;
@@ -52,8 +54,7 @@ class StoreConfigBuilderTest extends \PHPUnit\Framework\TestCase
 
     public function testBuild()
     {
-        $this->orderMock->expects($this->once())
-            ->method('getStoreID')
+        $this->orderMock->method('getStoreID')
             ->willReturn(123);
 
         $expected = [
