@@ -14,8 +14,9 @@ use Magento\Payment\Gateway\Data\PaymentDataObjectInterface;
 use Magento\Payment\Model\InfoInterface;
 use Magento\Payment\Gateway\Data\OrderAdapterInterface;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
-class StoreConfigBuilderTest extends \PHPUnit\Framework\TestCase
+class StoreConfigBuilderTest extends TestCase
 {
     /**
      * @var StoreConfigBuilder

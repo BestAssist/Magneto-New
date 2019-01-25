@@ -10,8 +10,6 @@ namespace Magento\AuthorizenetAcceptjs\Gateway\Request;
 
 use Magento\AuthorizenetAcceptjs\Gateway\SubjectReader;
 use Magento\Payment\Gateway\Request\BuilderInterface;
-use Magento\Payment\Helper\Formatter;
-use Magento\Sales\Model\Order;
 use Magento\Sales\Model\Order\Payment;
 
 /**
@@ -19,8 +17,6 @@ use Magento\Sales\Model\Order\Payment;
  */
 class RefundDataBuilder implements BuilderInterface
 {
-    use Formatter;
-
     /**
      * @var SubjectReader
      */
@@ -41,29 +37,20 @@ class RefundDataBuilder implements BuilderInterface
     {
         $paymentDO = $this->subjectReader->readPayment($buildSubject);
         $payment = $paymentDO->getPayment();
-        $order = $paymentDO->getOrder();
         $data = [];
 
         if ($payment instanceof Payment) {
-            $data = [
-                'transactionRequest' => [
-                    'amount' => $this->formatPrice($this->subjectReader->readAmount($buildSubject)),
-                ]
-            ];
-
-            if ($order instanceof Order) {
-                $data['transactionRequest']['shipping'] = [
-                    'amount' => $order->getBaseShippingAmount()
-                ];
-            }
-
             $dataDescriptor = $payment->decrypt($payment->getAdditionalInformation('opaqueDataDescriptor'));
             $dataValue = $payment->decrypt($payment->getAdditionalInformation('opaqueDataValue'));
 
-            $data['transactionRequest']['payment'] = [
-                'opaqueData' => [
-                    'dataDescriptor' => $dataDescriptor,
-                    'dataValue' => $dataValue
+            $data = [
+                'transactionRequest' => [
+                    'payment' => [
+                        'opaqueData' => [
+                            'dataDescriptor' => $dataDescriptor,
+                            'dataValue' => $dataValue
+                        ]
+                    ]
                 ]
             ];
         }
