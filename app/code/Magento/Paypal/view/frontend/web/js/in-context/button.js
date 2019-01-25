@@ -4,38 +4,52 @@
  */
 define([
     'uiComponent',
-    'jquery'
-], function (Component, $) {
+    'jquery',
+    'Magento_Paypal/js/in-context/express-checkout-wrapper',
+    'Magento_Customer/js/customer-data',
+    'mage/cookies'
+], function (Component, $, Wrapper, customerData) {
     'use strict';
 
-    return Component.extend({
-        /**
-         * @returns {Object}
-         */
-        initialize: function () {
-            this._super();
-
-            return this.initEvents();
+    return Component.extend(Wrapper).extend({
+        defaults: {
+            declinePayment: false
         },
 
-        /**
-         * @returns {Object}
-         */
-        initEvents: function () {
-            $('a[data-action="' + this.linkDataAction + '"]').off('click.' + this.id)
-                .on('click.' + this.id, this.click.bind(this));
+        /** @inheritdoc */
+        initialize: function (config, element) {
+            var cart = customerData.get('cart'),
+                customer = customerData.get('customer');
+
+            this._super();
+            this.renderPayPalButtons(element);
+            this.declinePayment = !customer().firstname && !cart().isGuestCheckoutAllowed;
 
             return this;
         },
 
-        /**
-         * @param {Object} event
-         * @returns void
-         */
-        click: function (event) {
-            event.preventDefault();
+        /** @inheritdoc */
+        beforePayment: function (resolve, reject) {
+            var promise = $.Deferred();
 
-            $('#' + this.paypalButton).click();
+            if (this.declinePayment) {
+                this.addError(this.signInMessage, 'warning');
+
+                reject();
+            } else {
+                promise.resolve();
+            }
+
+            return promise;
+        },
+
+        /** @inheritdoc */
+        prepareClientConfig: function () {
+            this._super();
+            this.clientConfig.formKey = $.mage.cookies.get('form_key');
+            this.clientConfig.commit = false;
+
+            return this.clientConfig;
         }
     });
 });
