@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace Magento\AuthorizenetAcceptjs\Gateway\Request;
 
 use Magento\AuthorizenetAcceptjs\Gateway\SubjectReader;
-use Magento\AuthorizenetAcceptjs\Model\PassthroughDataObject;
 use Magento\Payment\Gateway\Request\BuilderInterface;
 use Magento\Sales\Model\Order\Payment;
 
@@ -24,18 +23,11 @@ class PaymentDataBuilder implements BuilderInterface
     private $subjectReader;
 
     /**
-     * @var PassthroughDataObject
-     */
-    private $passthroughData;
-
-    /**
      * @param SubjectReader $subjectReader
-     * @param PassthroughDataObject $passthroughData
      */
-    public function __construct(SubjectReader $subjectReader, PassthroughDataObject $passthroughData)
+    public function __construct(SubjectReader $subjectReader)
     {
         $this->subjectReader = $subjectReader;
-        $this->passthroughData = $passthroughData;
     }
 
     /**
@@ -50,12 +42,6 @@ class PaymentDataBuilder implements BuilderInterface
         if ($payment instanceof Payment) {
             $dataDescriptor = $payment->getAdditionalInformation('opaqueDataDescriptor');
             $dataValue = $payment->getAdditionalInformation('opaqueDataValue');
-
-            $encDescriptor = $payment->encrypt($dataDescriptor ?? '');
-            $encValue = $payment->encrypt($dataValue ?? '');
-
-            $this->passthroughData->setData('opaqueDataDescriptor', $encDescriptor);
-            $this->passthroughData->setData('opaqueDataValue', $encValue);
 
             $data['transactionRequest']['payment'] = [
                 'opaqueData' => [

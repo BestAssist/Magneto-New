@@ -42,15 +42,7 @@ class PaymentResponseHandler implements HandlerInterface
         $transactionResponse = $response['transactionResponse'];
 
         if ($payment instanceof Payment) {
-            if (!$payment->getParentTransactionId()
-                || $transactionResponse['transId'] != $payment->getParentTransactionId()
-            ) {
-                $payment->setTransactionId($transactionResponse['transId']);
-            }
-            $payment->setTransactionAdditionalInfo(
-                'real_transaction_id',
-                $transactionResponse['transId']
-            );
+            $payment->setCcLast4($payment->getAdditionalInformation('ccLast4'));
             $payment->setCcAvsStatus($transactionResponse['avsResultCode']);
             $payment->setIsTransactionClosed(false);
 
@@ -58,21 +50,6 @@ class PaymentResponseHandler implements HandlerInterface
                 $payment->setIsTransactionPending(true)
                     ->setIsFraudDetected(true);
             }
-
-            $fields = [];
-            $userFields = $transactionResponse['userFields'] ?? [];
-            foreach ($userFields as $userField) {
-                $fields[$userField['name']] = $userField['value'];
-            }
-
-            $additionalData = [];
-            if (isset($fields['opaqueDataDescriptor'])) {
-                $additionalData['opaqueDataDescriptor'] = $fields['opaqueDataDescriptor'];
-            }
-            if (isset($fields['opaqueDataValue'])) {
-                $additionalData['opaqueDataValue'] = $fields['opaqueDataValue'];
-            }
-            $payment->addData($additionalData);
         }
     }
 }
