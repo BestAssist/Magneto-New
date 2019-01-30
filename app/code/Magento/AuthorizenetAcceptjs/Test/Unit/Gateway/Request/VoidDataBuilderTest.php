@@ -12,6 +12,7 @@ use Magento\AuthorizenetAcceptjs\Gateway\Request\VoidDataBuilder;
 use Magento\AuthorizenetAcceptjs\Gateway\SubjectReader;
 use Magento\Payment\Gateway\Data\PaymentDataObjectInterface;
 use Magento\Sales\Model\Order\Payment;
+use Magento\Sales\Model\Order\Payment\Transaction;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -46,11 +47,10 @@ class VoidDataBuilderTest extends TestCase
 
     public function testBuild()
     {
-        $transactionMock = $this->createMock(Payment\Transaction::class);
+        $transactionMock = $this->createMock(Transaction::class);
         $this->paymentMock->method('getAuthorizationTransaction')
             ->willReturn($transactionMock);
-        $transactionMock->method('getAdditionalInformation')
-            ->with('real_transaction_id')
+        $transactionMock->method('getParentTxnId')
             ->willReturn('myref');
 
         $buildSubject = [
