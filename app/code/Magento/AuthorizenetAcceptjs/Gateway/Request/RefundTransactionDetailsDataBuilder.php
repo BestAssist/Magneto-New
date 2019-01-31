@@ -40,7 +40,13 @@ class RefundTransactionDetailsDataBuilder implements BuilderInterface
         $data = [];
 
         if ($payment instanceof Payment) {
-            $transactionId = $payment->getAuthorizationTransaction()->getParentTxnId();
+            $authorizationTransaction = $payment->getAuthorizationTransaction();
+            $transactionId = $authorizationTransaction->getParentTxnId();
+
+            if (empty($transactionId)) {
+                $transactionId = $authorizationTransaction->getTxnId();
+            }
+
             $data = [
                 'transId' => $transactionId
             ];
