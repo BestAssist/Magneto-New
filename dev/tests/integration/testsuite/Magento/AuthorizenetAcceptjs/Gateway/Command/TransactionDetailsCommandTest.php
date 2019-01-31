@@ -14,7 +14,7 @@ use Magento\Payment\Gateway\Command\CommandPoolInterface;
 class TransactionDetailsCommandTest extends AbstractTest
 {
     /**
-     * @magentoDataFixture Magento/AuthorizenetAcceptjs/Fixture/order.php
+     * @magentoDataFixture Magento/AuthorizenetAcceptjs/Fixture/order_captured.php
      */
     public function testTransactionDetails()
     {
