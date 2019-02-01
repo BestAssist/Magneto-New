@@ -45,7 +45,7 @@ class RefundTransactionStrategyCommand implements CommandInterface
     /**
      * @inheritdoc
      */
-    public function execute(array $commandSubject)
+    public function execute(array $commandSubject): void
     {
         $command = $this->getCommand($commandSubject);
 
@@ -60,7 +60,7 @@ class RefundTransactionStrategyCommand implements CommandInterface
      * @return string
      * @throws CommandException
      */
-    private function getCommand(array $commandSubject)
+    private function getCommand(array $commandSubject): string
     {
         $details = $this->commandPool->get('get_transaction_details')
             ->execute($commandSubject)
