@@ -57,7 +57,7 @@ class RefundTransactionStrategyCommandTest extends TestCase
 
     public function testCommandWillVoidWhenTransactionIsPendingSettlement()
     {
-        // Assert void command is executed
+        // Assert command is executed
         $this->commandMock->expects($this->once())
             ->method('execute');
 
@@ -88,7 +88,7 @@ class RefundTransactionStrategyCommandTest extends TestCase
 
     public function testCommandWillRefundWhenTransactionIsSettled()
     {
-        // Assert void command is executed
+        // Assert command is executed
         $this->commandMock->expects($this->once())
             ->method('execute');
 
@@ -123,7 +123,7 @@ class RefundTransactionStrategyCommandTest extends TestCase
      */
     public function testCommandWillThrowExceptionWhenTransactionIsInInvalidState()
     {
-        // Assert void command is executed
+        // Assert command is never executed
         $this->commandMock->expects($this->never())
             ->method('execute');
 
