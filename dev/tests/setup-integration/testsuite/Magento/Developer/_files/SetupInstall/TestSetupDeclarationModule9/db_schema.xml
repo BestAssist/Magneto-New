@@ -39,14 +39,14 @@
                     disabled="true"/>
         <index referenceId="MODULE8_INSTALL_SECOND_TABLE_INDEX_3_TEMP" disabled="true"/>
     </table>
-    <table name="module8_test_temp_table" disabled="true"/>
+    <table name="module8_test_temp_table" disabled="true" resource="default"/>
     <table name="module9_test_update_replica_table" resource="default" engine="innodb"
            comment="Module9 Test Update Replica Table">
         <column xsi:type="int" name="module8_entity_id" padding="10" unsigned="true" nullable="false" identity="true"
                 comment="Module8 Entity Id"/>
         <column xsi:type="int" name="module8_contact_id" padding="11" unsigned="false" nullable="true"
                 identity="false" comment="Module8 Contact Id"/>
-        <column xsi:type="varchar" name="module8_address" nullable="true" length="15" comment="Module8 Address"/>
+        <column xsi:type="varchar" name="module8_address" nullable="false" length="15" comment="Module8 Address"/>
         <column xsi:type="smallint" name="module8_counter_with_multiline_comment" padding="5" unsigned="true"
                 nullable="true" identity="false" default="0" comment="Module8 Counter With Multiline Comment"/>
         <column xsi:type="varchar" name="module8_second_address" nullable="true" length="15"

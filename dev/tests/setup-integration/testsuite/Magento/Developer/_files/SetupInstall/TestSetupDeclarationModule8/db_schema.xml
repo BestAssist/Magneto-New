@@ -4,9 +4,12 @@
     <table name="module8_test_main_table" resource="default" engine="innodb" comment="Main Test Table for Module8">
         <column xsi:type="int" name="module8_email_contact_id" padding="10" unsigned="true" nullable="false"
                 identity="true" comment="Email Contact ID"/>
+        <column xsi:type="int" name="module8_contact_group_id" padding="10" unsigned="true" nullable="false"
+                identity="false" comment="Contact Group ID"/>
         <column xsi:type="smallint" name="module8_is_guest" padding="5" unsigned="true" nullable="true"
                 identity="false" comment="Is Guest"/>
         <column xsi:type="varchar" name="module8_contact_id" nullable="true" length="15" comment="Contact ID"/>
+        <column xsi:type="varchar" name="module8_content" nullable="false" length="15" comment="Content"/>
         <column xsi:type="int" name="module8_update_column" padding="11" unsigned="false" nullable="false"
                 identity="false" comment="Module_8 Update Column"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
@@ -15,6 +18,9 @@
         <constraint xsi:type="unique" referenceId="MODULE8_INSTALL_UNIQUE_INDEX_2">
             <column name="module8_email_contact_id"/>
             <column name="module8_is_guest"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MODULE8_INSTALL_UNIQUE_INDEX_TEMP" disabled="true">
+            <column name="module8_contact_group_id"/>
         </constraint>
         <index referenceId="MODULE8_INSTALL_INDEX_1" indexType="btree">
             <column name="module8_email_contact_id"/>
@@ -25,17 +31,22 @@
         <index referenceId="MODULE8_INSTALL_INDEX_4" indexType="btree">
             <column name="module8_contact_id"/>
         </index>
+        <index referenceId="MODULE8_INSTALL_INDEX_TEMP" indexType="btree" disabled="true">
+            <column name="module8_content"/>
+        </index>
     </table>
     <table name="module8_test_second_table" resource="default" engine="innodb" comment="Second Test Table for Module8">
         <column xsi:type="int" name="module8_entity_id" padding="10" unsigned="true" nullable="false" identity="true"
                 comment="Entity ID"/>
         <column xsi:type="int" name="module8_contact_id" padding="11" unsigned="false" nullable="true"
                 identity="false" comment="Contact ID"/>
-        <column xsi:type="varchar" name="module8_address" nullable="true" length="15" comment="Address"/>
+        <column xsi:type="varchar" name="module8_address" nullable="false" length="15" comment="Address"/>
         <column xsi:type="smallint" name="module8_counter_with_multiline_comment" padding="5" unsigned="true"
                 nullable="true" identity="false" default="0"
                 comment="Empty&#10;                Counter&#10;                Multiline&#10;                Comment"/>
         <column xsi:type="varchar" name="module8_second_address" nullable="true" length="15" comment="Second Address"/>
+        <column xsi:type="varchar" name="module8_temp_column" nullable="true" length="15"
+                comment="Temp column for remove" disabled="true"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="module8_entity_id"/>
         </constraint>
@@ -46,6 +57,9 @@
         <constraint xsi:type="foreign" referenceId="MODULE8_INSTALL_FK_ADDRESS_TEST_MAIN_TABLE_CONTACT_ID"
                     table="module8_test_second_table" column="module8_address" referenceTable="module8_test_main_table"
                     referenceColumn="module8_contact_id" onDelete="NO ACTION"/>
+        <constraint xsi:type="foreign" referenceId="MODULE8_INSTALL_FK_ADDRESS_TEST_MAIN_TABLE_MODULE8_CONTENT_TEMP"
+                    table="module8_test_second_table" column="module8_address" referenceTable="module8_test_main_table"
+                    referenceColumn="module8_content" onDelete="NO ACTION" disabled="true"/>
         <index referenceId="MODULE8_INSTALL_SECOND_TABLE_INDEX_1" indexType="btree">
             <column name="module8_entity_id"/>
         </index>
