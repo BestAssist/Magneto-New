@@ -55,10 +55,6 @@ class CloseTransactionHandlerTest extends TestCase
         $this->paymentMock->expects($this->once())
             ->method('setIsTransactionClosed')
             ->with(true);
-        // Assert the parent transaction i closed
-        $this->paymentMock->expects($this->once())
-            ->method('setShouldCloseParentTransaction')
-            ->with(true);
 
         $this->handler->handle($subject, $response);
         // Assertions are via mock expects above
