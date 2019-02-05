@@ -56,7 +56,7 @@ class AuthorizeCommandTest extends AbstractTest
         ];
         $this->assertSame('1111', $payment->getCcLast4());
         $this->assertSame('Y', $payment->getCcAvsStatus());
-        $this->assertFalse($payment->getIsTransactionClosed());
+        $this->assertFalse($payment->getData('is_transaction_closed'));
 
         $transactionDetails = $payment->getTransactionAdditionalInfo();
         foreach ($rawDetails as $key => $value) {
