@@ -9,10 +9,9 @@ namespace Magento\GraphQl\Quote;
 
 use Magento\TestFramework\Helper\Bootstrap;
 use Magento\TestFramework\TestCase\GraphQlAbstract;
-use Magento\Quote\Model\Quote;
+use Magento\Quote\Model\QuoteFactory;
 use Magento\Quote\Model\QuoteIdToMaskedQuoteIdInterface;
 use Magento\Quote\Model\ResourceModel\Quote as QuoteResource;
-use Magento\Config\Model\ResourceModel\Config;
 
 class AddSimpleProductToCartTest extends GraphQlAbstract
 {
@@ -22,19 +21,14 @@ class AddSimpleProductToCartTest extends GraphQlAbstract
     private $quoteResource;
 
     /**
-     * @var Quote
+     * @var QuoteFactory
      */
-    private $quote;
+    private $quoteFactory;
 
     /**
      * @var QuoteIdToMaskedQuoteIdInterface
      */
     private $quoteIdToMaskedId;
-
-    /**
-     * @var Config
-     */
-    private $config;
 
     /**
      * @inheritdoc
@@ -43,9 +37,8 @@ class AddSimpleProductToCartTest extends GraphQlAbstract
     {
         $objectManager = Bootstrap::getObjectManager();
         $this->quoteResource = $objectManager->get(QuoteResource::class);
-        $this->quote = $objectManager->create(Quote::class);
+        $this->quoteFactory = $objectManager->get(QuoteFactory::class);
         $this->quoteIdToMaskedId = $objectManager->get(QuoteIdToMaskedQuoteIdInterface::class);
-        $this->config = $objectManager->get(Config::class);
     }
 
     /**
@@ -57,45 +50,13 @@ class AddSimpleProductToCartTest extends GraphQlAbstract
         $sku = 'simple';
         $qty = 2;
         $maskedQuoteId = $this->getMaskedQuoteId();
-        $query = $this->getQueryAddSimpleProduct($maskedQuoteId, $sku, $qty);
+
+        $query = $this->geAddSimpleProducttQuery($maskedQuoteId, $sku, $qty);
         $response = $this->graphQlQuery($query);
         self::assertArrayHasKey('cart', $response['addSimpleProductsToCart']);
+
         $cartQty = $response['addSimpleProductsToCart']['cart']['items'][0]['qty'];
-
-        $this->assertEquals($qty, $cartQty);
-    }
-
-    /**
-     * @magentoApiDataFixture Magento/Catalog/_files/products.php
-     * @magentoApiDataFixture Magento/Checkout/_files/active_quote.php
-     * @expectedException \Exception
-     * @expectedExceptionMessage The requested qty is not available
-     */
-    public function testAddProductIfQuantityIsNotAvailable()
-    {
-        $sku = 'simple';
-        $qty = 200;
-
-        $maskedQuoteId = $this->getMaskedQuoteId();
-        $query = $this->getQueryAddSimpleProduct($maskedQuoteId, $sku, $qty);
-        $this->graphQlQuery($query);
-    }
-
-    /**
-     * @magentoApiDataFixture Magento/Catalog/_files/products.php
-     * @magentoApiDataFixture Magento/Checkout/_files/active_quote.php
-     * @expectedExceptionMessage The most you may purchase is 5.
-     */
-    public function testAddMoreProductsThatAllowed()
-    {
-        $sku = 'custom-design-simple-product';
-        $qty = 7;
-        $maxQty = 5;
-
-        $this->config->saveConfig('cataloginventory/item_options/max_sale_qty', $maxQty, 'default', 0);
-        $maskedQuoteId = $this->getMaskedQuoteId();
-        $query = $this->getQueryAddSimpleProduct($maskedQuoteId, $sku, $qty);
-        $this->graphQlQuery($query);
+        self::assertEquals($qty, $cartQty);
     }
 
     /**
@@ -103,22 +64,19 @@ class AddSimpleProductToCartTest extends GraphQlAbstract
      */
     public function getMaskedQuoteId() : string
     {
-        $this->quoteResource->load(
-            $this->quote,
-            'test_order_1',
-            'reserved_order_id'
-        );
-        return $this->quoteIdToMaskedId->execute((int)$this->quote->getId());
+        $quote = $this->quoteFactory->create();
+        $this->quoteResource->load($quote, 'test_order_1', 'reserved_order_id');
+
+        return $this->quoteIdToMaskedId->execute((int)$quote->getId());
     }
 
     /**
      * @param string $maskedQuoteId
      * @param string $sku
      * @param int $qty
-     *
      * @return string
      */
-    public function getQueryAddSimpleProduct(string $maskedQuoteId, string $sku, int $qty) : string
+    public function geAddSimpleProducttQuery(string $maskedQuoteId, string $sku, int $qty) : string
     {
         return <<<QUERY
 mutation {  
