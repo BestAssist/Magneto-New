@@ -49,7 +49,7 @@ class CartTotalsTest extends GraphQlAbstract
     }
 
     /**
-     * @magentoApiDataFixture Magento/Checkout/_files/quote_with_tax.php
+     * @magentoApiDataFixture Magento/Checkout/_files/quote_with_tax_customer.php
      */
     public function testGetCartTotalsForCustomerWithTaxApplied()
     {
