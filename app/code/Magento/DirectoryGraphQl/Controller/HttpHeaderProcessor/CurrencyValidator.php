@@ -48,16 +48,23 @@ class CurrencyValidator implements HttpRequestValidatorInterface
      */
     public function validate(HttpRequestInterface $request): void
     {
-        /** @var \Magento\Store\Model\Store $currentStore */
-        $currentStore = $this->storeManager->getStore();
-        $headerValue = $request->getHeader('Content-Currency');
-        if (!empty($headerValue)) {
-            $headerCurrency = strtoupper(ltrim(rtrim($headerValue)));
-            if (!in_array($headerCurrency, $currentStore->getAvailableCurrencyCodes())) {
-                throw new GraphQlInputException(
-                    new \Magento\Framework\Phrase('Currency not allowed for store %1', [$currentStore->getStoreId()])
-                );
+        try {
+            $headerValue = $request->getHeader('Content-Currency');
+            if (!empty($headerValue)) {
+                $headerCurrency = strtoupper(ltrim(rtrim($headerValue)));
+                /** @var \Magento\Store\Model\Store $currentStore */
+                $currentStore = $this->storeManager->getStore();
+                if (!in_array($headerCurrency, $currentStore->getAvailableCurrencyCodes())) {
+                    throw new GraphQlInputException(
+                        __('Currency not allowed for store %1', [$currentStore->getCode()])
+                    );
+                }
             }
+        } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
+            $this->storeManager->setCurrentStore(null);
+            throw new GraphQlInputException(
+                __("The store that was requested wasn't found. Verify the store and try again.")
+            );
         }
     }
 }
