@@ -16,7 +16,7 @@ use Magento\TestFramework\Helper\Bootstrap;
 use Magento\TestFramework\ObjectManager;
 
 /**
- * Tests cache debug headers and cache tag validation for a simple product query
+ * Tests cache debug headers and cache tag validation for a deep nested category and product query
  *
  * @magentoAppArea graphql
  * @magentoDbIsolation disabled
