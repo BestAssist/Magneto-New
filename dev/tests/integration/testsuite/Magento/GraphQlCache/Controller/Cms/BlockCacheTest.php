@@ -8,7 +8,6 @@ declare(strict_types=1);
 namespace Magento\GraphQlCache\Controller\Cms;
 
 use Magento\Cms\Model\BlockRepository;
-use Magento\Framework\App\Request\Http;
 use Magento\GraphQl\Controller\GraphQl;
 use Magento\GraphQlCache\Controller\AbstractGraphqlCacheTest;
 
@@ -27,18 +26,12 @@ class BlockCacheTest extends AbstractGraphqlCacheTest
     private $graphqlController;
 
     /**
-     * @var Http
-     */
-    private $request;
-
-    /**
      * @inheritdoc
      */
     protected function setUp(): void
     {
         parent::setUp();
         $this->graphqlController = $this->objectManager->get(\Magento\GraphQl\Controller\GraphQl::class);
-        $this->request = $this->objectManager->create(Http::class);
     }
 
     /**
@@ -64,11 +57,8 @@ class BlockCacheTest extends AbstractGraphqlCacheTest
     }
 }
 QUERY;
-
-        $this->request->setPathInfo('/graphql');
-        $this->request->setMethod('GET');
-        $this->request->setQueryValue('query', $query);
-        $response = $this->graphqlController->dispatch($this->request);
+        $request = $this->prepareRequest($query);
+        $response = $this->graphqlController->dispatch($request);
         $this->assertEquals('MISS', $response->getHeader('X-Magento-Cache-Debug')->getFieldValue());
         $expectedCacheTags = ['cms_b', 'cms_b_' . $block->getId(), 'cms_b_' . $block->getIdentifier(), 'FPC'];
         $rawActualCacheTags = $response->getHeader('X-Magento-Tags')->getFieldValue();
