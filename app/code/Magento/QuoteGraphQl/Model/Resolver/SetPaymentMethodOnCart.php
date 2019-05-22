@@ -30,28 +30,20 @@ class SetPaymentMethodOnCart implements ResolverInterface
     private $getCartForUser;
 
     /**
-     * @var PaymentMethodManagementInterface
+     * @var \Magento\QuoteGraphQl\Model\Cart\SetPaymentMethodOnCart
      */
-    private $paymentMethodManagement;
-
-    /**
-     * @var PaymentInterfaceFactory
-     */
-    private $paymentFactory;
+    private $setPaymentMethodOnCart;
 
     /**
      * @param GetCartForUser $getCartForUser
-     * @param PaymentMethodManagementInterface $paymentMethodManagement
-     * @param PaymentInterfaceFactory $paymentFactory
+     * @param \Magento\QuoteGraphQl\Model\Cart\SetPaymentMethodOnCart $setPaymentMethodOnCart
      */
     public function __construct(
         GetCartForUser $getCartForUser,
-        PaymentMethodManagementInterface $paymentMethodManagement,
-        PaymentInterfaceFactory $paymentFactory
+        \Magento\QuoteGraphQl\Model\Cart\SetPaymentMethodOnCart $setPaymentMethodOnCart
     ) {
         $this->getCartForUser = $getCartForUser;
-        $this->paymentMethodManagement = $paymentMethodManagement;
-        $this->paymentFactory = $paymentFactory;
+        $this->setPaymentMethodOnCart = $setPaymentMethodOnCart;
     }
 
     /**
@@ -67,27 +59,10 @@ class SetPaymentMethodOnCart implements ResolverInterface
         if (!isset($args['input']['payment_method']['code']) || empty($args['input']['payment_method']['code'])) {
             throw new GraphQlInputException(__('Required parameter "code" for "payment_method" is missing.'));
         }
-        $paymentMethodCode = $args['input']['payment_method']['code'];
-
-        $poNumber = $args['input']['payment_method']['purchase_order_number'] ?? null;
-        $additionalData = $args['input']['payment_method']['additional_data'] ?? [];
+        $paymentData = $args['input']['payment_method'];
 
         $cart = $this->getCartForUser->execute($maskedCartId, $context->getUserId());
-        $payment = $this->paymentFactory->create([
-            'data' => [
-                PaymentInterface::KEY_METHOD => $paymentMethodCode,
-                PaymentInterface::KEY_PO_NUMBER => $poNumber,
-                PaymentInterface::KEY_ADDITIONAL_DATA => $additionalData,
-            ]
-        ]);
-
-        try {
-            $this->paymentMethodManagement->set($cart->getId(), $payment);
-        } catch (NoSuchEntityException $e) {
-            throw new GraphQlNoSuchEntityException(__($e->getMessage()), $e);
-        } catch (LocalizedException $e) {
-            throw new GraphQlInputException(__($e->getMessage()), $e);
-        }
+        $cart = $this->setPaymentMethodOnCart->execute($paymentData, $cart);
 
         return [
             'cart' => [
