@@ -48,6 +48,9 @@ class PaypalExpressSetPaymentMethodTest extends AbstractTest
     }
 
     /**
+     * Test end to end test to process a paypal express order
+     *
+     * @return void
      * @dataProvider getPaypalCodesProvider
      * @magentoConfigFixture default_store paypal/wpp/sandbox_flag 1
      * @magentoDataFixture Magento/GraphQl/Catalog/_files/simple_product.php
@@ -58,7 +61,7 @@ class PaypalExpressSetPaymentMethodTest extends AbstractTest
      * @magentoDataFixture Magento/GraphQl/Quote/_files/set_new_billing_address.php
      * @magentoDataFixture Magento/GraphQl/Quote/_files/set_flatrate_shipping_method.php
      */
-    public function testResolveGuest($paymentMethod)
+    public function testResolveGuest(string $paymentMethod): void
     {
         $reservedQuoteId = 'test_quote';
         $payerId = 'SQFE93XKTSDRJ';
@@ -180,7 +183,7 @@ QUERY;
                 'TOKEN' => $token,
                 'PAYERID' => $payerId,
                 'PPREF' => '7RK43642T8939154L',
-                'CORRELATIONID' => 'f7b102bcad3db',
+                'CORRELATIONID' => $correlationId,
                 'PAYMENTTYPE' => 'instant',
                 'PENDINGREASON' => 'authorization',
             ]);
