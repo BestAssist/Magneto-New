@@ -71,12 +71,12 @@
           </elementProp>
           <elementProp name="frontendPoolUsers" elementType="Argument">
             <stringProp name="Argument.name">frontendPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(frontendPoolUsers,1)}</stringProp>
+            <stringProp name="Argument.value">${__P(frontendPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="adminPoolUsers" elementType="Argument">
             <stringProp name="Argument.name">adminPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(adminPoolUsers,1)}</stringProp>
+            <stringProp name="Argument.value">${__P(adminPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="csrPoolUsers" elementType="Argument">
@@ -91,12 +91,12 @@
           </elementProp>
           <elementProp name="deadLocksPoolUsers" elementType="Argument">
             <stringProp name="Argument.name">deadLocksPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(deadLocksPoolUsers,1)}</stringProp>
+            <stringProp name="Argument.value">${__P(deadLocksPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="graphQLPoolUsers" elementType="Argument">
             <stringProp name="Argument.name">graphQLPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(graphQLPoolUsers,1)}</stringProp>
+            <stringProp name="Argument.value">${__P(graphQLPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="cloudBenchmarkPoolUsers" elementType="Argument">
