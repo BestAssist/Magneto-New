@@ -89,9 +89,9 @@
             <stringProp name="Argument.value">${__P(apiPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="deadLocksPoolUsers" elementType="Argument">
-            <stringProp name="Argument.name">deadLocksPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(deadLocksPoolUsers,0)}</stringProp>
+          <elementProp name="oneThreadScenariosPoolUsers" elementType="Argument">
+            <stringProp name="Argument.name">oneThreadScenariosPoolUsers</stringProp>
+            <stringProp name="Argument.value">${__P(oneThreadScenariosPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="graphQLPoolUsers" elementType="Argument">
@@ -99,9 +99,9 @@
             <stringProp name="Argument.value">${__P(graphQLPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="cloudBenchmarkPoolUsers" elementType="Argument">
-            <stringProp name="Argument.name">cloudBenchmarkPoolUsers</stringProp>
-            <stringProp name="Argument.value">${__P(cloudBenchmarkPoolUsers,0)}</stringProp>
+          <elementProp name="combinedBenchmarkPoolUsers" elementType="Argument">
+            <stringProp name="Argument.name">combinedBenchmarkPoolUsers</stringProp>
+            <stringProp name="Argument.value">${__P(combinedBenchmarkPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="accountManagementPercentage" elementType="Argument">
@@ -299,6 +299,106 @@
             <stringProp name="Argument.value">${__P(browseProductGridPercentage,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="cAccountManagementPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAccountManagementPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAccountManagementPercentage,1)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAddToCartByGuestPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAddToCartByGuestPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAddToCartByGuestPercentage,26)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAddToWishlistPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAddToWishlistPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAddToWishlistPercentage,1.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminBrowseCustomerGridPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminBrowseCustomerGridPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminBrowseCustomerGridPercentage,0.1)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminBrowseOrderGridPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminBrowseOrderGridPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminBrowseOrderGridPercentage,0.2)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminBrowseProductGridPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminBrowseProductGridPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminBrowseProductGridPercentage,0.2)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminCMSManagementPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminCMSManagementPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminCMSManagementPercentage,0.35)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminCategoryManagementPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminCategoryManagementPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminCategoryManagementPercentage,0.15)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminCreateOrderPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminCreateOrderPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminCreateOrderPercentage,0.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminCustomerManagementPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminCustomerManagementPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminCustomerManagementPercentage,0.4)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminEditOrderPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminEditOrderPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminEditOrderPercentage,1)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminProductCreationPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminProductCreationPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminProductCreationPercentage,0.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminProductEditingPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminProductEditingPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminProductEditingPercentage,0.65)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminPromotionRulesPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminPromotionRulesPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminPromotionRulesPercentage,0.2)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cAdminReturnsManagementPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cAdminReturnsManagementPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cAdminReturnsManagementPercentage,0.75)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cBrowseCatalogByGuestPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cBrowseCatalogByGuestPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cBrowseCatalogByGuestPercentage,29)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cCheckoutByCustomerPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cCheckoutByCustomerPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cCheckoutByCustomerPercentage,3.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cCheckoutByGuestPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cCheckoutByGuestPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cCheckoutByGuestPercentage,3.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cCompareProductsPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cCompareProductsPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cCompareProductsPercentage,1.5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cSiteSearchPercentage" elementType="Argument">
+            <stringProp name="Argument.name">cSiteSearchPercentage</stringProp>
+            <stringProp name="Argument.value">${__P(cSiteSearchPercentage,29)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
           <elementProp name="catalogGraphQLPercentage" elementType="Argument">
             <stringProp name="Argument.name">catalogGraphQLPercentage</stringProp>
             <stringProp name="Argument.value">${__P(catalogGraphQLPercentage,0)}</stringProp>
@@ -317,106 +417,6 @@
           <elementProp name="checkoutByGuestPercentage" elementType="Argument">
             <stringProp name="Argument.name">checkoutByGuestPercentage</stringProp>
             <stringProp name="Argument.value">${__P(checkoutByGuestPercentage,0)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAccountManagementPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAccountManagementPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAccountManagementPercentage,1)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAddToCartByGuestPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAddToCartByGuestPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAddToCartByGuestPercentage,26)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAddToWishlistPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAddToWishlistPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAddToWishlistPercentage,1.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminBrowseCustomerGridPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminBrowseCustomerGridPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminBrowseCustomerGridPercentage,0.1)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminBrowseOrderGridPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminBrowseOrderGridPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminBrowseOrderGridPercentage,0.2)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminBrowseProductGridPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminBrowseProductGridPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminBrowseProductGridPercentage,0.2)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminCMSManagementPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminCMSManagementPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminCMSManagementPercentage,0.35)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminCategoryManagementPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminCategoryManagementPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminCategoryManagementPercentage,0.15)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminCreateOrderPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminCreateOrderPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminCreateOrderPercentage,0.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminCustomerManagementPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminCustomerManagementPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminCustomerManagementPercentage,0.4)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminEditOrderPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminEditOrderPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminEditOrderPercentage,1)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminProductCreationPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminProductCreationPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminProductCreationPercentage,0.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminProductEditingPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminProductEditingPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminProductEditingPercentage,0.65)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminPromotionRulesPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminPromotionRulesPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminPromotionRulesPercentage,0.2)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudAdminReturnsManagementPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudAdminReturnsManagementPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudAdminReturnsManagementPercentage,0.75)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudBrowseCatalogByGuestPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudBrowseCatalogByGuestPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudBrowseCatalogByGuestPercentage,29)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudCheckoutByCustomerPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudCheckoutByCustomerPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudCheckoutByCustomerPercentage,3.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudCheckoutByGuestPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudCheckoutByGuestPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudCheckoutByGuestPercentage,3.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudCompareProductsPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudCompareProductsPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudCompareProductsPercentage,1.5)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="cloudSiteSearchPercentage" elementType="Argument">
-            <stringProp name="Argument.name">cloudSiteSearchPercentage</stringProp>
-            <stringProp name="Argument.value">${__P(cloudSiteSearchPercentage,29)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="compareProductsPercentage" elementType="Argument">
@@ -27205,13 +27205,13 @@ if (testLabel
   </hashTree>
 
     
-        <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="One Thread Scenarios (Vulnerable to deadlocks) Pool" enabled="true">
+        <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="One Thread Scenarios Pool" enabled="true">
             <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
             <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
                 <boolProp name="LoopController.continue_forever">false</boolProp>
                 <stringProp name="LoopController.loops">${loops}</stringProp>
             </elementProp>
-            <stringProp name="ThreadGroup.num_threads">${deadLocksPoolUsers}</stringProp>
+            <stringProp name="ThreadGroup.num_threads">${oneThreadScenariosPoolUsers}</stringProp>
             <stringProp name="ThreadGroup.ramp_time">${ramp_period}</stringProp>
             <longProp name="ThreadGroup.start_time">1505803944000</longProp>
             <longProp name="ThreadGroup.end_time">1505803944000</longProp>
@@ -44431,13 +44431,13 @@ vars.put("coupon_code", coupons[number].code);
   </hashTree>
 
     
-        <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Cloud Benchmark Pool" enabled="true">
+        <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Combined Benchmark Pool" enabled="true">
             <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
             <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
                 <boolProp name="LoopController.continue_forever">false</boolProp>
                 <stringProp name="LoopController.loops">${loops}</stringProp>
             </elementProp>
-            <stringProp name="ThreadGroup.num_threads">${cloudBenchmarkPoolUsers}</stringProp>
+            <stringProp name="ThreadGroup.num_threads">${combinedBenchmarkPoolUsers}</stringProp>
             <stringProp name="ThreadGroup.ramp_time">${ramp_period}</stringProp>
             <longProp name="ThreadGroup.start_time">1505803944000</longProp>
             <longProp name="ThreadGroup.end_time">1505803944000</longProp>
@@ -44470,11 +44470,11 @@ function doCache(){
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/common/cache_hit_miss.jmx</stringProp></JSR223PreProcessor>
     <hashTree/>
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Catalog Browsing By Guest" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Catalog Browsing By Guest" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudBrowseCatalogByGuestPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cBrowseCatalogByGuestPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -44495,7 +44495,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Catalog Browsing By Guest");
+                vars.put("testLabel", "[C] Catalog Browsing By Guest");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -44783,11 +44783,11 @@ vars.put("product_sku", product.get("sku"));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Site Search" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Site Search" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudSiteSearchPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cSiteSearchPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -44808,7 +44808,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Site Search");
+                vars.put("testLabel", "[C] Site Search");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -45866,11 +45866,11 @@ vars.put("product_url_key", product);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Add To Cart By Guest" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Add To Cart By Guest" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAddToCartByGuestPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAddToCartByGuestPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -45891,7 +45891,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Add To Cart By Guest");
+                vars.put("testLabel", "[C] Add To Cart By Guest");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -46643,11 +46643,11 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Add to Wishlist" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Add to Wishlist" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAddToWishlistPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAddToWishlistPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -46668,7 +46668,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Add to Wishlist");
+                vars.put("testLabel", "[C] Add to Wishlist");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -47182,11 +47182,11 @@ customerUserList.add(vars.get("customer_email"));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Compare Products" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Compare Products" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudCompareProductsPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cCompareProductsPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -47207,7 +47207,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Compare Products");
+                vars.put("testLabel", "[C] Compare Products");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -47751,11 +47751,11 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Checkout By Guest" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Checkout By Guest" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudCheckoutByGuestPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cCheckoutByGuestPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -47776,7 +47776,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Checkout By Guest");
+                vars.put("testLabel", "[C] Checkout By Guest");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -48892,11 +48892,11 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Checkout By Customer" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Checkout By Customer" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudCheckoutByCustomerPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cCheckoutByCustomerPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -48917,7 +48917,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Checkout By Customer");
+                vars.put("testLabel", "[C] Checkout By Customer");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -50229,11 +50229,11 @@ customerUserList.add(vars.get("customer_email"));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Account management" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Account management" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAccountManagementPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAccountManagementPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -50254,7 +50254,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Account management");
+                vars.put("testLabel", "[C] Account management");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -50952,11 +50952,11 @@ customerUserList.add(vars.get("customer_email"));
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin CMS Management" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin CMS Management" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminCMSManagementPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminCMSManagementPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -50977,7 +50977,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin CMS Management");
+                vars.put("testLabel", "[C] Admin CMS Management");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -51432,11 +51432,11 @@ vars.put("admin_user", adminUser);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Browse Product Grid" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Browse Product Grid" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminBrowseProductGridPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminBrowseProductGridPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -51457,7 +51457,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Browse Product Grid");
+                vars.put("testLabel", "[C] Admin Browse Product Grid");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -52209,11 +52209,11 @@ vars.put("grid_pages_count_filtered", pageCount);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Browse Order Grid" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Browse Order Grid" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminBrowseOrderGridPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminBrowseOrderGridPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -52234,7 +52234,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Browse Order Grid");
+                vars.put("testLabel", "[C] Admin Browse Order Grid");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -52986,11 +52986,11 @@ vars.put("grid_pages_count_filtered", pageCount);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Create Product" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Create Product" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminProductCreationPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminProductCreationPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -53011,7 +53011,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Create Product");
+                vars.put("testLabel", "[C] Admin Create Product");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -59908,11 +59908,11 @@ function addConfigurableMatrix(attributes) {
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Edit Product" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Edit Product" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminProductEditingPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminProductEditingPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -59933,7 +59933,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Edit Product");
+                vars.put("testLabel", "[C] Admin Edit Product");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -62403,11 +62403,11 @@ vars.put("admin_user", adminUser);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Returns Management" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Returns Management" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminReturnsManagementPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminReturnsManagementPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -62428,7 +62428,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Returns Management");
+                vars.put("testLabel", "[C] Admin Returns Management");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -63294,11 +63294,11 @@ vars.put("admin_user", adminUser);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Browse Customer Grid" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Browse Customer Grid" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminBrowseCustomerGridPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminBrowseCustomerGridPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -63319,7 +63319,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Browse Customer Grid");
+                vars.put("testLabel", "[C] Admin Browse Customer Grid");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -64071,11 +64071,11 @@ vars.put("grid_pages_count_filtered", pageCount);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Create Order" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Create Order" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminCreateOrderPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminCreateOrderPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -64096,7 +64096,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Create Order");
+                vars.put("testLabel", "[C] Admin Create Order");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -65389,11 +65389,11 @@ catch (java.lang.Exception e) {
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Category Management" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Category Management" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminCategoryManagementPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminCategoryManagementPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -65414,7 +65414,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Category Management");
+                vars.put("testLabel", "[C] Admin Category Management");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -66433,11 +66433,11 @@ vars.put("new_parent_category_id", props.get("admin_category_ids_list").get(cate
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Promotion Rules" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Promotion Rules" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminPromotionRulesPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminPromotionRulesPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -66458,7 +66458,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Promotion Rules");
+                vars.put("testLabel", "[C] Admin Promotion Rules");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -67117,11 +67117,11 @@ vars.put("admin_user", adminUser);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Customer Management" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Customer Management" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminCustomerManagementPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminCustomerManagementPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -67142,7 +67142,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Customer Management");
+                vars.put("testLabel", "[C] Admin Customer Management");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
@@ -69266,11 +69266,11 @@ vars.put("admin_user", adminUser);
   </hashTree>
 
   
-    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="Cloud Admin Edit Order" enabled="true">
+    <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="[C] Admin Edit Order" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
       <intProp name="ThroughputController.maxThroughput">1</intProp>
-      <stringProp name="ThroughputController.percentThroughput">${cloudAdminEditOrderPercentage}</stringProp>
+      <stringProp name="ThroughputController.percentThroughput">${cAdminEditOrderPercentage}</stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/_system/scenario_controller_tmpl.jmx</stringProp></ThroughputController>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
@@ -69291,7 +69291,7 @@ if (testLabel
         <hashTree/>
         <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Label" enabled="true">
             <stringProp name="BeanShellSampler.query">
-                vars.put("testLabel", "Cloud Admin Edit Order");
+                vars.put("testLabel", "[C] Admin Edit Order");
             </stringProp>
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
