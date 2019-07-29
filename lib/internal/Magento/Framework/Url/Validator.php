@@ -25,7 +25,7 @@ class Validator extends \Zend_Validate_Abstract
     private $validator;
 
     /**
-     * Object constructor
+     * @param \Zend\Validator\Uri $validator
      */
     public function __construct(\Zend\Validator\Uri $validator)
     {
@@ -50,6 +50,8 @@ class Validator extends \Zend_Validate_Abstract
      */
     public function isValid($value)
     {
+        $this->validator->setAllowRelative(false);
+        $this->validator->setAllowAbsolute(true);
         $this->_setValue($value);
 
         $valid = $this->validator->isValid($value);
