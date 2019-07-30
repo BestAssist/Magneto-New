@@ -11,9 +11,6 @@
         <arguments>
             <argument name="LinkName" type="string" defaultValue="Create an Account"/>
         </arguments>
-
         <see stepKey="SeeElement" selector="{{StorefrontHeaderSection.headerlinks}}" userInput="{{LinkName}}"/>
-            <click stepKey="ClickLink" selector="{{StorefrontHeaderSection.HeaderLinkByText(LinkName)}}"/>
-        <waitForPageLoad stepKey="Wait"/>
     </actionGroup>
 </actionGroups>
