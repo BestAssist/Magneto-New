@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Magento\Cms\Observer;
 
 use Magento\Cms\Api\Data\PageInterface;
-use Magento\Cms\Controller\Page\SaveManager;
+use Magento\Cms\Controller\Page\Authorization;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Exception\LocalizedException;
@@ -20,16 +20,16 @@ use Magento\Framework\Exception\LocalizedException;
 class PageValidatorObserver implements ObserverInterface
 {
     /**
-     * @var SaveManager
+     * @var Authorization
      */
-    private $saveManager;
+    private $authorization;
 
     /**
-     * @param SaveManager $saveManager
+     * @param Authorization $authorization
      */
-    public function __construct(SaveManager $saveManager)
+    public function __construct(Authorization $authorization)
     {
-        $this->saveManager = $saveManager;
+        $this->authorization = $authorization;
     }
 
     /**
@@ -41,6 +41,6 @@ class PageValidatorObserver implements ObserverInterface
     {
         /** @var PageInterface $page */
         $page = $observer->getEvent()->getData('page');
-        $this->saveManager->validatePage($page);
+        $this->authorization->authorizeFor($page);
     }
 }
