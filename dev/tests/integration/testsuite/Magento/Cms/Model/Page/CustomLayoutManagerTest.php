@@ -15,12 +15,18 @@ use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
 use Magento\Framework\View\File\CollectorInterface;
 use Magento\Framework\View\File;
+use Magento\Framework\View\Result\PageFactory as PageResultFactory;
 
 /**
  * Test the manager.
  */
 class CustomLayoutManagerTest extends TestCase
 {
+    /**
+     * @var CustomLayoutRepositoryInterface
+     */
+    private $repo;
+
     /**
      * @var CustomLayoutManagerInterface
      */
@@ -32,11 +38,17 @@ class CustomLayoutManagerTest extends TestCase
     private $pageFactory;
 
     /**
+     * @var PageResultFactory
+     */
+    private $resultFactory;
+
+    /**
      * @inheritDoc
      */
     protected function setUp()
     {
         $objectManager = Bootstrap::getObjectManager();
+        $this->resultFactory = $objectManager->get(PageResultFactory::class);
         //Mocking available list of files for the page.
         $files = [
             new File('cms_page_view_selectable_page100_select1.xml', 'test'),
@@ -50,6 +62,10 @@ class CustomLayoutManagerTest extends TestCase
             CustomLayoutManagerInterface::class,
             ['fileCollector' => $fileCollector]
         );
+        $this->repo = $objectManager->create(
+            CustomLayoutRepositoryInterface::class,
+            ['manager' => $this->manager]
+        );
         $this->pageFactory = $objectManager->get(PageFactory::class);
     }
 
@@ -57,35 +73,21 @@ class CustomLayoutManagerTest extends TestCase
      * Test updating a page's custom layout.
      *
      * @magentoDataFixture Magento/Cms/_files/pages.php
+     * @throws \Throwable
      * @return void
      */
-    public function testCustomLayout(): void
+    public function testCustomLayoutUpdate(): void
     {
         /** @var Page $page */
         $page = $this->pageFactory->create();
         $page->load('page100', 'identifier');
         $pageId = (int)$page->getId();
-
-        //Invalid file ID
-        $exceptionRaised = null;
-        try {
-            $this->manager->save(new CustomLayoutSelected($pageId, 'some_file'));
-        } catch (\Throwable $exception) {
-            $exceptionRaised = $exception;
-        }
-        $this->assertNotEmpty($exceptionRaised);
-        $this->assertInstanceOf(\InvalidArgumentException::class, $exceptionRaised);
-
         //Set file ID
-        $this->manager->save(new CustomLayoutSelected($pageId, 'select2'));
+        $this->repo->save(new CustomLayoutSelected($pageId, 'select2'));
 
         //Test handles
-        $this->assertEquals(['selectable' => 'page100_select2'], $this->manager->fetchHandle($pageId));
-
-        //Removing custom file
-        $this->manager->deleteFor($pageId);
-
-        //Test handles
-        $this->assertNull($this->manager->fetchHandle($pageId));
+        $result = $this->resultFactory->create();
+        $this->manager->applyUpdate($result, $this->repo->getFor($pageId));
+        $this->assertContains('___selectable_page100_select2', $result->getLayout()->getUpdate()->getHandles());
     }
 }
