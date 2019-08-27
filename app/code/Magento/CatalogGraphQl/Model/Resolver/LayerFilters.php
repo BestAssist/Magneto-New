@@ -10,8 +10,6 @@ namespace Magento\CatalogGraphQl\Model\Resolver;
 use Magento\Framework\GraphQl\Config\Element\Field;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
-use Magento\CatalogGraphQl\DataProvider\Product\LayeredNavigation\LayerBuilder;
-use Magento\Store\Api\Data\StoreInterface;
 
 /**
  * Layered navigation filters resolver, used for GraphQL request processing.
@@ -24,20 +22,12 @@ class LayerFilters implements ResolverInterface
     private $filtersDataProvider;
 
     /**
-     * @var LayerBuilder
-     */
-    private $layerBuilder;
-
-    /**
      * @param \Magento\CatalogGraphQl\Model\Resolver\Layer\DataProvider\Filters $filtersDataProvider
-     * @param LayerBuilder $layerBuilder
      */
     public function __construct(
-        \Magento\CatalogGraphQl\Model\Resolver\Layer\DataProvider\Filters $filtersDataProvider,
-        LayerBuilder $layerBuilder
+        \Magento\CatalogGraphQl\Model\Resolver\Layer\DataProvider\Filters $filtersDataProvider
     ) {
         $this->filtersDataProvider = $filtersDataProvider;
-        $this->layerBuilder = $layerBuilder;
     }
 
     /**
@@ -50,19 +40,10 @@ class LayerFilters implements ResolverInterface
         array $value = null,
         array $args = null
     ) {
-        if (!isset($value['layer_type']) || !isset($value['search_result'])) {
+        if (!isset($value['layer_type'])) {
             return null;
         }
 
-        $aggregations = $value['search_result']->getSearchAggregation();
-
-        if ($aggregations) {
-            /** @var StoreInterface $store */
-            $store = $context->getExtensionAttributes()->getStore();
-            $storeId = (int)$store->getId();
-            return $this->layerBuilder->build($aggregations, $storeId);
-        } else {
-            return [];
-        }
+        return $this->filtersDataProvider->getData($value['layer_type']);
     }
 }
