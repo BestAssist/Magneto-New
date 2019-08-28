@@ -133,7 +133,7 @@ class LayoutUpdateManager
     {
         if ($attribute = $product->getCustomAttribute('custom_layout_update_file')) {
             $layout->addPageLayoutHandles(
-                ['selectable' => $this->sanitizeIdentifier($product) . '_' . $attribute->getValue()]
+                ['selectable' => $this->sanitizeSku($product) . '_' . $attribute->getValue()]
             );
         }
     }
