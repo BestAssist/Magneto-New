@@ -40,7 +40,12 @@ class GetCustomOptionsValuesForQueryBySku
 
         foreach ($customOptions as $customOption) {
             $optionType = $customOption->getType();
-            if ($optionType == 'field' || $optionType == 'area') {
+            if ($optionType == 'date') {
+                $customOptionsValues[] = [
+                    'id' => (int)$customOption->getOptionId(),
+                    'value_string' => '2012-12-12 00:00:00'
+                ];
+            } elseif ($optionType == 'field' || $optionType == 'area') {
                 $customOptionsValues[] = [
                     'id' => (int)$customOption->getOptionId(),
                     'value_string' => 'test'
