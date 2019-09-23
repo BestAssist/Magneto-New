@@ -10,8 +10,6 @@ namespace Magento\CatalogGraphQl\Model\Resolver\Product\Price;
 use Magento\Catalog\Pricing\Price\FinalPrice;
 use Magento\Catalog\Pricing\Price\RegularPrice;
 use Magento\Framework\Pricing\Amount\AmountInterface;
-use Magento\Framework\Pricing\PriceInfo\Factory as PriceInfoFactory;
-use Magento\Framework\Pricing\PriceInfoInterface;
 use Magento\Framework\Pricing\SaleableInterface;
 
 /**
@@ -20,44 +18,17 @@ use Magento\Framework\Pricing\SaleableInterface;
 class Provider implements ProviderInterface
 {
     /**
-     * PriceInfo cache
-     *
-     * @var array
-     */
-    private $productPrices = [];
-
-    /**
-     * @var PriceInfoFactory
-     */
-    private $priceInfoFactory;
-
-    /**
-     * @param PriceInfoFactory $priceInfoFactory
-     */
-    public function __construct(
-        PriceInfoFactory $priceInfoFactory
-    ) {
-        $this->priceInfoFactory = $priceInfoFactory;
-    }
-
-    /**
-     * Get the product minimal final price
-     *
-     * @param SaleableInterface $product
-     * @return AmountInterface
+     * @inheritdoc
      */
     public function getMinimalFinalPrice(SaleableInterface $product): AmountInterface
     {
-        $priceInfo = $this->getProductPriceInfo($product);
-        $finalPrice = $priceInfo->getPrice(FinalPrice::PRICE_CODE);
+        /** @var FinalPrice $finalPrice */
+        $finalPrice =  $product->getPriceInfo()->getPrice(FinalPrice::PRICE_CODE);
         return $finalPrice->getMinimalPrice();
     }
 
     /**
-     * Get the product minimal regular price
-     *
-     * @param SaleableInterface $product
-     * @return AmountInterface
+     * @inheritdoc
      */
     public function getMinimalRegularPrice(SaleableInterface $product): AmountInterface
     {
@@ -65,23 +36,17 @@ class Provider implements ProviderInterface
     }
 
     /**
-     * Get the product maximum final price
-     *
-     * @param SaleableInterface $product
-     * @return AmountInterface
+     * @inheritdoc
      */
     public function getMaximalFinalPrice(SaleableInterface $product): AmountInterface
     {
-        $priceInfo = $this->getProductPriceInfo($product);
-        $finalPrice = $priceInfo->getPrice(FinalPrice::PRICE_CODE);
+        /** @var FinalPrice $finalPrice */
+        $finalPrice = $product->getPriceInfo()->getPrice(FinalPrice::PRICE_CODE);
         return $finalPrice->getMaximalPrice();
     }
 
     /**
-     * Get the product maximum final price
-     *
-     * @param SaleableInterface $product
-     * @return AmountInterface
+     * @inheritdoc
      */
     public function getMaximalRegularPrice(SaleableInterface $product): AmountInterface
     {
@@ -89,29 +54,10 @@ class Provider implements ProviderInterface
     }
 
     /**
-     * Get the product regular price
-     *
-     * @param SaleableInterface $product
-     * @return AmountInterface
+     * @inheritdoc
      */
     public function getRegularPrice(SaleableInterface $product): AmountInterface
     {
-        $priceInfo = $this->getProductPriceInfo($product);
-        return $priceInfo->getPrice(RegularPrice::PRICE_CODE)->getAmount();
-    }
-
-    /**
-     * Get price info for product
-     *
-     * @param SaleableInterface $product
-     * @return PriceInfoInterface
-     */
-    private function getProductPriceInfo($product)
-    {
-        if (!isset($this->productPrices[$product->getId()])) {
-            $this->productPrices[$product->getId()] = $this->priceInfoFactory->create($product);
-        }
-
-        return $this->productPrices[$product->getId()];
+        return $product->getPriceInfo()->getPrice(RegularPrice::PRICE_CODE)->getAmount();
     }
 }
