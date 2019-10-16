@@ -36072,7 +36072,7 @@ vars.put("configurable_sku", "Configurable Product - ${__time(YMD)}-${__threadNu
         <hashTree/>
       </hashTree>
     </hashTree>
-
+  
     <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Test Fragment" enabled="true"/>
     <hashTree>
       <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Create Cms Page with Page Builder Product List" enabled="true">
@@ -39624,7 +39624,7 @@ if (name == null) {
       </BeanShellAssertion>
       <hashTree/>
     </hashTree>
-
+  
     <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Query CategoryList" enabled="true">
       <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
       <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
@@ -39682,7 +39682,7 @@ if (name == null) {
       </BeanShellAssertion>
       <hashTree/>
     </hashTree>
-
+  
     <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get Cms Page by id" enabled="true">
       <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
       <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
@@ -40651,7 +40651,7 @@ function assertCategoryChildren(category, response) {
     </hashTree>
   </hashTree>
 
-
+  
     <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="GraphQL Get Category List by category_url_key" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
@@ -40682,7 +40682,7 @@ if (testLabel
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
         <hashTree/>
-
+    
     <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
       <collectionProp name="HeaderManager.headers">
         <elementProp name="" elementType="Header">
@@ -40696,7 +40696,7 @@ if (testLabel
       </collectionProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/api/header_manager_before_token.jmx</stringProp></HeaderManager>
     <hashTree/>
-
+  
       <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Init Random Generator" enabled="true">
         <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/common/init_random_generator_setup.jmx</stringProp>
         <stringProp name="BeanShellSampler.query">
@@ -40714,7 +40714,7 @@ vars.putObject("randomIntGenerator", random);
         <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
       </BeanShellSampler>
       <hashTree/>
-
+    
     <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="SetUp - Prepare Category Data" enabled="true">
       <stringProp name="scriptLanguage">javascript</stringProp>
       <stringProp name="parameters"/>
@@ -40732,7 +40732,7 @@ vars.putObject("category", categories[number]);
         </stringProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/common/extract_category_setup.jmx</stringProp></JSR223Sampler>
     <hashTree/>
-
+  
     <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get Category List by category_url_key" enabled="true">
       <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
       <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
@@ -40789,7 +40789,7 @@ function assertCategoryChildren(category, response) {
            AssertionResult.setFailure(true);
         }
     }
-
+ 
 }
 
 </stringProp>
@@ -40798,7 +40798,7 @@ function assertCategoryChildren(category, response) {
     </hashTree>
   </hashTree>
 
-
+  
     <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="GraphQL Get Multiple Categories" enabled="true">
       <intProp name="ThroughputController.style">1</intProp>
       <boolProp name="ThroughputController.perThread">false</boolProp>
@@ -40829,7 +40829,7 @@ if (testLabel
             <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
         </BeanShellSampler>
         <hashTree/>
-
+    
     <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
       <collectionProp name="HeaderManager.headers">
         <elementProp name="" elementType="Header">
@@ -40843,7 +40843,7 @@ if (testLabel
       </collectionProp>
     <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/api/header_manager_before_token.jmx</stringProp></HeaderManager>
     <hashTree/>
-
+  
       <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Init Random Generator" enabled="true">
         <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/common/init_random_generator_setup.jmx</stringProp>
         <stringProp name="BeanShellSampler.query">
@@ -40861,7 +40861,7 @@ vars.putObject("randomIntGenerator", random);
         <boolProp name="BeanShellSampler.resetInterpreter">true</boolProp>
       </BeanShellSampler>
       <hashTree/>
-
+    
     <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="SetUp - Prepare Category Data" enabled="true">
       <stringProp name="scriptLanguage">javascript</stringProp>
       <stringProp name="parameters"/>
@@ -40895,7 +40895,7 @@ vars.put("category_id_4", categories[numbers[3]].id);
       <stringProp name="TestPlan.comments">mpaf/tool/fragments/ce/common/extract_multiple_categories_setup.jmx</stringProp>
     </JSR223Sampler>
     <hashTree/>
-
+  
     <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get multiple categories by ID" enabled="true">
       <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
       <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
