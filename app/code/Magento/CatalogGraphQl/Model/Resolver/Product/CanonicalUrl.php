@@ -45,7 +45,7 @@ class CanonicalUrl implements ResolverInterface
             throw new LocalizedException(__('"model" value should be specified'));
         }
 
-        /* @var $product Product */
+        /* @var Product $product */
         $product = $value['model'];
         /** @var StoreInterface $store */
         $store = $context->getExtensionAttributes()->getStore();
