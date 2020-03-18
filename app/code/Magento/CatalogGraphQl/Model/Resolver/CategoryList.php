@@ -65,7 +65,8 @@ class CategoryList implements ResolverInterface
             $args['filters']['ids'] = ['eq' => $store->getRootCategoryId()];
         }
         try {
-            $rootCategoryIds = $this->categoryFilter->getResult($args, $store);
+            $filterResults = $this->categoryFilter->getResult($args, $store);
+            $rootCategoryIds = $filterResults['category_ids'];
         } catch (InputException $e) {
             throw new GraphQlInputException(__($e->getMessage()));
         }
