@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ /**
+  * Copyright © Magento, Inc. All rights reserved.
+  * See COPYING.txt for license details.
+  */
+-->
+
+<actionGroups xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/actionGroupSchema.xsd">
+    <actionGroup name="AssertSeeProductAttributeValidationErrorOnManageLabelsTabActionGroup">
+        <annotations>
+            <description>Check whenever the validation error is present for the product attribute in the "Manage Labels" Tab</description>
+        </annotations>
+
+        <arguments>
+            <argument name="selector" type="string" defaultValue="#attribute-labels-table .mage-error"/>
+            <argument name="message" type="string"/>
+        </arguments>
+
+        <seeElement selector="{{selector}}" stepKey="seeValidationDomElement"/>
+        <see userInput="{{message}}" selector="{{selector}}" stepKey="seeValidationMessage"/>
+    </actionGroup>
+</actionGroups>
