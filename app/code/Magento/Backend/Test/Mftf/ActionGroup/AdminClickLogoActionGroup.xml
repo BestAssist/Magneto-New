@@ -10,6 +10,6 @@
               xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/actionGroupSchema.xsd">
     <actionGroup name="AdminClickLogoActionGroup">
         <click selector="{{AdminMenuSection.logo}}" stepKey="clickLogoInAdmin"/>
-        <seeInCurrentUrl url="{{AdminDashboardPage.url}}" stepKey="seeAdminDashboardUrl"/>
+        <waitForPageLoad stepKey="waitForAdminDashboardPageLoaded"/>
     </actionGroup>
 </actionGroups>
