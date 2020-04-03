@@ -36,9 +36,10 @@ class DeleteByPathTest extends \PHPUnit\Framework\TestCase
      */
     public static function setUpBeforeClass()
     {
-        self::$_mediaPath = Bootstrap::getObjectManager()->get(Filesystem::class)
-            ->getDirectoryRead(DirectoryList::MEDIA)->getAbsolutePath();
-        mkdir(self::$_mediaPath . self::TEST_DIRECTORY_NAME);
+        /** @var \Magento\Framework\Filesystem\Directory\WriteInterface $directory */
+        $directory = Bootstrap::getObjectManager()->get(Filesystem::class)->getDirectoryWrite(DirectoryList::MEDIA);
+        self::$_mediaPath = $directory->getAbsolutePath();
+        $directory->create(self::TEST_DIRECTORY_NAME);
     }
 
     /**
@@ -79,5 +80,19 @@ class DeleteByPathTest extends \PHPUnit\Framework\TestCase
     public function testDeleteDirectoryThatIsNotAllowed(): void
     {
         $this->deleteByPath->execute('theme');
+    }
+
+    /**
+     * @throws \Magento\Framework\Exception\FileSystemException
+     */
+    public static function tearDownAfterClass()
+    {
+        $filesystem = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
+            ->get(\Magento\Framework\Filesystem::class);
+        /** @var \Magento\Framework\Filesystem\Directory\WriteInterface $directory */
+        $directory = $filesystem->getDirectoryWrite(DirectoryList::MEDIA);
+        if ($directory->isExist(self::TEST_DIRECTORY_NAME)) {
+            $directory->delete(self::TEST_DIRECTORY_NAME);
+        }
     }
 }
