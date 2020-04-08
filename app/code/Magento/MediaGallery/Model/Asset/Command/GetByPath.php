@@ -16,7 +16,8 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Psr\Log\LoggerInterface;
 
 /**
- * Class GetListByIds
+ * Class GetByPath
+ * @deprecated use \Magento\MediaGalleryApi\Api\GetAssetsByPathInterface instead
  */
 class GetByPath implements GetByPathInterface
 {
