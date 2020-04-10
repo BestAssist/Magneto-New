@@ -11,9 +11,10 @@
     <!-- Verify Login As Customer Login action is absent on Order page -->
     <actionGroup name="AdminLoginAsCustomerAbsentOnOrderPageActionGroup">
         <arguments>
-            <argument name="orderId"/>
+            <argument name="orderId" type="string"/>
         </arguments>
         <amOnPage url="{{AdminOrderPage.url(orderId)}}" stepKey="gotoOrderPage"/>
+        <waitForPageLoad stepKey="waitForOrderPageLoad"/>
         <dontSee userInput="Login As Customer" stepKey="dontSeeLoginAsCustomer"/>
     </actionGroup>
 </actionGroups>
