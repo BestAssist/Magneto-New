@@ -17,7 +17,7 @@ $blockRepository = $objectManager->get(BlockRepositoryInterface::class);
 
 /** @var SearchCriteriaBuilder $searchCriteriaBuilder */
 $searchCriteriaBuilder = $objectManager->get(SearchCriteriaBuilder::class);
-$searchCriteria = $searchCriteriaBuilder->addFilter(BlockInterface::IDENTIFIER, '%test-block%' ,'like')
+$searchCriteria = $searchCriteriaBuilder->addFilter(BlockInterface::IDENTIFIER, '%test-block%', 'like')
     ->create();
 $result = $blockRepository->getList($searchCriteria);
 
