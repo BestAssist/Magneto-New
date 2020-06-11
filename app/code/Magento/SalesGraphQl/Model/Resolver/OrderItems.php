@@ -60,16 +60,19 @@ class OrderItems implements ResolverInterface
         $parentOrder = $value['model'];
         $orderItemIds = [];
         foreach ($parentOrder->getItems() as $item) {
-            $orderItemIds[] = (int)$item->getItemId();
+            if (!$item->getParentItemId()) {
+                $orderItemIds[] = (int)$item->getItemId();
+            }
             $this->orderItemProvider->addOrderItemId((int)$item->getItemId());
         }
-
-        return $this->valueFactory->create(function () use ($orderItemIds) {
-            $itemsList = [];
-            foreach ($orderItemIds as $orderItemId) {
-                $itemsList[] = $this->orderItemProvider->getOrderItemById($orderItemId);
-            }
-            return $itemsList;
-        });
+        $itemsList = [];
+        foreach ($orderItemIds as $orderItemId) {
+            $itemsList[] = $this->valueFactory->create(
+                function () use ($orderItemId) {
+                    return $this->orderItemProvider->getOrderItemById($orderItemId);
+                }
+            );
+        }
+        return $itemsList;
     }
 }
