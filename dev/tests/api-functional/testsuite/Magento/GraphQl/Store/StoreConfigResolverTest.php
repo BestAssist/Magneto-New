@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 namespace Magento\GraphQl\Store;
 
-use Exception;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Store\Api\Data\StoreConfigInterface;
@@ -25,9 +24,12 @@ use Magento\TestFramework\TestCase\GraphQlAbstract;
 class StoreConfigResolverTest extends GraphQlAbstract
 {
 
-    /** @var  ObjectManager */
+    /** @var ObjectManager */
     private $objectManager;
 
+    /**
+     * @inheritDoc
+     */
     protected function setUp(): void
     {
         $this->objectManager = Bootstrap::getObjectManager();
@@ -40,8 +42,8 @@ class StoreConfigResolverTest extends GraphQlAbstract
      */
     public function testGetStoreConfig(): void
     {
-        /** @var  StoreConfigManagerInterface $defaultStoreConfigsManager */
-        $defaultStoreConfigsManager = $this->objectManager->get(StoreConfigManagerInterface::class);
+        /** @var  StoreConfigManagerInterface $storeConfigManager */
+        $storeConfigManager = $this->objectManager->get(StoreConfigManagerInterface::class);
         /** @var StoreResolverInterface $storeResolver */
         $storeResolver = $this->objectManager->get(StoreResolverInterface::class);
         /** @var StoreRepositoryInterface $storeRepository */
@@ -49,7 +51,7 @@ class StoreConfigResolverTest extends GraphQlAbstract
         $storeId = $storeResolver->getCurrentStoreId();
         $store = $storeRepository->getById($storeId);
         /** @var StoreConfigInterface $defaultStoreConfig */
-        $defaultStoreConfig = current($defaultStoreConfigsManager->getStoreConfigs([$store->getCode()]));
+        $defaultStoreConfig = current($storeConfigManager->getStoreConfigs([$store->getCode()]));
         $query
             = <<<QUERY
 {
@@ -77,50 +79,6 @@ QUERY;
         $response = $this->graphQlQuery($query);
         $this->assertArrayHasKey('storeConfig', $response);
         $this->validateStoreConfig($defaultStoreConfig, $response['storeConfig']);
-    }
-
-    /**
-     * @magentoApiDataFixture Magento/Store/_files/store.php
-     * @magentoConfigFixture default_store store/information/name Default Store
-     * @magentoConfigFixture test_store store/information/name Test Store
-     * @throws Exception
-     */
-    public function testAvailableStoreConfigs(): void
-    {
-        /** @var  StoreConfigManagerInterface $defaultStoreConfigsManager */
-        $defaultStoreConfigsManager = $this->objectManager->get(StoreConfigManagerInterface::class);
-        $storeConfigs = $defaultStoreConfigsManager->getStoreConfigs();
-
-        $query
-            = <<<QUERY
-{
-  availableStores {
-    id,
-    code,
-    website_id,
-    locale,
-    base_currency_code,
-    default_display_currency_code,
-    timezone,
-    weight_unit,
-    base_url,
-    base_link_url,
-    base_static_url,
-    base_media_url,
-    secure_base_url,
-    secure_base_link_url,
-    secure_base_static_url,
-    secure_base_media_url,
-    store_name
-  }
-}
-QUERY;
-        $response = $this->graphQlQuery($query);
-
-        $this->assertArrayHasKey('availableStores', $response);
-        foreach ($storeConfigs as $key => $storeConfig) {
-            $this->validateStoreConfig($storeConfig, $response['availableStores'][$key]);
-        }
     }
 
     /**
