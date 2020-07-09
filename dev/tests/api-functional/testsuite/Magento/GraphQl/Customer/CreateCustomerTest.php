@@ -116,12 +116,8 @@ QUERY;
      */
     public function testCreateCustomerIfInputDataIsEmpty()
     {
-        $exceptionMessage = 'Field CustomerCreateInput.email of required type String! was not provided.
-Field CustomerCreateInput.firstname of required type String! was not provided.
-Field CustomerCreateInput.lastname of required type String! was not provided.';
-
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage($exceptionMessage);
+        $this->expectExceptionMessage('"input" value should be specified');
 
         $query = <<<QUERY
 mutation {
@@ -148,7 +144,7 @@ QUERY;
     public function testCreateCustomerIfEmailMissed()
     {
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Field CustomerCreateInput.email of required type String! was not provided');
+        $this->expectExceptionMessage('Required parameters are missing: Email');
 
         $newFirstname = 'Richard';
         $newLastname = 'Rowe';
@@ -238,7 +234,7 @@ QUERY;
     public function testCreateCustomerIfPassedAttributeDosNotExistsInCustomerInput()
     {
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Field "test123" is not defined by type CustomerCreateInput.');
+        $this->expectExceptionMessage('Field "test123" is not defined by type CustomerInput.');
 
         $newFirstname = 'Richard';
         $newLastname = 'Rowe';
