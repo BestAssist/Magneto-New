@@ -10,23 +10,23 @@ namespace Magento\MediaContentUi\Model\SearchCriteria\CollectionProcessor\Filter
 use Magento\Framework\Api\Filter;
 use Magento\Framework\Api\SearchCriteria\CollectionProcessor\FilterProcessor\CustomFilterInterface;
 use Magento\Framework\Data\Collection\AbstractDb;
-use Magento\MediaContentApi\Model\GetAssetIdByContentStatusInterface;
+use Magento\MediaContentApi\Model\GetAssetIdByContentFieldInterface;
 
 class ContentStatus implements CustomFilterInterface
 {
     private const TABLE_ALIAS = 'main_table';
 
     /**
-     * @var GetAssetIdByContentStatusInterface
+     * @var GetAssetIdByContentFieldInterface
      */
     private $getAssetIdByContentStatus;
 
     /**
      * ContentStatus constructor.
-     * @param GetAssetIdByContentStatusInterface $getAssetIdByContentStatus
+     * @param GetAssetIdByContentFieldInterface $getAssetIdByContentStatus
      */
     public function __construct(
-        GetAssetIdByContentStatusInterface $getAssetIdByContentStatus
+        GetAssetIdByContentFieldInterface $getAssetIdByContentStatus
     ) {
         $this->getAssetIdByContentStatus = $getAssetIdByContentStatus;
     }
