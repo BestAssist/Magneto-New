@@ -28,9 +28,14 @@ class AddDownloadableProductToCartSingleMutationTest extends GraphQlAbstract
     private $objectManager;
 
     /**
-     * @var GetCustomOptionsWithIDV2ForQueryBySku
+     * @var GetCustomOptionsWithUIDForQueryBySku
      */
     private $getCustomOptionsWithIDV2ForQueryBySku;
+
+    /**
+     * @var GetCartItemOptionsFromUID
+     */
+    private $getCartItemOptionsFromUID;
 
     /**
      * @inheritdoc
@@ -39,8 +44,9 @@ class AddDownloadableProductToCartSingleMutationTest extends GraphQlAbstract
     {
         $this->objectManager = Bootstrap::getObjectManager();
         $this->getMaskedQuoteIdByReservedOrderId = $this->objectManager->get(GetMaskedQuoteIdByReservedOrderId::class);
+        $this->getCartItemOptionsFromUID = $this->objectManager->get(GetCartItemOptionsFromUID::class);
         $this->getCustomOptionsWithIDV2ForQueryBySku =
-            $this->objectManager->get(GetCustomOptionsWithIDV2ForQueryBySku::class);
+            $this->objectManager->get(GetCustomOptionsWithUIDForQueryBySku::class);
     }
 
     /**
@@ -57,7 +63,14 @@ class AddDownloadableProductToCartSingleMutationTest extends GraphQlAbstract
         $linkId = key($links);
 
         $itemOptions = $this->getCustomOptionsWithIDV2ForQueryBySku->execute($sku);
-        $decodedItemOptions = $this->decodeCustomOptions($itemOptions);
+        $decodedItemOptions = $this->getCartItemOptionsFromUID->execute($itemOptions);
+
+        /* The type field is only required for assertions, it should not be present in query */
+        foreach ($itemOptions['entered_options'] as &$enteredOption) {
+            if (isset($enteredOption['type'])) {
+                unset($enteredOption['type']);
+            }
+        }
 
         /* Add downloadable product link data to the "selected_options" */
         $itemOptions['selected_options'][] = $this->generateProductLinkSelectedOptions($linkId);
@@ -127,34 +140,6 @@ class AddDownloadableProductToCartSingleMutationTest extends GraphQlAbstract
     private function generateProductLinkSelectedOptions(int $linkId): string
     {
         return base64_encode("downloadable/$linkId");
-    }
-
-    /**
-     * Decodes ID_v2 for customizable options and returns [ID] = value pairs
-     *
-     * @param array $encodedCustomOptions
-     * @return array
-     */
-    private function decodeCustomOptions(array $encodedCustomOptions): array
-    {
-        $customOptions = [];
-
-        foreach ($encodedCustomOptions['selected_options'] as $selectedOption) {
-            [,$optionId, $optionValueId] = explode('/', base64_decode($selectedOption));
-            if (isset($customOptions[$optionId])) {
-                $customOptions[$optionId] = [$customOptions[$optionId], $optionValueId];
-            } else {
-                $customOptions[$optionId] = $optionValueId;
-            }
-
-        }
-
-        foreach ($encodedCustomOptions['entered_options'] as $enteredOption) {
-            [,$optionId] = explode('/', base64_decode($enteredOption['id']));
-            $customOptions[$optionId] = $enteredOption['value'];
-        }
-
-        return $customOptions;
     }
 
     /**
