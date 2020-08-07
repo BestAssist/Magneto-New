@@ -75,8 +75,9 @@ class InvoiceTotal implements ResolverInterface
         /** @var InvoiceInterface $invoiceModel */
         $invoiceModel = $value['model'];
         $currency = $orderModel->getOrderCurrencyCode();
+        $baseCurrency = $orderModel->getBaseCurrencyCode();
         return [
-            'base_grand_total' => ['value' => $invoiceModel->getBaseGrandTotal(), 'currency' => $currency],
+            'base_grand_total' => ['value' => $invoiceModel->getBaseGrandTotal(), 'currency' => $baseCurrency],
             'grand_total' => ['value' =>  $invoiceModel->getGrandTotal(), 'currency' => $currency],
             'subtotal' => ['value' =>  $invoiceModel->getSubtotal(), 'currency' => $currency],
             'total_tax' => ['value' =>  $invoiceModel->getTaxAmount(), 'currency' => $currency],
@@ -99,7 +100,7 @@ class InvoiceTotal implements ResolverInterface
                     'value' => $invoiceModel->getShippingAmount() ?? 0,
                     'currency' => $currency
                 ],
-                'discounts' => $this->getShippingDiscountDetails($invoiceModel),
+                'discounts' => $this->getShippingDiscountDetails($invoiceModel, $orderModel),
                 'taxes' => $this->formatTaxes(
                     $orderModel,
                     $this->shippingTaxCalculator->calculateShippingTaxes($orderModel, $invoiceModel),
@@ -111,20 +112,25 @@ class InvoiceTotal implements ResolverInterface
     /**
      * Return information about an applied discount on shipping
      *
-     * @param InvoiceInterface $invoice
+     * @param InvoiceInterface $invoiceModel
+     * @param OrderInterface $orderModel
      * @return array
      */
-    private function getShippingDiscountDetails(InvoiceInterface $invoice)
+    private function getShippingDiscountDetails(InvoiceInterface $invoiceModel, OrderInterface $orderModel): array
     {
+        $invoiceShippingAmount = (float)$invoiceModel->getShippingAmount();
+        $orderShippingAmount = (float)$orderModel->getShippingAmount();
+        $calculatedShippingRatioFromOriginal = $invoiceShippingAmount != 0 && $orderShippingAmount != 0 ?
+            ($invoiceShippingAmount / $orderShippingAmount) : 0;
+        $orderShippingDiscount = (float)$orderModel->getShippingDiscountAmount();
+        $calculatedInvoiceShippingDiscount = $orderShippingDiscount * $calculatedShippingRatioFromOriginal;
         $shippingDiscounts = [];
-        if (!($invoice->getDiscountDescription() === null
-             && $invoice->getShippingDiscountTaxCompensationAmount() == 0)) {
+        if ($calculatedInvoiceShippingDiscount != 0) {
             $shippingDiscounts[] =
                 [
-                    'label' => $invoice->getDiscountDescription() ?? __('Discount'),
                     'amount' => [
-                        'value' => abs($invoice->getShippingDiscountTaxCompensationAmount()),
-                        'currency' => $invoice->getOrderCurrencyCode()
+                        'value' => sprintf('%.2f', abs($calculatedInvoiceShippingDiscount)),
+                        'currency' => $invoiceModel->getOrderCurrencyCode()
                     ]
                 ];
         }
@@ -137,7 +143,7 @@ class InvoiceTotal implements ResolverInterface
      * @param InvoiceInterface $invoice
      * @return array
      */
-    private function getDiscountDetails(InvoiceInterface $invoice)
+    private function getDiscountDetails(InvoiceInterface $invoice): array
     {
         $discounts = [];
         if (!($invoice->getDiscountDescription() === null && $invoice->getDiscountAmount() == 0)) {
@@ -159,7 +165,7 @@ class InvoiceTotal implements ResolverInterface
      * @param array $appliedTaxes
      * @return array
      */
-    private function formatTaxes(OrderInterface $order, array $appliedTaxes)
+    private function formatTaxes(OrderInterface $order, array $appliedTaxes): array
     {
         $taxes = [];
         foreach ($appliedTaxes as $appliedTax) {
