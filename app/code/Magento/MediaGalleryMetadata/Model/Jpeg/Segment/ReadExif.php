@@ -41,14 +41,44 @@ class ReadExif implements ReadMetadataInterface
      */
     public function execute(FileInterface $file): MetadataInterface
     {
+        if (!is_callable('exif_read_data')) {
+            throw new LocalizedException(
+                __('exif_read_data() must be enabled in php configuration')
+            );
+        }
+
+        foreach ($file->getSegments() as $segment) {
+            if ($this->isExifSegment($segment)) {
+                return $this->getExifData($file->getPath());
+            }
+        }
+
+        return $this->metadataFactory->create([
+            'title' => null,
+            'description' => null,
+            'keywords' => null
+        ]);
+    }
+
+    /**
+     * Parese exif data from segment
+     *
+     * @param string $filePath
+     */
+    private function getExifData(string $filePath): MetadataInterface
+    {
         $title = null;
         $description = null;
         $keywords = [];
 
-        foreach ($file->getSegments() as $segment) {
-            if ($this->isExifSegment($segment)) {
-            }
+        $data = exif_read_data($filePath);
+
+        if ($data) {
+            $title = isset($data['DocumentName']) ? $data['DocumentName'] : null;
+            $description = isset($data['ImageDescription']) ? $data['ImageDescription'] : null;
+            $keywords = '';
         }
+
         return $this->metadataFactory->create([
             'title' => $title,
             'description' => $description,
