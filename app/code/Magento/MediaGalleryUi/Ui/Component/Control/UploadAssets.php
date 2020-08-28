@@ -36,16 +36,18 @@ class UploadAssets implements ButtonProviderInterface
      */
     public function getButtonData()
     {
-        if (!$this->authorization->isAllowed(self::ACL_UPLOAD_ASSETS)) {
-            return [];
-        }
-
-        return [
+        $buttonData = [
             'label' => __('Upload Image'),
             'disabled' => 'disabled',
             'on_click' => 'jQuery("#image-uploader-input").click();',
             'class' => 'action-default scalable add media-gallery-actions-buttons',
             'sort_order' => 20,
         ];
+
+        if (!$this->authorization->isAllowed(self::ACL_UPLOAD_ASSETS)) {
+            $buttonData['disabled'] = 'disabled';
+        }
+
+        return $buttonData;
     }
 }
