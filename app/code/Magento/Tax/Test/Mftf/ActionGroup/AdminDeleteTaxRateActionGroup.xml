@@ -10,19 +10,9 @@
               xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/actionGroupSchema.xsd">
     <actionGroup name="AdminDeleteTaxRateActionGroup">
         <annotations>
-            <description>Goes to the Admin Tax Rate grid page. Deletes the provided Tax Rate Code.</description>
+            <description>Delete Tax Rate.</description>
         </annotations>
-        <arguments>
-            <argument name="taxRateCode" type="string"/>
-        </arguments>
-
-        <click selector="{{AdminDataGridHeaderSection.clearFilters}}" stepKey="clickClearFilters"/>
-        <fillField selector="{{AdminTaxRateGridSection.filterByTaxIdentifier}}" userInput="{{taxRateCode}}" stepKey="fillNameFilter"/>
-        <click selector="{{AdminTaxRateGridSection.search}}" stepKey="clickSearch"/>
-        <waitForPageLoad stepKey="waitForTaxRuleSearch"/>
-        <click selector="{{AdminTaxRateGridSection.nthRow('1')}}" stepKey="clickFirstRow"/>
-        <waitForPageLoad stepKey="waitForPageLoad"/>
-        <click selector="{{AdminTaxRateFormSection.deleteRate}}" stepKey="clickDeleteRate"/>
-        <click selector="{{AdminTaxRateFormSection.ok}}" stepKey="clickOk"/>
+        <click selector="{{AdminMainActionsSection.delete}}" stepKey="clickDeleteRate"/>
+        <click selector="{{AdminConfirmationModalSection.ok}}" stepKey="clickOk"/>
     </actionGroup>
 </actionGroups>
