@@ -10,6 +10,8 @@ namespace Magento\Framework\Setup;
  * Interface to Log Message in Setup
  *
  * @api
+ * @deprecared
+ *
  * @since 100.0.2
  */
 interface LoggerInterface
@@ -53,12 +55,4 @@ interface LoggerInterface
      * @return void
      */
     public function logMeta($message);
-
-    /**
-     * Logs meta information in the current line
-     *
-     * @param string $message
-     * @return void
-     */
-    public function logMetaInline($message);
 }
