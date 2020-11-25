@@ -2389,16 +2389,21 @@ function doCache(){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -2923,16 +2928,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -3236,16 +3246,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -3303,16 +3318,21 @@ function doCache(){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -3574,16 +3594,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -3998,16 +4023,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -4319,16 +4349,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -5096,16 +5131,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -5635,16 +5675,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -6204,16 +6249,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -7345,16 +7395,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -8682,16 +8737,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -9171,16 +9231,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -10338,16 +10403,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -11078,16 +11148,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -11559,16 +11634,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -12337,16 +12417,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -13115,16 +13200,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -13594,12 +13684,12 @@ vars.put("attribute_set_filter", new String(encodedBytes));
       <stringProp name="BeanShellSampler.query">import org.apache.jmeter.samplers.SampleResult;
 import java.util.Random;
 Random random = new Random();
+int number1;
 
 if (${seedForRandom} &gt; 0) {
     random.setSeed(${seedForRandom});
 }
 number = random.nextInt(props.get("simple_products_list_for_edit").size());
-number1 = random.nextInt(props.get("simple_products_list_for_edit").size());
 
 simpleList = props.get("simple_products_list_for_edit").get(number);
 vars.put("simple_product_1_id", simpleList.get("id"));
@@ -20041,16 +20131,21 @@ function addConfigurableMatrix(attributes) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -20420,7 +20515,7 @@ vars.put("admin_user", adminUser);
                         if (categoryList.size() &gt; 1) {
 	                        do {
 	                            int index = randomGenerator.nextInt(categoryList.size());
-	                            newCategoryId = categoryList.get(index).parseInt();
+	                            newCategoryId = Integer.parseInt(categoryList.get(index));
 	                        } while (categoryId == newCategoryId);
 
                             vars.put("category_additional", newCategoryId.toString());
@@ -22556,16 +22651,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -23448,16 +23548,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -24226,16 +24331,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -24484,7 +24594,6 @@ vars.put("admin_user", adminUser);
 import java.util.Random;
 Random random = new Random();
 
-int number1 = 1;
 if (${seedForRandom} &gt; 0) {
   random.setSeed(${seedForRandom});
 }
@@ -25566,16 +25675,21 @@ catch (java.lang.Exception e) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -25669,16 +25783,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -25788,16 +25907,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -25956,16 +26080,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -26074,16 +26203,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -26605,16 +26739,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -27042,16 +27181,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -27559,16 +27703,21 @@ vars.put("adminImportFilePath", filepath);  </stringProp>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -28076,16 +28225,21 @@ vars.put("adminImportFilePath", filepath);  </stringProp>
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -28179,16 +28333,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -28360,16 +28519,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -28624,16 +28788,21 @@ if (testLabel
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -29669,16 +29838,21 @@ vars.put("new_parent_category_id", props.get("admin_category_ids_list").get(cate
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -30354,16 +30528,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -32504,16 +32683,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -33416,16 +33600,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -33994,12 +34183,12 @@ vars.put("attribute_set_filter", new String(encodedBytes));
       <stringProp name="BeanShellSampler.query">import org.apache.jmeter.samplers.SampleResult;
 import java.util.Random;
 Random random = new Random();
+int number1;
 
 if (${seedForRandom} &gt; 0) {
     random.setSeed(${seedForRandom});
 }
 number = random.nextInt(props.get("simple_products_list_for_edit").size());
-number1 = random.nextInt(props.get("simple_products_list_for_edit").size());
 
 simpleList = props.get("simple_products_list_for_edit").get(number);
 vars.put("simple_product_1_id", simpleList.get("id"));
@@ -39623,16 +39812,21 @@ if (name == null) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -39745,16 +39939,21 @@ vars.putObject("category", categories[number]);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -39869,16 +40068,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -39993,16 +40197,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40117,16 +40326,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40241,16 +40455,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40384,16 +40603,21 @@ if (totalCount == null) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40532,16 +40756,21 @@ function assertCategoryChildren(category, response) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40679,16 +40908,21 @@ function assertCategoryChildren(category, response) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40827,16 +41061,21 @@ if(response.data.categoryList.length !== 4){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -40975,16 +41214,21 @@ if(response.data.categories.items.length !== 4){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41071,16 +41315,21 @@ if(response.data.categories.items.length != 20){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41194,16 +41443,21 @@ vars.putObject("category", categories[number]);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41314,16 +41568,21 @@ vars.put("cms_page_id", cmsPages[number].id);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41436,16 +41695,21 @@ vars.putObject("category", categories[number]);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41548,16 +41812,21 @@ vars.putObject("randomIntGenerator", random);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41699,16 +41968,21 @@ vars.putObject("randomIntGenerator", random);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -41889,16 +42163,21 @@ vars.putObject("randomIntGenerator", random);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -42079,16 +42358,21 @@ vars.putObject("randomIntGenerator", random);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -42251,16 +42535,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -42471,16 +42760,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -42729,16 +43023,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -43035,16 +43334,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -43294,16 +43598,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -43601,16 +43910,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -43859,16 +44173,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -44165,16 +44484,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -44392,16 +44716,21 @@ vars.put("coupon_code", coupons[number].code);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -44658,16 +44987,21 @@ vars.put("coupon_code", coupons[number].code);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -45170,16 +45504,21 @@ vars.put("cms_page_id", cmsPages[number].id);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -45809,16 +46148,21 @@ function doCache(){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -46122,16 +46466,21 @@ vars.put("product_sku", product.get("sku"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -46189,16 +46538,21 @@ function doCache(){
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -46460,16 +46814,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -46884,16 +47243,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -47205,16 +47569,21 @@ vars.put("product_url_key", product);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -47982,16 +48351,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -48521,16 +48895,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -49090,16 +49469,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -50231,16 +50615,21 @@ vars.put("totalProductsAdded", String.valueOf(productsAdded));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -51568,16 +51957,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -52291,16 +52685,21 @@ customerUserList.add(vars.get("customer_email"));
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -52772,16 +53171,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -53550,16 +53954,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -54328,16 +54737,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -54807,12 +55221,12 @@ vars.put("attribute_set_filter", new String(encodedBytes));
       <stringProp name="BeanShellSampler.query">import org.apache.jmeter.samplers.SampleResult;
 import java.util.Random;
 Random random = new Random();
+int number1;
 
 if (${seedForRandom} &gt; 0) {
     random.setSeed(${seedForRandom});
 }
 number = random.nextInt(props.get("simple_products_list_for_edit").size());
-number1 = random.nextInt(props.get("simple_products_list_for_edit").size());
 
 simpleList = props.get("simple_products_list_for_edit").get(number);
 vars.put("simple_product_1_id", simpleList.get("id"));
@@ -61254,16 +61668,21 @@ function addConfigurableMatrix(attributes) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -61633,7 +62052,7 @@ vars.put("admin_user", adminUser);
                         if (categoryList.size() &gt; 1) {
 	                        do {
 	                            int index = randomGenerator.nextInt(categoryList.size());
-	                            newCategoryId = categoryList.get(index).parseInt();
+	                            newCategoryId = Integer.parseInt(categoryList.get(index));
 	                        } while (categoryId == newCategoryId);
 
                             vars.put("category_additional", newCategoryId.toString());
@@ -63752,16 +64171,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -64644,16 +65068,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -65422,16 +65851,21 @@ vars.put("grid_pages_count_filtered", pageCount);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -65680,7 +66114,6 @@ vars.put("admin_user", adminUser);
 import java.util.Random;
 Random random = new Random();
 
-int number1 = 1;
 if (${seedForRandom} &gt; 0) {
   random.setSeed(${seedForRandom});
 }
@@ -66745,16 +67178,21 @@ catch (java.lang.Exception e) {
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -67790,16 +68228,21 @@ vars.put("new_parent_category_id", props.get("admin_category_ids_list").get(cate
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -68475,16 +68918,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
@@ -70625,16 +71073,21 @@ vars.put("admin_user", adminUser);
     <hashTree>
         <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Test Label" enabled="true">
             <stringProp name="script">
-var testLabel = "${testLabel}" ? " (${testLabel})" : "";
-if (testLabel
-    &amp;&amp; sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy'
-) {
-    if (sampler.getName().indexOf(testLabel) == -1) {
-       sampler.setName(sampler.getName() + testLabel);
-    }
-} else if (sampler.getName().indexOf("SetUp - ") == -1) {
-    sampler.setName("SetUp - " + sampler.getName());
-}
+var tmpLabel = vars.get("testLabel")
+if (tmpLabel) {
+ var testLabel = " (" + tmpLabel + ")"
+     if (sampler.getClass().getName() == 'org.apache.jmeter.protocol.http.sampler.HTTPSamplerProxy') {
+         if (sampler.getName().indexOf(testLabel) == -1) {
+             sampler.setName(sampler.getName() + testLabel);
+         }
+     } else if (sampler.getName().indexOf("SetUp - ") == -1) {
+         sampler.setName("SetUp - " + sampler.getName());
+     }
+ } else {
+ 	testLabel = ""
+ }
+
+
             </stringProp>
             <stringProp name="scriptLanguage">javascript</stringProp>
         <stringProp name="TestPlan.comments">tool/fragments/_system/setup_label.jmx</stringProp></JSR223PreProcessor>
