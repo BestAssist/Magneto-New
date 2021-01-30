@@ -8,9 +8,10 @@ declare(strict_types=1);
 
 namespace Magento\Framework\Jwt\Header;
 
+use Magento\Framework\Jwt\Jwe\JweHeaderParameterInterface;
 use Magento\Framework\Jwt\Jws\JwsHeaderParameterInterface;
 
-class PrivateHeaderParameter implements JwsHeaderParameterInterface
+class PrivateHeaderParameter implements JwsHeaderParameterInterface, JweHeaderParameterInterface
 {
     /**
      * @var string
