@@ -70,7 +70,7 @@ class JwsSignatureJwks implements JwsSignatureSettingsInterface
     private function validateJwk(Jwk $jwk): void
     {
         if ($jwk->getPublicKeyUse() === Jwk::PUBLIC_KEY_USE_ENCRYPTION) {
-            throw new EncryptionException('JWK is meant for JWEs');
+            throw new EncryptionException('JWK is not meant for JWSs');
         }
     }
 }
