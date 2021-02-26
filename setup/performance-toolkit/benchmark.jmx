@@ -104,6 +104,16 @@
             <stringProp name="Argument.value">${__P(combinedBenchmarkPoolUsers,0)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="restAPIcombinedBenchmarkPoolUsers" elementType="Argument">
+            <stringProp name="Argument.name">restAPIcombinedBenchmarkPoolUsers</stringProp>
+            <stringProp name="Argument.value">${__P(restAPIcombinedBenchmarkPoolUsers,0)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="graphQLcombinedBenchmarkPoolUsers" elementType="Argument">
+            <stringProp name="Argument.name">graphQLcombinedBenchmarkPoolUsers</stringProp>
+            <stringProp name="Argument.value">${__P(graphQLcombinedBenchmarkPoolUsers,0)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
           <elementProp name="accountManagementPercentage" elementType="Argument">
             <stringProp name="Argument.name">accountManagementPercentage</stringProp>
             <stringProp name="Argument.value">${__P(accountManagementPercentage,0)}</stringProp>
