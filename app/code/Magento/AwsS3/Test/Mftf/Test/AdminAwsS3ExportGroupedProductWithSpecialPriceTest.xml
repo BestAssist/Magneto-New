@@ -46,15 +46,23 @@
         </helper>
         <helper class="Magento\AwsS3\Test\Mftf\Helper\S3FileAssertions" method="assertFileContainsString" stepKey="assertExportFileContainsFirstSimpleProduct">
             <argument name="filePath">import_export/export/{$grabNameFile}</argument>
-            <argument name="text">$$createFirstSimpleProduct.sku$$</argument>
+            <argument name="text">$$createFirstSimpleProduct.name$$</argument>
         </helper>
         <helper class="Magento\AwsS3\Test\Mftf\Helper\S3FileAssertions" method="assertFileContainsString" stepKey="assertExportFileContainsSecondSimpleProduct">
             <argument name="filePath">import_export/export/{$grabNameFile}</argument>
-            <argument name="text">$$createSecondSimpleProduct.sku$$</argument>
+            <argument name="text">$$createSecondSimpleProduct.name$$</argument>
         </helper>
         <helper class="Magento\AwsS3\Test\Mftf\Helper\S3FileAssertions" method="assertFileContainsString" stepKey="assertExportFileContainsGroupedProduct">
             <argument name="filePath">import_export/export/{$grabNameFile}</argument>
-            <argument name="text">$$createGroupedProduct.sku$$</argument>
+            <argument name="text">$$createGroupedProduct.name$$</argument>
+        </helper>
+        <helper class="Magento\AwsS3\Test\Mftf\Helper\S3FileAssertions" method="assertFileContainsString" stepKey="assertExportFileContainsFirstChildGroupedProduct">
+            <argument name="filePath">import_export/export/{$grabNameFile}</argument>
+            <argument name="text">$$createFirstSimpleProduct.sku$$=$$createFirstSimpleProduct.quantity$$</argument>
+        </helper>
+        <helper class="Magento\AwsS3\Test\Mftf\Helper\S3FileAssertions" method="assertFileContainsString" stepKey="assertExportFileContainsSecondChildGroupedProduct">
+            <argument name="filePath">import_export/export/{$grabNameFile}</argument>
+            <argument name="text">$$createSecondSimpleProduct.sku$$=$$createSecondSimpleProduct.quantity$$</argument>
         </helper>
 
         <!-- Delete Export File -->
