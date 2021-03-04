@@ -78017,27 +78017,14 @@ vars.put("admin_user", adminUser);
     <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Admin Create Order" enabled="true"/>
     <hashTree>
       <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Arguments" enabled="true">
-        <stringProp name="TestPlan.comments">tool/fragments/ee/admin_create_order/admin_create_order.jmx</stringProp>
+        <stringProp name="TestPlan.comments">tool/fragments/ce/admin_create_order/admin_create_order.jmx</stringProp>
         <stringProp name="BeanShellSampler.query">import org.apache.jmeter.samplers.SampleResult;
 import java.util.Random;
 Random random = new Random();
+
 if (${seedForRandom} &gt; 0) {
   random.setSeed(${seedForRandom});
 }
-number = random.nextInt(props.get("simple_products_list").size());
-number1 = random.nextInt(props.get("simple_products_list").size());
-simpleList = props.get("simple_products_list").get(number);
-vars.put("simple_product_1_url_key", simpleList.get("url_key"));
-vars.put("simple_product_1_name", simpleList.get("title"));
-vars.put("simple_product_1_id", simpleList.get("id"));
-
-do {
-    number1 = random.nextInt(props.get("simple_products_list").size());
-} while(number == number1);
-simpleList = props.get("simple_products_list").get(number1);
-vars.put("simple_product_2_url_key", simpleList.get("url_key"));
-vars.put("simple_product_2_name", simpleList.get("title"));
-vars.put("simple_product_2_id", simpleList.get("id"));
 
 number = random.nextInt(props.get("configurable_products_list").size());
 configurableList = props.get("configurable_products_list").get(number);
@@ -78047,6 +78034,21 @@ vars.put("configurable_product_1_id", configurableList.get("id"));
 vars.put("configurable_product_1_sku", configurableList.get("sku"));
 vars.put("configurable_attribute_id", configurableList.get("attribute_id"));
 vars.put("configurable_option_id", configurableList.get("attribute_option_id"));
+
+number = random.nextInt(props.get("simple_products_list").size());
+simpleList = props.get("simple_products_list").get(number);
+vars.put("simple_product_1_url_key", simpleList.get("url_key"));
+vars.put("simple_product_1_name", simpleList.get("title"));
+vars.put("simple_product_1_id", simpleList.get("id"));
+
+number1 = random.nextInt(props.get("configurable_products_list").size());
+do {
+    number1 = random.nextInt(props.get("simple_products_list").size());
+} while(number == number1);
+simpleList = props.get("simple_products_list").get(number1);
+vars.put("simple_product_2_url_key", simpleList.get("url_key"));
+vars.put("simple_product_2_name", simpleList.get("title"));
+vars.put("simple_product_2_id", simpleList.get("id"));
 
 
 customers_index = 0;
@@ -78767,13 +78769,6 @@ catch (java.lang.Exception e) {
               <boolProp name="HTTPArgument.always_encode">true</boolProp>
               <stringProp name="Argument.name">order[shipping_method]</stringProp>
               <stringProp name="Argument.value">flatrate_flatrate</stringProp>
-              <stringProp name="Argument.metadata">=</stringProp>
-              <boolProp name="HTTPArgument.use_equals">true</boolProp>
-            </elementProp>
-            <elementProp name="giftwrapping[quote][863][design]" elementType="HTTPArgument">
-              <boolProp name="HTTPArgument.always_encode">true</boolProp>
-              <stringProp name="Argument.name">giftwrapping[quote][863][design]</stringProp>
-              <stringProp name="Argument.value"/>
               <stringProp name="Argument.metadata">=</stringProp>
               <boolProp name="HTTPArgument.use_equals">true</boolProp>
             </elementProp>
@@ -102726,27 +102721,14 @@ vars.put("admin_user", adminUser);
     <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Admin Create Order" enabled="true"/>
     <hashTree>
       <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="SetUp - Set Arguments" enabled="true">
-        <stringProp name="TestPlan.comments">tool/fragments/ee/admin_create_order/admin_create_order.jmx</stringProp>
+        <stringProp name="TestPlan.comments">tool/fragments/ce/admin_create_order/admin_create_order.jmx</stringProp>
         <stringProp name="BeanShellSampler.query">import org.apache.jmeter.samplers.SampleResult;
 import java.util.Random;
 Random random = new Random();
+
 if (${seedForRandom} &gt; 0) {
   random.setSeed(${seedForRandom});
 }
-number = random.nextInt(props.get("simple_products_list").size());
-number1 = random.nextInt(props.get("simple_products_list").size());
-simpleList = props.get("simple_products_list").get(number);
-vars.put("simple_product_1_url_key", simpleList.get("url_key"));
-vars.put("simple_product_1_name", simpleList.get("title"));
-vars.put("simple_product_1_id", simpleList.get("id"));
-
-do {
-    number1 = random.nextInt(props.get("simple_products_list").size());
-} while(number == number1);
-simpleList = props.get("simple_products_list").get(number1);
-vars.put("simple_product_2_url_key", simpleList.get("url_key"));
-vars.put("simple_product_2_name", simpleList.get("title"));
-vars.put("simple_product_2_id", simpleList.get("id"));
 
 number = random.nextInt(props.get("configurable_products_list").size());
 configurableList = props.get("configurable_products_list").get(number);
@@ -102756,6 +102738,21 @@ vars.put("configurable_product_1_id", configurableList.get("id"));
 vars.put("configurable_product_1_sku", configurableList.get("sku"));
 vars.put("configurable_attribute_id", configurableList.get("attribute_id"));
 vars.put("configurable_option_id", configurableList.get("attribute_option_id"));
+
+number = random.nextInt(props.get("simple_products_list").size());
+simpleList = props.get("simple_products_list").get(number);
+vars.put("simple_product_1_url_key", simpleList.get("url_key"));
+vars.put("simple_product_1_name", simpleList.get("title"));
+vars.put("simple_product_1_id", simpleList.get("id"));
+
+number1 = random.nextInt(props.get("configurable_products_list").size());
+do {
+    number1 = random.nextInt(props.get("simple_products_list").size());
+} while(number == number1);
+simpleList = props.get("simple_products_list").get(number1);
+vars.put("simple_product_2_url_key", simpleList.get("url_key"));
+vars.put("simple_product_2_name", simpleList.get("title"));
+vars.put("simple_product_2_id", simpleList.get("id"));
 
 
 customers_index = 0;
@@ -103476,13 +103473,6 @@ catch (java.lang.Exception e) {
               <boolProp name="HTTPArgument.always_encode">true</boolProp>
               <stringProp name="Argument.name">order[shipping_method]</stringProp>
               <stringProp name="Argument.value">flatrate_flatrate</stringProp>
-              <stringProp name="Argument.metadata">=</stringProp>
-              <boolProp name="HTTPArgument.use_equals">true</boolProp>
-            </elementProp>
-            <elementProp name="giftwrapping[quote][863][design]" elementType="HTTPArgument">
-              <boolProp name="HTTPArgument.always_encode">true</boolProp>
-              <stringProp name="Argument.name">giftwrapping[quote][863][design]</stringProp>
-              <stringProp name="Argument.value"/>
               <stringProp name="Argument.metadata">=</stringProp>
               <boolProp name="HTTPArgument.use_equals">true</boolProp>
             </elementProp>
