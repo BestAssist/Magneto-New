@@ -3,11 +3,15 @@
  * Copyright © Magento, Inc. All rights reserved.
  * See COPYING.txt for license details.
  */
+declare(strict_types=1);
+
 namespace Magento\ConfigurableProduct\Model\ResourceModel\Attribute;
 
+use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\ConfigurableProduct\Model\ResourceModel\Product\Type\Configurable\Attribute;
 use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
-use Magento\Framework\App\ScopeInterface;
+use Magento\Framework\EntityManager\MetadataPool;
+use Magento\Store\Model\Store;
 
 /**
  * Build select object for retrieving configurable options.
@@ -15,35 +19,31 @@ use Magento\Framework\App\ScopeInterface;
 class OptionSelectBuilder implements OptionSelectBuilderInterface
 {
     /**
-     * Configurable Attribute Resource Model.
-     *
      * @var Attribute
      */
     private $attributeResource;
 
     /**
-     * Option Provider.
-     *
-     * @var OptionProvider
+     * @var MetadataPool
      */
-    private $attributeOptionProvider;
+    private $metadataPool;
 
     /**
      * @param Attribute $attributeResource
-     * @param OptionProvider $attributeOptionProvider
+     * @param MetadataPool $metadataPool
      */
-    public function __construct(Attribute $attributeResource, OptionProvider $attributeOptionProvider)
+    public function __construct(Attribute $attributeResource, MetadataPool $metadataPool)
     {
         $this->attributeResource = $attributeResource;
-        $this->attributeOptionProvider = $attributeOptionProvider;
+        $this->metadataPool = $metadataPool;
     }
 
     /**
      * @inheritdoc
      */
-    public function getSelect(AbstractAttribute $superAttribute, int $productId, ScopeInterface $scope)
+    public function getSelect(AbstractAttribute $superAttribute, int $productId)
     {
-        $productLinkField = $this->attributeOptionProvider->getProductEntityLinkField();
+        $productLinkField = $this->metadataPool->getMetadata(ProductInterface::class)->getLinkField();
         $select = $this->attributeResource->getConnection()->select()->from(
             ['super_attribute' => $this->attributeResource->getTable('catalog_product_super_attribute')],
             [
@@ -55,7 +55,7 @@ class OptionSelectBuilder implements OptionSelectBuilderInterface
             ]
         )->joinInner(
             ['product_entity' => $this->attributeResource->getTable('catalog_product_entity')],
-            "product_entity.{$this->attributeOptionProvider->getProductEntityLinkField()} = super_attribute.product_id",
+            "product_entity.$productLinkField = super_attribute.product_id",
             []
         )->joinInner(
             ['product_link' => $this->attributeResource->getTable('catalog_product_super_link')],
@@ -80,23 +80,13 @@ class OptionSelectBuilder implements OptionSelectBuilderInterface
                 ]
             ),
             []
-        )->joinInner(
-            ['entity_website' => $this->attributeResource->getTable('catalog_product_website')],
-            implode(
-                ' AND ',
-                [
-                    "entity_website.product_id = entity.$productLinkField",
-                    "entity_website.website_id = {$scope->getWebsiteId()}",
-                ]
-            ),
-            []
         )->joinLeft(
             ['attribute_label' => $this->attributeResource->getTable('catalog_product_super_attribute_label')],
             implode(
                 ' AND ',
                 [
                     'super_attribute.product_super_attribute_id = attribute_label.product_super_attribute_id',
-                    'attribute_label.store_id = ' . \Magento\Store\Model\Store::DEFAULT_STORE_ID,
+                    'attribute_label.store_id = ' . Store::DEFAULT_STORE_ID,
                 ]
             ),
             []
@@ -115,34 +105,19 @@ class OptionSelectBuilder implements OptionSelectBuilderInterface
         );
 
         if (!$superAttribute->getSourceModel()) {
-            $select->columns(
-                [
-                    'option_title' => $this->attributeResource->getConnection()->getIfNullSql(
-                        'option_value.value',
-                        'default_option_value.value'
-                    ),
-                    'default_title' => 'default_option_value.value',
-                ]
-            )->joinLeft(
+            $select->joinLeft(
                 ['option_value' => $this->attributeResource->getTable('eav_attribute_option_value')],
                 implode(
                     ' AND ',
                     [
                         'option_value.option_id = entity_value.value',
-                        'option_value.store_id = ' . $scope->getId(),
+                        'option_value.store_id = ' . Store::DEFAULT_STORE_ID,
                     ]
                 ),
-                []
-            )->joinLeft(
-                ['default_option_value' => $this->attributeResource->getTable('eav_attribute_option_value')],
-                implode(
-                    ' AND ',
-                    [
-                        'default_option_value.option_id = entity_value.value',
-                        'default_option_value.store_id = ' . \Magento\Store\Model\Store::DEFAULT_STORE_ID,
-                    ]
-                ),
-                []
+                [
+                    'option_title' => 'option_value.value',
+                    'default_title' => 'option_value.value',
+                ]
             );
         }
 
