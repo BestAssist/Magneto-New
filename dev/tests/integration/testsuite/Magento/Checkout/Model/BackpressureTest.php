@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace Magento\Checkout\Model;
 
-use Magento\Authorization\Model\UserContextInterface;
 use Magento\Checkout\Api\GuestPaymentInformationManagementInterface;
 use Magento\Checkout\Api\PaymentInformationManagementInterface;
 use Magento\Framework\App\Backpressure\ContextInterface;
@@ -53,52 +52,68 @@ class BackpressureTest extends TestCase
     }
 
     /**
-     * Verify that backpressure is configured for guests.
+     * Configured cases.
      *
-     * @return void
-     * @magentoConfigFixture current_store sales/backpressure/enabled 1
-     * @magentoConfigFixture current_store sales/backpressure/limit 100
-     * @magentoConfigFixture current_store sales/backpressure/guest_limit 50
-     * @magentoConfigFixture current_store sales/backpressure/period 60
+     * @return array
      */
-    public function testConfiguredForGuest(): void {
-        $this->identityProvider->method('fetchIdentityType')->willReturn(ContextInterface::IDENTITY_TYPE_IP);
-        $this->identityProvider->method('fetchIdentity')->willReturn('127.0.0.1');
-
-        $context = $this->webapiContextFactory->create(
-            GuestPaymentInformationManagementInterface::class,
-            'savePaymentInformationAndPlaceOrder',
-            '/V1/guest-carts/:cartId/payment-information'
-        );
-        $this->assertEquals(OrderLimitConfigManager::REQUEST_TYPE_ID, $context->getTypeId());
-
-        $limits = $this->limitConfigManager->readLimit($context);
-        $this->assertEquals(50, $limits->getLimit());
-        $this->assertEquals(60, $limits->getPeriod());
+    public function getConfiguredCases(): array
+    {
+        return [
+            'guest' => [
+                ContextInterface::IDENTITY_TYPE_IP,
+                '127.0.0.1',
+                GuestPaymentInformationManagementInterface::class,
+                'savePaymentInformationAndPlaceOrder',
+                '/V1/guest-carts/:cartId/payment-information',
+                50
+            ],
+            'customer' => [
+                ContextInterface::IDENTITY_TYPE_CUSTOMER,
+                '42',
+                PaymentInformationManagementInterface::class,
+                'savePaymentInformationAndPlaceOrder',
+                '/V1/carts/mine/payment-information',
+                100
+            ]
+        ];
     }
 
     /**
-     * Verify that backpressure is configured for customers.
+     * Verify that backpressure is configured for guests.
      *
+     * @param int $identityType
+     * @param string $identity
+     * @param string $service
+     * @param string $method
+     * @param string $endpoint
+     * @param int $expectedLimit
      * @return void
+     * @dataProvider getConfiguredCases
      * @magentoConfigFixture current_store sales/backpressure/enabled 1
      * @magentoConfigFixture current_store sales/backpressure/limit 100
      * @magentoConfigFixture current_store sales/backpressure/guest_limit 50
      * @magentoConfigFixture current_store sales/backpressure/period 60
      */
-    public function testConfiguredForCustomer(): void {
-        $this->identityProvider->method('fetchIdentityType')->willReturn(ContextInterface::IDENTITY_TYPE_CUSTOMER);
-        $this->identityProvider->method('fetchIdentity')->willReturn('42');
+    public function testConfigured(
+        int $identityType,
+        string $identity,
+        string $service,
+        string $method,
+        string $endpoint,
+        int $expectedLimit
+    ): void {
+        $this->identityProvider->method('fetchIdentityType')->willReturn($identityType);
+        $this->identityProvider->method('fetchIdentity')->willReturn($identity);
 
         $context = $this->webapiContextFactory->create(
-            PaymentInformationManagementInterface::class,
-            'savePaymentInformationAndPlaceOrder',
-            '/V1/carts/mine/payment-information'
+            $service,
+            $method,
+            $endpoint
         );
         $this->assertEquals(OrderLimitConfigManager::REQUEST_TYPE_ID, $context->getTypeId());
 
         $limits = $this->limitConfigManager->readLimit($context);
-        $this->assertEquals(100, $limits->getLimit());
+        $this->assertEquals($expectedLimit, $limits->getLimit());
         $this->assertEquals(60, $limits->getPeriod());
     }
 }
