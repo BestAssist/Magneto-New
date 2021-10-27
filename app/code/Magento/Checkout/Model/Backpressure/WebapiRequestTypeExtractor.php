@@ -9,18 +9,19 @@ declare(strict_types=1);
 namespace Magento\Checkout\Model\Backpressure;
 
 use Magento\Framework\Webapi\Backpressure\BackpressureRequestTypeExtractorInterface;
+use Magento\Quote\Model\Backpressure\OrderLimitConfigManager;
 
 /**
  * Identifies which checkout related functionality needs backpressure management.
  */
 class WebapiRequestTypeExtractor implements BackpressureRequestTypeExtractorInterface
 {
-    private CheckoutLimitConfigManager $config;
+    private OrderLimitConfigManager $config;
 
     /**
-     * @param CheckoutLimitConfigManager $config
+     * @param OrderLimitConfigManager $config
      */
-    public function __construct(CheckoutLimitConfigManager $config)
+    public function __construct(OrderLimitConfigManager $config)
     {
         $this->config = $config;
     }
@@ -31,7 +32,7 @@ class WebapiRequestTypeExtractor implements BackpressureRequestTypeExtractorInte
     public function extract(string $service, string $method, string $endpoint): ?string
     {
         if ($method === 'savePaymentInformationAndPlaceOrder' && $this->config->isEnforcementEnabled()) {
-            return CheckoutLimitConfigManager::REQUEST_TYPE_ID;
+            return OrderLimitConfigManager::REQUEST_TYPE_ID;
         }
 
         return null;
