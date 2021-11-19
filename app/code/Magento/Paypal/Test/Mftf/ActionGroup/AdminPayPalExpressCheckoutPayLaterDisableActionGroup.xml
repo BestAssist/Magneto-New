@@ -10,16 +10,16 @@
               xsi:noNamespaceSchemaLocation="urn:magento:mftf:Test/etc/actionGroupSchema.xsd">
     <actionGroup name="AdminPayPalExpressCheckoutPayLaterDisableActionGroup">
         <annotations>
-            <description>Goes to the 'Configuration' page for 'Payment Methods'. Disable Paylater option.</description>
+            <description>Goes to the 'Configuration' page for 'Payment Methods'. Disable Pay later option.</description>
         </annotations>
         <arguments>
             <argument name="countryCode" type="string" defaultValue="us"/>
         </arguments>
-        <amOnPage url="{{AdminConfigPaymentMethodsPage.url}}" stepKey="navigateToPaymentPayLaterConfigurationPage"/>
-        <waitForPageLoad stepKey="waitForPageLoadOnPayLater"/>
-        <click selector="{{PayPalExpressCheckoutConfigSection.configureBtn(countryCode)}}" stepKey="clickPayPalConfigureBtnForPayLater"/>
-        <selectOption selector="{{PayPalExpressCheckoutConfigSection.enablePaylater(countryCode)}}" userInput="No" stepKey="disablePaylater"/>
-        <click selector="{{AdminConfigSection.saveButton}}" stepKey="saveConfig"/>
+        <amOnPage url="{{AdminConfigPaymentMethodsPage.url}}" stepKey="navigateToPaymentConfigurationPage"/>
         <waitForPageLoad stepKey="waitForPageLoad1"/>
+        <click selector="{{PayPalExpressCheckoutConfigSection.configureBtn(countryCode)}}" stepKey="clickPayPalConfigureBtn"/>
+        <selectOption selector="{{PayPalExpressCheckoutConfigSection.enablePayLater(countryCode)}}" userInput="No" stepKey="disablePayLater"/>
+        <click selector="{{AdminConfigSection.saveButton}}" stepKey="saveConfig5"/>
+        <waitForPageLoad stepKey="waitForPageLoad2"/>
     </actionGroup>
 </actionGroups>
