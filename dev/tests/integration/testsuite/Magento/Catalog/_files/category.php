@@ -19,7 +19,7 @@ $category->setId(
 )->setLevel(
     2
 )->setAvailableSortBy(
-    ['position', 'name', 'price']
+    ['position', 'name']
 )->setDefaultSortBy(
     'name'
 )->setIsActive(
