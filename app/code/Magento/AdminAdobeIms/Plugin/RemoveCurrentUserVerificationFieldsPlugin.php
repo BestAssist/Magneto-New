@@ -14,7 +14,9 @@ use Magento\Framework\Data\Form\Element\AbstractElement;
 
 class RemoveCurrentUserVerificationFieldsPlugin
 {
-    /** @var ImsConfig */
+    /**
+     * @var ImsConfig
+     */
     private ImsConfig $imsConfig;
 
     /**
@@ -31,6 +33,7 @@ class RemoveCurrentUserVerificationFieldsPlugin
      * @param callable $proceed
      * @param AbstractElement $element
      * @param bool $after
+     * @SuppressWarnings(PHPMD.UnusedLocalVariable)
      */
     public function aroundAddElement(Form $subject, callable $proceed, AbstractElement $element, $after = false)
     {
