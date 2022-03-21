@@ -20,7 +20,9 @@ define([
                 }
             };
 
-            window.deleteConfirm(params.message, params.url, postData);
+            if ($.validator.validateElement($('[name="current_password"]'))) {
+                window.deleteConfirm(params.message, params.url, postData);
+            }
         });
     };
 });
