@@ -61811,7 +61811,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute code 1" enabled="true">
         <stringProp name="VAR">attribute_code_1</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[1].attribute_code</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[1].request_var</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -61819,7 +61819,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute value 1" enabled="true">
         <stringProp name="VAR">attribute_value_1</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[1].options[0].value</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[1].filter_items[0].value_string</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -61827,7 +61827,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute code 2" enabled="true">
         <stringProp name="VAR">attribute_code_2</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[2].attribute_code</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[2].request_var</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -61835,7 +61835,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute value 2" enabled="true">
         <stringProp name="VAR">attribute_value_2</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[2].options[0].value</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[2].filter_items[0].value_string</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -62077,7 +62077,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute code 1" enabled="true">
         <stringProp name="VAR">attribute_code_1</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[1].attribute_code</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[1].request_var</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -62085,7 +62085,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute value 1" enabled="true">
         <stringProp name="VAR">attribute_value_1</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[1].options[0].value</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[1].filter_items[0].value_string</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -62093,7 +62093,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute code 2" enabled="true">
         <stringProp name="VAR">attribute_code_2</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[2].attribute_code</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[2].request_var</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
@@ -62101,7 +62101,7 @@ if (totalCount == null) {
       <hashTree/>
       <com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.gui.JSONPathExtractorGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonpathextractor.JSONPathExtractor" testname="Extract attribute value 2" enabled="true">
         <stringProp name="VAR">attribute_value_2</stringProp>
-        <stringProp name="JSONPATH">$.data.products.aggregations[2].options[0].value</stringProp>
+        <stringProp name="JSONPATH">$.data.products.filters[2].filter_items[0].value_string</stringProp>
         <stringProp name="DEFAULT"/>
         <stringProp name="VARIABLE"/>
         <stringProp name="SUBJECT">BODY</stringProp>
