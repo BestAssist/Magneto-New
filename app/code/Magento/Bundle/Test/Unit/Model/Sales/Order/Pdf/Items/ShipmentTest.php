@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
 use Zend_Pdf_Page;
 
 /**
- * Covers bundle order item invoice print logic
+ * Test for the vertical alignment of the printed elements of the shipment PDF
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
 class ShipmentTest extends TestCase
