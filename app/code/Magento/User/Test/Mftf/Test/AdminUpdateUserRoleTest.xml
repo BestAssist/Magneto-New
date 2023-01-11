@@ -19,7 +19,7 @@
             <group value="user"/>
             <group value="mtf_migrated"/>
             <skip>
-                <issueId value="AC-7467"/>
+                <issueId value="DEPRECATED">Use AdminUpdateUserRoleNewTest instead</issueId>
             </skip>
         </annotations>
         <before>
