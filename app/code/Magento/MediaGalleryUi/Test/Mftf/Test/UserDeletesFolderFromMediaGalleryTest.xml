@@ -16,6 +16,9 @@
             <description value="User deletes folder from Media Gallery"/>
             <severity value="CRITICAL"/>
             <group value="media_gallery_ui"/>
+            <skip>
+                <issueId value="DEPRECATED">Use UserDeletesFolderFromMediaGalleryNewTest instead.</issueId>
+            </skip>
         </annotations>
         <before>
             <!-- Step1 Login as Admin -->
