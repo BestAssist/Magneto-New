@@ -33,8 +33,7 @@ define([
          * @return {jQuery.Deferred}
          */
         saveShippingInformation: function () {
-            var payload,
-                email;
+            var payload;
 
             if (!quote.billingAddress() && quote.shippingAddress().canUseForBilling()) {
                 selectBillingAddressAction(quote.shippingAddress());
@@ -50,7 +49,6 @@ define([
             };
 
             payloadExtender(payload);
-
             fullScreenLoader.startLoader();
 
             return storage.post(
@@ -59,12 +57,7 @@ define([
             ).done(
                 function (response) {
                     quote.setTotals(response.totals);
-                    email = quote.shippingAddress().email;
-
-                    if (!_.isUndefined(email) && email) {
-                        paymentService.setPaymentMethods(methodConverter(response['payment_methods']));
-                    }
-
+                    paymentService.setPaymentMethods(methodConverter(response['payment_methods']));
                     fullScreenLoader.stopLoader();
                 }
             ).fail(
