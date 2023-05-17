@@ -25,8 +25,7 @@ interface KeyFactorProviderInterface
      * Returns the runtime value that should be used as factor.
      *
      * @param ContextInterface $context
-     * @param array|null $parentResolverData
      * @return string
      */
-    public function getFactorValue(ContextInterface $context, ?array $parentResolverData = null): string;
+    public function getFactorValue(ContextInterface $context): string;
 }
