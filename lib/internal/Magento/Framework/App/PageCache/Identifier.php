@@ -11,7 +11,7 @@ use Magento\Framework\Serialize\Serializer\Json;
 /**
  * Page unique identifier
  */
-class Identifier
+class Identifier implements IdentifierInterface
 {
     /**
      * @var \Magento\Framework\App\Request\Http
@@ -48,7 +48,7 @@ class Identifier
      *
      * @return string
      */
-    public function getValue()
+    public function getValue(): string
     {
         $data = [
             $this->request->isSecure(),
