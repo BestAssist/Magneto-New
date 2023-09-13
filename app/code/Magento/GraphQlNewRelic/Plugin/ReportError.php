@@ -7,7 +7,8 @@ declare(strict_types=1);
 
 namespace Magento\GraphQlNewRelic\Plugin;
 
-use Magento\Framework\GraphQl\Exception\ExceptionFormatter;
+use GraphQL\Error\Error;
+use Magento\Framework\GraphQl\Query\ErrorHandler;
 use Magento\NewRelicReporting\Model\NewRelicWrapper;
 
 /**
@@ -24,18 +25,17 @@ class ReportError
     /**
      * Sends error from GraphQL to New Relic
      *
-     * @param ExceptionFormatter $subject
-     * @param \Throwable $exception
-     * @param string|null $internalErrorMessage
+     * @param ErrorHandler $subject
+     * @param Error[] $errors
+     * @param callable $formatter
      * @return null
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function beforeCheck(
-        ExceptionFormatter $subject,
-        \Throwable $exception,
-        string $internalErrorMessage= null
+    public function beforeHandle(ErrorHandler $subject, array $errors, callable $formatter
     ): null {
-        $this->newRelicWrapper->reportError($exception);
+        if (!empty($errors)) {
+            $this->newRelicWrapper->reportError($errors[0]); // Note: We only log the first error because performance
+        }
         return null;
     }
 }
