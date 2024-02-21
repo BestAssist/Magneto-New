@@ -11,19 +11,19 @@ namespace Magento\TestFramework\Event;
 
 use ReflectionMethod;
 use PHPUnit\Event\Test\PreparationStartedSubscriber;
+use Magento\TestFramework\Helper\Bootstrap;
 
 final class PhpUnitExtensionSubsscriber implements PreparationStartedSubscriber
 {
     public function notify(\PHPUnit\Event\Test\PreparationStarted $event): void{
-        $subscribers[] = new \Magento\TestFramework\Event\Transaction(
-            new \Magento\TestFramework\EventManager(
-                [
-                    new \Magento\TestFramework\Annotation\DbIsolation(),
-                    new \Magento\TestFramework\Annotation\DataFixture(),
-                ]
-            )
-        );
-        $eventManager = new \Magento\TestFramework\EventManager($subscribers);
-        $eventManager->fireEvent('startTest', [new \Magento\AdobeStockAsset\Test\Integration\Model\AssetRepositoryTest($methodName)]);
+        $className = $event->test()->className();
+        $methodName = $event->test()->methodName();
+
+        $objectManager = Bootstrap::getObjectManager();
+        $assetRepo = $objectManager->create($className, ['name' => $methodName]);
+
+        $mageEvent = \Magento\TestFramework\Event\Magento::getDefaultEventManager();
+//        $mageEvent->fireEvent('startTest', [new \Magento\AdobeStockAsset\Test\Integration\Model\AssetRepositoryTest($methodName)]);
+        $mageEvent->fireEvent('startTest', [$assetRepo]);
     }
 }
