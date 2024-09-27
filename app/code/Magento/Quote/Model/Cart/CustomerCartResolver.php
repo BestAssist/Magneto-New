@@ -14,7 +14,6 @@ use Magento\Quote\Model\Quote;
 use Magento\Quote\Model\QuoteIdMaskFactory;
 use Magento\Quote\Model\QuoteIdToMaskedQuoteIdInterface;
 use Magento\Quote\Model\ResourceModel\Quote\QuoteIdMask as QuoteIdMaskResourceModel;
-use Magento\Quote\Model\CreateEmptyCartForCustomerWithoutCountryValidation;
 
 /**
  * Get customer cart or create empty cart. Ensure mask_id is created
@@ -42,29 +41,21 @@ class CustomerCartResolver
     private $quoteIdToMaskedQuoteId;
 
     /**
-     * @var CreateEmptyCartForCustomerWithoutCountryValidation
-     */
-    private $createEmptyCartForCustomerWithoutCountryValidation;
-
-    /**
      * @param CartManagementInterface $cartManagement
      * @param QuoteIdMaskFactory $quoteIdMaskFactory
      * @param QuoteIdMaskResourceModel $quoteIdMaskResourceModel
      * @param QuoteIdToMaskedQuoteIdInterface $quoteIdToMaskedQuoteId
-     * @param CreateEmptyCartForCustomerWithoutCountryValidation $createEmptyCartForCustomerWithoutCountryValidation
      */
     public function __construct(
         CartManagementInterface $cartManagement,
         QuoteIdMaskFactory $quoteIdMaskFactory,
         QuoteIdMaskResourceModel $quoteIdMaskResourceModel,
-        QuoteIdToMaskedQuoteIdInterface $quoteIdToMaskedQuoteId,
-        CreateEmptyCartForCustomerWithoutCountryValidation $createEmptyCartForCustomerWithoutCountryValidation
+        QuoteIdToMaskedQuoteIdInterface $quoteIdToMaskedQuoteId
     ) {
         $this->cartManagement = $cartManagement;
         $this->quoteIdMaskFactory = $quoteIdMaskFactory;
         $this->quoteIdMaskResourceModel = $quoteIdMaskResourceModel;
         $this->quoteIdToMaskedQuoteId = $quoteIdToMaskedQuoteId;
-        $this->createEmptyCartForCustomerWithoutCountryValidation = $createEmptyCartForCustomerWithoutCountryValidation;
     }
 
     /**
@@ -82,8 +73,7 @@ class CustomerCartResolver
             /** @var Quote $cart */
             $cart = $this->cartManagement->getCartForCustomer($customerId);
         } catch (NoSuchEntityException $e) {
-            $this->createEmptyCartForCustomerWithoutCountryValidation
-                ->createEmptyCartForCustomerWithoutCountryValidation($customerId);
+            $this->cartManagement->createEmptyCartForCustomer($customerId);
             $cart = $this->cartManagement->getCartForCustomer($customerId);
         }
         try {
