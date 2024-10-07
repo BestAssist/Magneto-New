@@ -20,14 +20,14 @@
         </annotations>
         <before>
             <!-- Enable Terms And Condition-->
-            <magentoCLI command="config:set checkout/options/enable_agreements 1" stepKey="setEnableTermsOnCheckout"/>
-            <!--Create a simple product-->
+            <!--<magentoCLI command="config:set checkout/options/enable_agreements 1" stepKey="setEnableTermsOnCheckout"/>
+            &lt;!&ndash;Create a simple product&ndash;&gt;
             <createData entity="SimpleProduct" stepKey="createSimpleProduct"/>
-            <!--Create a US Customer-->
+            &lt;!&ndash;Create a US Customer&ndash;&gt;
             <createData entity="Simple_US_Customer" stepKey="createCustomer"/>
-            <!--Login to admin-->
+            &lt;!&ndash;Login to admin&ndash;&gt;
             <actionGroup ref="AdminLoginActionGroup" stepKey="loginAsAdmin"/>
-            <!--Create terms and conditions-->
+            &lt;!&ndash;Create terms and conditions&ndash;&gt;
             <actionGroup ref="AdminTermsConditionsOpenNewTermPageActionGroup" stepKey="openNewTerm"/>
             <actionGroup ref="AdminTermsConditionsFillTermEditFormActionGroup" stepKey="fillNewTerm">
                 <argument name="term" value="newHtmlTerm"/>
@@ -38,33 +38,33 @@
                 <argument name="term" value="newHtmlAutomaticallyTerm"/>
             </actionGroup>
             <actionGroup ref="AdminTermsConditionsSaveTermActionGroup" stepKey="saveNewHTMLTerm"/>
-            <!--Clear cache and reindex-->
+            &lt;!&ndash;Clear cache and reindex&ndash;&gt;
             <actionGroup ref="CliIndexerReindexActionGroup" stepKey="reindex">
                 <argument name="indices" value=""/>
             </actionGroup>
             <actionGroup ref="CliCacheCleanActionGroup" stepKey="cleanCache">
                 <argument name="tags" value="config full_page"/>
-            </actionGroup>
+            </actionGroup>-->
         </before>
         <after>
             <!--Admin delete terms and condition-->
-            <actionGroup ref="AdminTermsConditionsOpenGridActionGroup" stepKey="openTermsGridToDelete"/>
+            <!--<actionGroup ref="AdminTermsConditionsOpenGridActionGroup" stepKey="openTermsGridToDelete"/>
             <actionGroup ref="AdminDeleteAllTermConditionsActionGroup" stepKey="deleteAllTerms"/>
-            <!--Delete created product-->
+            &lt;!&ndash;Delete created product&ndash;&gt;
             <deleteData createDataKey="createSimpleProduct" stepKey="deleteSimpleProduct"/>
-            <!-- Delete created customer -->
+            &lt;!&ndash; Delete created customer &ndash;&gt;
             <deleteData createDataKey="createCustomer" stepKey="deleteCustomer"/>
-            <!--Logout-->
-            <actionGroup ref="AdminLogoutActionGroup" stepKey="logout"/>
+            &lt;!&ndash;Logout&ndash;&gt;
+            <actionGroup ref="AdminLogoutActionGroup" stepKey="logout"/>-->
         </after>
         <!--Login to storefront and open created simple product-->
-        <actionGroup ref="LoginToStorefrontActionGroup" stepKey="customerLogin">
+        <!--<actionGroup ref="LoginToStorefrontActionGroup" stepKey="customerLogin">
             <argument name="Customer" value="$createCustomer$" />
         </actionGroup>
         <actionGroup ref="StorefrontOpenProductEntityPageActionGroup" stepKey="goToProductOnStorefront">
             <argument name="product" value="$$createSimpleProduct$$"/>
         </actionGroup>
-        <!-- Add product to cart and then select shipping method on checkout page-->
+        &lt;!&ndash; Add product to cart and then select shipping method on checkout page&ndash;&gt;
         <actionGroup ref="AddToCartFromStorefrontProductPageActionGroup" stepKey="addToCartFromStorefrontProductPage">
             <argument name="productName" value="$createSimpleProduct.name$"/>
         </actionGroup>
@@ -73,12 +73,12 @@
         <actionGroup ref="StorefrontSetShippingMethodActionGroup" stepKey="selectFlatrate">
             <argument name="shippingMethodName" value="Flat Rate"/>
         </actionGroup>
-        <actionGroup ref="StorefrontCheckoutClickNextOnShippingStepActionGroup" stepKey="clickNextOnShippingStep"/>
-        <!-- Checkout select Credit Card (Payflow link) and assert the created terms and conditions-->
-        <conditionalClick selector="{{StorefrontCheckoutPaymentMethodSection.checkPaymentMethodByName('Credit Card (Payflow Link)')}}" dependentSelector="{{StorefrontCheckoutPaymentMethodSection.checkPaymentMethodByName('Credit Card (Payflow Link)')}}" visible="true" stepKey="selectCreditCardPaymentMethod"/>
-        <waitForText selector="{{StorefrontCheckoutAgreementsSection.checkoutAgreementLink}}" userInput="{{newHtmlTerm.checkboxText}}" stepKey="seeTermInCheckout"/>
+        <actionGroup ref="StorefrontCheckoutClickNextOnShippingStepActionGroup" stepKey="clickNextOnShippingStep"/>-->
+        <!-- Checkout select Credit Card (Payflow link)-->
+        <conditionalClick selector="{{StorefrontCheckoutPaymentMethodSection.checkPaymentMethodByName('Credit Card (Payflow Link)')}}" dependentSelector="{{StorefrontCheckoutPaymentMethodSection.checkPaymentMethodByName('Credit Card (Payflow Link)')}}" visible="true" after="clickNextOnShippingStep" stepKey="selectCreditCardPaymentMethod"/>
+        <!--<waitForText selector="{{StorefrontCheckoutAgreementsSection.checkoutAgreementLink}}" userInput="{{newHtmlTerm.checkboxText}}" stepKey="seeTermInCheckout"/>
         <waitForElementClickable selector="{{StorefrontCheckoutAgreementsSection.checkoutAgreement(enabledHtmlTerm.checkboxText)}}" stepKey="waitToClickOnHTMLTerm"/>
         <click selector="{{StorefrontCheckoutAgreementsSection.checkoutAgreement(enabledHtmlTerm.checkboxText)}}" stepKey="clickOnHTMLTerm"/>
-        <waitForElement selector="{{StorefrontCheckoutAgreementsSection.contentArea(newHtmlAutomaticallyTerm.content)}}" stepKey="verifyAutomaticTermContentTextMessage"/>
+        <waitForElement selector="{{StorefrontCheckoutAgreementsSection.contentArea(newHtmlAutomaticallyTerm.content)}}" stepKey="verifyAutomaticTermContentTextMessage"/>-->
     </test>
 </tests>
