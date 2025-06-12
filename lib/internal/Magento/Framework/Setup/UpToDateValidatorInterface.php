@@ -1,7 +1,7 @@
 <?php
 /**
- * Copyright 2018 Adobe
- * All Rights Reserved.
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
  */
 declare(strict_types=1);
 
@@ -27,19 +27,12 @@ interface UpToDateValidatorInterface
      *
      * @return string
      */
-    public function getNotUpToDateMessage() : string;
+    public function getNotUpToDateMessage() : string ;
 
     /**
      * Validate component whether it is up to date or not
      *
      * @return bool
      */
-    public function isUpToDate() : bool;
-
-    /**
-     * Retrieve detailed information about validator state and differences found
-     *
-     * @return array
-     */
-    public function getDetails() : array;
+    public function isUpToDate() : bool ;
 }
